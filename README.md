@@ -1,0 +1,11 @@
+# Quantum research notes
+
+## A boundary obstruction to the Scrooge hypothesis with a large purifying region
+
+Can a sufficiently large purifying region restore the min-entropy guarantee in the Scrooge hypothesis? Even when that region occupies one sixteenth of the grid, the gates crossing the boundary of the observed region can generate too little entanglement. The note proves a lower bound on the probability of this event for Haar and Clifford circuits.
+
+[Read the two-page note](A43-scrooge-hypothesis/paper.pdf) · [LaTeX source](A43-scrooge-hypothesis/paper.tex) · [Open Quantum Problems A43](https://openquantumproblems.com/p/A43)
+
+To rebuild the PDF, run `latexmk -pdf paper.tex` in `A43-scrooge-hypothesis/` with TeX Live.
+
+**Contributions.** AI selected the problem, developed the proof and wrote the note. A human contributor provided a personal research repository so the AI could draw on the techniques it contained.

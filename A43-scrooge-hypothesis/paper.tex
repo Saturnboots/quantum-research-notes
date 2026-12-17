@@ -1,0 +1,225 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=22mm,bottom=24mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype}
+\usepackage{tikz}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+
+\definecolor{ink}{HTML}{172C3D}
+\definecolor{teal}{HTML}{006961}
+\definecolor{ochre}{HTML}{9C501C}
+\definecolor{rulegray}{HTML}{AFBFC4}
+\hypersetup{
+  pdftitle={A boundary obstruction to the Scrooge hypothesis with a large purifying region},
+  pdfsubject={Open Quantum Problems A43. Published by Saturnboots.},
+  colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal
+}
+\ifdefined\pdfinfoomitdate
+  \pdfinfoomitdate=1
+  \pdftrailerid{}
+\fi
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\fancyfoot[L]{\small\color{ink}\href{https://openquantumproblems.com/p/A43}{Open Quantum Problems \enspace A43}}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\newcommand{\heading}[1]{\par\addvspace{9pt}{\large\bfseries\color{ink}#1\par}\nobreak}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\prob}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+
+\begin{document}
+\begin{center}
+  {\LARGE\bfseries\color{ink}A boundary obstruction to the Scrooge hypothesis\\[3pt]
+  with a large purifying region\par}
+  \vspace{5pt}
+  Published by \href{https://github.com/Saturnboots}{Saturnboots}
+  \quad\textperiodcentered\quad 17 December 2026
+\end{center}
+
+\textbf{Abstract.}
+We give a counterexample to the min-entropy clause of the Scrooge hypothesis
+in which the purifying region occupies one sixteenth of the grid.
+For every fixed circuit depth and every $c>0$, the probability that
+$S_\infty(\rho_A)<c|\partial A|$ is at least $\exp[-O(|\partial A|)]$.
+On an $L\times L$ grid we choose two squares for which this lower bound is
+$\exp[-O(\sqrt L)]$, whereas the hypothesis requires an upper bound of
+$L^{O(1)}\exp[-\Omega(L)]$. The argument applies to both Haar and Clifford gates.
+
+\heading{The entropy requirement}
+Apply a depth-$d$ nearest-neighbor brickwork circuit $U$ of independent Haar
+or uniform Clifford two-qubit gates to $|0^n\rangle$ on a square grid.
+Partition the sites into $A,B,C$ and measure $B$ in the computational basis.
+For a Born outcome $x$ of positive probability, set
+\[
+  |\phi_x\rangle_{AC}=\langle x|_B U|0^n\rangle,\qquad
+  p_x=\langle\phi_x|\phi_x\rangle,\qquad
+  \rho_A^x=\frac{\Tr_C|\phi_x\rangle\langle\phi_x|}{p_x}.
+\]
+This is the background state of Liu et al.~\cite[Eq.~(2)]{liu}.
+In their decomposition $U=U_C U_{AB}$, the final unitary $U_C$ acts only
+on $C$, so both $p_x$ and $\rho_A^x$ depend on the circuit only through
+$U_{AB}$. Sampling the full circuit therefore gives the same probabilities.
+
+Let $b=|\partial A|$ count sites of $A$ adjacent to its complement.
+If $C$ contains a square of side $\ell_C$, write
+$\ell=\min\{\ell_C,\dist(A,C)\}$, using grid distance.
+
+At any fixed depth above the proposed threshold, clause (ii) of the
+Scrooge hypothesis~\cite[p.~3, Eq.~(5)]{liu} would imply, for some constants
+$c,a,K>0$ and $r\ge 0$ independent of the grid size,
+\begin{equation}
+  \prob_{U,x}\!\left[S_\infty(\rho_A^x)<cb\right]\le K n^r e^{-a\ell},
+  \qquad S_\infty(\rho)=-\log_2\|\rho\|_{\rm op}.
+  \label{eq:claimed}
+\end{equation}
+One can fix $k=1$ and the identity observable so that the moment comparison
+in clause (i) holds identically. Kuprel~\cite[p.~2]{kuprel} observed that
+$S_\infty(\rho_A^x)\le |C|$ and asked whether requiring $|C|=\Omega(b)$
+would suffice. The following bound rules this out.
+
+\textbf{Theorem.} \emph{For each fixed depth $d\ge1$ and $c>0$, there is a constant
+$D=D(d,c)>0$ such that, for either gate distribution and every partition with $b\ge1$,}
+\begin{equation}
+  \prob_{U,x}\!\left[S_\infty(\rho_A^x)<cb\right]\ge e^{-Db}.
+  \label{eq:tail}
+\end{equation}
+
+\heading{Two separated squares}
+\begin{minipage}[c]{0.29\linewidth}
+  \centering
+  \begin{tikzpicture}[x=1.17mm,y=1.17mm]
+    \fill[ink!3] (0,0) rectangle (36,36);
+    \fill[teal!60] (6,6) rectangle (9,9);
+    \fill[ochre!30] (18,18) rectangle (27,27);
+    \draw[step=1,rulegray!55,line width=0.14pt] (0,0) grid (36,36);
+    \draw[ink!75] (0,0) rectangle (36,36);
+    \draw[teal,thick] (6,6) rectangle (9,9);
+    \draw[ochre,thick] (18,18) rectangle (27,27);
+    \node[teal,above] at (7.5,9) {$A$};
+    \node[ink] at (7.5,27) {$B$};
+    \node[ochre] at (22.5,22.5) {$C$};
+  \end{tikzpicture}\par
+  {\small Grid for $s=3$}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.67\linewidth}
+  For an integer $s\ge2$, set $L=4s^2$. On the integer sites of
+  $[0,L)^2$, take
+  \[
+    A=[s^2-s,s^2)^2,\qquad C=[2s^2,3s^2)^2
+  \]
+  and let $B$ be the remaining sites. Then $n=16s^4$ and
+  $|C|=s^4=n/16$. Take $\ell_C=s^2$.
+  The horizontal separation alone exceeds $s^2$,
+  so $\ell=s^2$, while $b=4s-4$.
+
+  Equations~\eqref{eq:claimed} and~\eqref{eq:tail} would give
+  \[
+    e^{-D(4s-4)}\le K(16s^4)^r e^{-as^2}.
+  \]
+  For every fixed $d$ and $c$, the right-hand side is eventually
+  smaller than the left. Thus clause (ii) fails even as $|C|/b\to\infty$.
+\end{minipage}
+
+\newpage
+\heading{Proof of the theorem}
+There are $m\le db$ gates crossing the cut $A\mid BC$. Each such gate uses
+a boundary qubit of $A$, and the gates within a layer have disjoint supports.
+Gates acting on just one side of the cut preserve the von Neumann entropy
+of $A$. We measure all entropies in bits.
+
+The event that all crossing gates are close to the identity costs only
+an exponential factor in $b$. We first bound the entropy generated on this event.
+
+\textbf{One crossing gate.}
+Suppose a crossing gate $V$ acts on a qubit $j\in A$ and a qubit outside $A$,
+with $\|V-I\|_{\rm op}\le\eta\le1$. Write $R=A\setminus\{j\}$ and
+let $\sigma_A,\tau_A$ be the reduced states on $A$ just before and after the gate.
+For the global state vector $|\psi\rangle$ before the gate, contractivity
+of trace distance under partial trace gives
+\[
+  \tfrac12\|\tau_A-\sigma_A\|_1
+  \le \sqrt{1-|\langle\psi|V|\psi\rangle|^2}
+  \le \|(V-I)|\psi\rangle\|_2 \le \eta .
+\]
+Since $\tau_R=\sigma_R$, the change in $S(A)$ equals the change in
+$S(j\mid R)$. Winter's continuity bound~\cite[Lemma~2]{winter} thus gives
+\[
+  |S(\tau_A)-S(\sigma_A)|
+  \le \omega(\eta)
+  :=2\eta+(1+\eta)h_2\!\left(\frac{\eta}{1+\eta}\right),
+\]
+where $h_2$ is binary entropy. The dimension entering this bound is that of
+the single qubit $j$, so the same $\eta$ works for every size of $A$.
+
+\textbf{Haar gates.}
+Since $\omega(\eta)\to0$ as $\eta\downarrow0$, choose $0<\eta\le1$ with
+$d\,\omega(\eta)\le c/4$.
+A Haar gate belongs to this neighborhood of the identity with probability
+$p>0$. By independence, all $m$ crossing gates belong to it with probability
+$p^m$. Fix a circuit in this event. Since the initial state is a product,
+the marginal $\bar\rho_A$ just before the measurement satisfies
+\[
+  S(\bar\rho_A)\le m\,\omega(\eta)\le cb/4.
+\]
+Individual outcomes on $B$ may increase the entropy on $A$.
+Their Born average obeys $\sum_x p_x\rho_A^x=\bar\rho_A$, so concavity gives
+\[
+  \E_{x\mid U} S_\infty(\rho_A^x)
+  \le \sum_x p_x S(\rho_A^x)
+  \le S(\bar\rho_A)\le cb/4.
+\]
+Markov's inequality bounds the conditional probability of
+$S_\infty(\rho_A^x)\ge cb$ by $1/4$. Averaging over the circuit therefore gives
+\[
+  \prob_{U,x}\!\left[S_\infty(\rho_A^x)<cb\right]
+  \ge \tfrac34 p^m\ge \tfrac34 p^{db}.
+\]
+
+\textbf{Clifford gates.}
+Each crossing gate is the identity up to phase with probability $p_0>0$.
+If all $m$ are identities up to phase, the state stays a product across
+$A\mid BC$. Every outcome with $p_x>0$ then leaves $A$ pure, giving
+a failure probability at least $p_0^m\ge p_0^{db}$. Since $b\ge1$, both
+bounds imply~\eqref{eq:tail} with $D=d\ln(1/\min\{p,p_0\})+\ln(4/3)$.
+\hfill$\square$
+
+\textbf{A necessary geometric condition.}
+On any family of partitions satisfying~\eqref{eq:claimed} with $b\ge1$,
+taking logarithms gives $a\ell\le Db+r\ln n+\ln K$.
+Thus the proposed failure rate requires $\ell=O(b+\log n)$.
+The moment comparison in clause (i) remains a separate question.
+
+\textbf{Contributions.}
+AI selected the problem, developed the proof and wrote the note.
+A human contributor provided a personal research repository so the AI
+could draw on the techniques it contained.
+
+\begingroup
+\small
+\renewcommand{\refname}{\large\color{ink}References}
+\begin{thebibliography}{9}
+  \setlength{\itemsep}{2pt}
+  \bibitem{liu}
+  Y. Liu, M. McGinley, T. Schuster and D. Gosset.
+  \emph{Conditional dependence and Scrooge ensembles in shallow random quantum circuits}.
+  \href{https://arxiv.org/abs/2608.12255v1}{arXiv:2608.12255v1} (2026).
+  \bibitem{kuprel}
+  B. Kuprel. \emph{A size obstruction to the Scrooge hypothesis}.
+  \href{https://github.com/Kuprel/oqm-a43/blob/0c25a630e38fb32d46dc8e58fe02d611e435ae3d/output/pdf/A43.pdf}{Research note, 16 December 2026, commit 0c25a63}.
+  \bibitem{winter}
+  A. Winter. \emph{Tight uniform continuity bounds for quantum entropies:
+  conditional entropy, relative entropy distance and energy constraints}.
+  \href{https://arxiv.org/abs/1507.07775v6}{arXiv:1507.07775v6} (2016).
+\end{thebibliography}
+\endgroup
+\end{document}
