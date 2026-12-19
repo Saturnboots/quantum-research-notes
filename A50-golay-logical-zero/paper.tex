@@ -1,0 +1,883 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=22mm,bottom=24mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype,booktabs,tikz,fancyhdr}
+\usepackage{hyperref}
+\ifdefined\pdfinfoomitdate \pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid \pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo \pdfsuppressptexinfo=15\fi
+\definecolor{ink}{HTML}{172C3D}
+\definecolor{teal}{HTML}{006961}
+\definecolor{ochre}{HTML}{954614}
+\hypersetup{
+  pdftitle={A 40-CNOT lower bound for Clifford preparation of the quantum Golay logical zero},
+  pdfauthor={Saturnboots},pdfcreator={},pdfproducer={},
+  colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal
+}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\fancyfoot[L]{\small\color{ink}\href{https://openquantumproblems.com/p/A50}{Open Quantum Problems \enspace A50}}
+\fancyfoot[R]{\small\color{ink}Saturnboots \enspace\textperiodcentered\enspace \thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\linespread{1.10}
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}
+  \setlength{\belowdisplayskip}{6pt}
+  \setlength{\abovedisplayshortskip}{3pt}
+  \setlength{\belowdisplayshortskip}{4pt}}
+\newcommand{\heading}[2]{\phantomsection\pdfbookmark[1]{#2}{sec#1}%
+  {\Large\bfseries\color{ink}#1\enspace #2\par}\nobreak\smallskip}
+\newcommand{\topic}[1]{\par\addvspace{7pt}{\bfseries\color{teal}#1}\enspace\ignorespaces}
+\newcommand{\ket}[1]{\lvert#1\rangle}
+\newcommand{\zt}{\ket{0_L}}
+\newcommand{\cnot}{\mathrm{CNOT}}
+\newcommand{\src}[1]{\texttt{#1}}
+\newcommand{\oqp}[1]{\href{https://github.com/jpbruneton/open_quantum_problems/issues/#1}{issue \##1}}
+\begin{document}
+\begin{center}
+  {\LARGE\bfseries\color{ink}A 40-CNOT lower bound for Clifford preparation\\[3pt]
+   of the quantum Golay logical zero\par}
+  \vspace{6pt}
+  Published by \href{https://github.com/Saturnboots}{Saturnboots}
+  \quad\textperiodcentered\quad Computer-assisted proof
+\end{center}
+
+\heading{1}{Results and proof outline}
+\textbf{Theorem 1.} \emph{Consider a unitary circuit on exactly 23 qubits, starting
+in $\ket{0}^{\otimes 23}$, with CNOTs on arbitrary pairs and free single-qubit
+Clifford gates at any point. Exact preparation of the logical zero of the
+$[[23,1,7]]$ quantum Golay code, up to global phase, requires at least
+\textbf{40 CNOTs} at any depth.}
+
+\textbf{Theorem 2.} \emph{Allow any pure product input and arbitrary single-qubit
+unitaries on the same 23 qubits. If the output $\ket{\psi}$ satisfies
+$|\langle 0_L|\psi\rangle|^2>1/2$, the circuit requires at least \textbf{39 CNOTs}.}
+
+Paetznick and Reichardt~\cite{pr} discuss minimizing the CNOT count subject to
+a depth constraint. In \href{https://openquantumproblems.com/p/A50}{Open Quantum
+Problems A50}, let $g(D)$ denote the minimum count in Theorem~1 using at most
+$D$ layers of disjoint CNOTs. Kuprel~\cite{kuprel} gives a 37-CNOT lower bound
+and a five-layer circuit using 44 CNOTs. G\"ulebay~\cite{gulebay} gives a
+six-layer circuit using 43 CNOTs. Combining their circuits with Theorem~1 gives
+\[
+ \boxed{40\le g(5)\le44}\qquad
+ \boxed{40\le g(D)\le43\quad(D\ge6)}.
+\]
+
+\topic{What changes at 39 gates?}
+Split each CNOT into two three-legged tensors joined by a binary bond.
+The circuit becomes a graph. Its number of independent cycles measures
+how many CNOTs it uses beyond the 22 required for connectivity.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,thick,draw=ink,text=ink]
+  \draw (0,0)--(2.3,0) (0,-1)--(2.3,-1) (1.15,0)--(1.15,-1);
+  \fill[ink] (1.15,0) circle (2.5pt);
+  \draw (1.15,-1) circle (6pt);
+  \draw (1.15,-1.21)--(1.15,-.79);
+  \draw[->,teal] (2.85,-.5)--(3.95,-.5);
+  \draw (4.65,0)--(7.5,0) (4.65,-1)--(7.5,-1);
+  \draw[ochre] (6.075,0)--(6.075,-1) node[midway,right] {\small $a$};
+  \node[fill=teal,rounded corners=2pt,text=white,inner sep=3pt] at (6.075,0) {\small copy};
+  \node[fill=teal,rounded corners=2pt,text=white,inner sep=3pt] at (6.075,-1) {\small XOR};
+  \node[anchor=west] at (8,-.5) {$\displaystyle
+    \cnot=\sum_{a=0}^1 |a\rangle\langle a|\otimes X^a$};
+\end{tikzpicture}
+\end{center}
+
+\textbf{First pass.} Every cut must carry enough Schmidt rank.
+We enumerate graphs subject to these inequalities and show that at least
+17 cycles are necessary. This proves Theorem~2.
+
+\textbf{Second pass.} At 17 cycles the graph has the fewest possible
+trivalent vertices. For a Clifford circuit this forces each such vertex
+to be a GHZ tensor in local Clifford bases. Each output thus acquires a
+Pauli axis. Projecting selected outputs along their axes gives new rank
+constraints. One assignment of axes must work for every cut. A second
+enumeration excludes all graphs at equality.
+
+\topic{Network formulation.}
+More generally, take any connected network of pure stabilizer tensors
+with at most three legs each and bonds of dimension two. If the network
+has 23 labelled output leaves and contracts to a nonzero multiple of
+$\zt$, then its cycle rank is at least 18. The search includes networks
+with no pair of adjacent output tensors, even though the last CNOT of
+a circuit supplies such a pair.
+
+Section~7 gives the counts for both computations.
+Appendices A--D justify the search and its pruning rules. The accompanying
+C++20 program generates its own inputs.
+
+\vfill
+{\small\textbf{Contributions.} AI selected the problem and generated the proof, code, paper and documentation.\par}
+
+\newpage
+\heading{2}{What a cut must carry}
+
+\topic{Coordinates and code.}
+Index coordinates by $0,\ldots,22$. Use the binary Golay code $C$ spanned by
+the coefficient vectors of $x^jp(x)$ for $0\le j<12$, where
+\[
+ p(x)=1+x^2+x^4+x^5+x^6+x^{10}+x^{11}.
+\]
+This is the convention of \oqp{100}. The shifts are independent by their
+leading terms. Their intersections with the first row have sizes
+$7,3,3,1,3,3,3,1,1,1,1,1$. Thus all pairs of rows have binary inner
+product one. Their eleven consecutive sums span the even subcode
+$E=C^\perp\subset C$. For a direct check of the distance, start a list with
+the zero word. For each row append a copy of the current list XORed with
+that row. The weight counts after twelve steps are
+\[
+\begin{array}{c|rrrrrrrr}
+ \text{weight}&0&7&8&11&12&15&16&23\\ \hline
+ \text{count}&1&253&506&1288&1288&506&253&1 .
+\end{array}
+\]
+The logical zero and its stabilizers are
+\[
+ \zt=2^{-11/2}\sum_{u\in E}\ket{u},
+ \qquad X^u Z^v\quad(u\in E,\ v\in C).
+\]
+Here $X^u$ acts by $X$ on the support of $u$ and by identity elsewhere,
+and similarly for $Z^v$. The former translates $E$ and the latter acts
+trivially on it. These give $11+12=23$ independent generators. The
+quantum code uses $E$ for both types of checks, with an odd word of
+$C$ providing the additional logical $Z$ check for $\zt$.
+
+\topic{Shortenings.}
+For a linear code $L$ write $L_S$ for the words supported in $S$.
+Put $e(S)=\dim E_S$ and $c(S)=\dim C_S$. Extend $C$ by a parity bit
+$\infty$ to $G$ on 24 positions. Its rows are orthogonal, so $G$ is
+self-dual. Its minimum distance is eight and all weights are multiples of four.
+Write $d(A)=\dim G_A$. Projection onto $A$ has dimension both
+$12-d(A^c)$ and $|A|-d(A)$, giving
+\begin{equation}
+ d(A)=|A|-12+d(A^c),\qquad e(S)=d(S),\quad c(S)=d(S\cup\{\infty\}).
+ \label{dual}
+\end{equation}
+Here $A^c$ is in 24 positions, and $S$ ranges over the original 23.
+For $s=|A|\le12$ and $r=d(A)>0$, summing weights gives
+$8(2^r-1)\le s2^{r-1}$. Using \eqref{dual} for larger sets yields
+$d(A)\le U(s)$, with entries for $s=0,\ldots,24$ given by
+\begin{equation}
+ U=(0,0,0,0,0,0,0,0,1,1,1,1,2,2,3,4,5,5,6,7,8,9,10,11,12).
+ \label{table}
+\end{equation}
+
+\topic{Flat spectrum.}
+The projector onto $\zt$ is the average of its stabilizers. Tracing out
+$S^c$ retains the subgroup supported in $S$, of dimension $e(S)+c(S)$.
+The marginal is proportional to the projector onto the common eigenspace
+of these checks. The projection of $E$ onto $S$ has dimension both
+$11-e(S^c)$ and $|S|-c(S)$. Hence the base-two logarithm of the
+Schmidt rank of $\zt$ is
+\begin{equation}
+ f(S)=|S|-e(S)-c(S)=11-e(S)-e(S^c). \label{f}
+\end{equation}
+The table gives $f(S)>0$ for every nontrivial cut and $f(S)=|S|$ for
+$|S|\le6$. If $q$ binary bonds separate $S$ from its complement, expanding
+their indices expresses the output as at most $2^q$ product terms.
+For the support projector $P$ of the actual marginal on $S$ we have
+\[
+ |\langle 0_L|\psi\rangle|^2
+ \le \langle 0_L|P\otimes I|0_L\rangle\le 2^{q-f(S)} .
+\]
+Both theorems therefore require $q\ge f(S)$ for every output cut.
+
+\newpage
+\heading{3}{From circuits to quotient graphs}
+
+\topic{Cycle rank.}
+In the split circuit, single-qubit tensors lie on the wires. All outputs
+belong to one connected component by \eqref{f}, so all 23 wires are connected.
+Deleting the $m$ transverse CNOT bonds leaves 23 paths. Thus the cycle
+rank $\gamma=|\text{edges}|-|\text{vertices}|+1$ is $m-22$.
+Represent outputs by labelled leaves. Absorb internal leaves and suppress
+bivalent vertices. These operations cannot increase $\gamma$. For a
+connected graph with 23 output leaves and $t$ trivalent internal vertices
+the degree sum gives
+\begin{equation}
+ \gamma=1+(t-23)/2. \label{rank}
+\end{equation}
+
+Call a graph \emph{admissible} if every edge cut with leaf set $S$ on
+one side has size at least $f(S)$. We first work entirely with graphs.
+Choose an admissible graph with the least $t$, allowing parallel edges
+and loops. A tensor network realizing this minimum will be needed only
+in the second pass.
+
+\topic{Marks.}
+Two leaves cannot share a neighbor, since one bond would separate them.
+Delete the output leaves and mark their 23 neighbors, keeping the labels.
+The other $b=t-23$ vertices form the core. Three consecutive marks would
+separate three outputs by at most two bonds. This also rules out a cycle
+consisting entirely of marks. Insert a bivalent midpoint between any
+two consecutive marks. Regard each mark as an edge carrying its output
+label. Edges without marks are called ordinary. Contract each connected
+component of ordinary edges, including isolated vertices. The resulting
+quotient has $k$ vertices and 23 marked edges.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,line width=.85pt,draw=ink,text=ink,
+  core/.style={circle,fill=ink,inner sep=2.2pt},
+  outputmark/.style={circle,fill=teal,inner sep=2.6pt}]
+ \foreach \x in {0,3.4} {
+   \draw (\x,0) -- ++({(\x-1.7)*.34},.44) (\x,0)--++({(\x-1.7)*.34},-.44);
+   \node[core] at (\x,0) {};
+ }
+ \draw (0,0)--(3.4,0);
+ \foreach \x/\id in {1/a,2.4/b} {
+   \draw (\x,0)--(\x,.5) node[above] {$\id$};
+   \node[outputmark] at (\x,0) {};
+ }
+ \draw[teal,->] (4.4,0)--(5.35,0);
+ \draw[teal] (6.2,0)--(8,0) node[midway,above] {$a$}
+                  --(9.8,0) node[midway,above] {$b$};
+ \node[core] at (6.2,0) {};
+ \node[core] at (9.8,0) {};
+ \node[circle,draw=ochre,fill=white,inner sep=2.3pt] at (8,0) {};
+ \node[below,ochre,font=\small] at (8,-.09) {midpoint};
+\end{tikzpicture}
+\end{center}
+
+\topic{Ports and minimality.}
+A marked edge supplies one port at either end, two at the same vertex for
+a loop. An ordinary component containing core vertices has at least three
+ports, and with three it is a single vertex. To see this, connectivity
+excludes zero. For one port delete the component and its mark, attaching
+the output directly at the far end. For two ports replace the component
+by a bond, and for three by one trivalent vertex. Suppress any redundant
+bivalent vertices. Every cut of the smaller graph lifts at no greater
+cost. With one port place the removed region with the output. With two,
+use the common endpoint color if they agree, otherwise either color.
+With three, give the whole region the replacement vertex's color.
+Each nontrivial reduction contradicts minimality.
+
+Hence the degree-two quotient vertices are exactly the inserted midpoints,
+and they form an independent set. If there are $p$ of them, the ordinary
+graph has $b+p$ vertices and $3b/2-23+p$ edges by the degree sum. Its
+components have total cycle rank
+\begin{equation}
+ \beta=k+b/2-23. \label{beta}
+\end{equation}
+
+\topic{One coloring, many cuts.}
+Color the vertices of the ordinary graph left or right. Let $I,J$ be the sets of labels
+wholly on the left and right, $B$ the crossing labels, and $z$ the number
+of crossing ordinary edges. Write $i=|I|$, $j=|J|$, $x=|B|$.
+Place the crossing marks one at a time, each at unit cost. One can always
+choose a side on which $e$ stays fixed. If both choices increased it, two
+words of $E$ would meet in exactly that coordinate, violating orthogonality.
+The resulting cut costs $x+z$, so \eqref{f} forces
+\begin{equation}
+ e(I)+e(J)\ge 11-x-z=i+j-12-z. \label{plain}
+\end{equation}
+
+\newpage
+\heading{4}{The first pass and the equality case}
+
+\topic{Bounding the quotient.}
+For a subset of whole components let $v$ be the sum of their degrees.
+If $i$ marked edges are internal to this subset, then $x=v-2i$ and
+$j=23-v+i$. Since $z=0$, \eqref{plain} implies
+\begin{equation}
+ i+j-12\le U(i)+U(j). \label{volume}
+\end{equation}
+For each $v$ use the largest $i$ allowed by this inequality and
+$i,j,x\ge0$ as an upper bound on the internal edge count. It is safe to
+impose this upper bound on any partially filled adjacency matrix.
+
+If $k\ge14$, merge quotient vertices arbitrarily to obtain 14 groups.
+Degrees add, with loops counted twice. Every coloring of these groups
+lifts to a coloring of the components at the same cost. The minimum degree
+is at least two. The 14-vertex enumeration in Section~7 finds no matrix
+satisfying even the internal edge bounds. Thus $k\le13$.
+
+\topic{Lemma 1.}
+\emph{Every connected admissible graph with 23 output leaves and internal
+degree at most three has cycle rank at least 17.}
+
+Pruning an internal leaf or suppressing a degree-two vertex preserves
+admissibility, since a cut lifts by matching a removed vertex to a neighbor.
+Suppose the trivalent minimum has $\gamma\le16$. Then $b\le30$ is even and
+$8\le k\le13$ by \eqref{rank} and \eqref{beta}. We may raise $b$ to 30
+without changing the quotient. Some component has at least four ports
+since $46>3k$, so it contains an ordinary edge. Replace this edge by a
+three-edge path and double the middle edge. A cut restricted to the old
+vertices costs at most the new cut, since a path with opposite endpoint
+colors must cross. Each such replacement adds two core vertices. All
+components of degree two or three still have their original form.
+
+It suffices to test $\beta=k-8$ for each $k=8,\ldots,13$. The first
+pass in Section~7 uses \eqref{plain}, including its consequences for
+shortenings of $G$. The enumeration of Appendices A--D leaves no
+candidate, proving the lemma. Consequently $m-22\ge17$ in the circuit
+of Theorem~2. \hfill$\square$
+
+\topic{Exactly 17 cycles.}
+Suppose a circuit in Theorem~1 uses at most 39 CNOTs. Lemma~1 forces
+$m=39$ and the reduced graph still has $\gamma=17$. Hence $t=55$,
+$b=32$ and $\beta=k-7$. This graph has minimum $t$ among \emph{all}
+admissible graphs. The reductions in Section~3 therefore apply again.
+
+The two tensors for a CNOT are the copy tensor $\sum_a\ket{aaa}$ and its
+Hadamard transform on all legs, up to a scalar. The input, local Cliffords
+viewed as two-leg tensors, and these tensors are pure stabilizer states
+up to scale. Contracting two legs projects onto a Bell state, up to
+normalization. This amounts to fixing the commuting Pauli checks $XX$
+and $ZZ$ and removing the resulting Bell pair. The measurement rule of
+Section~5 shows that every nonzero contraction remains a stabilizer tensor.
+Each remaining
+trivalent tensor has rank two on every leg. Otherwise factor it into a
+one-leg and a two-leg tensor and absorb them. All outputs remain connected
+by \eqref{f}. Discarding any scalar components now contradicts minimality.
+
+\topic{Lemma 2.}
+\emph{Every remaining trivalent tensor is locally Clifford equivalent to
+the copy tensor.}
+Each one-leg marginal is maximally mixed by flatness. Each two-leg
+marginal therefore has rank two and one independent Pauli check.
+Checks on overlapping pairs must use the same axis at their shared leg
+by commutation. Choose bases giving $ZZI,IZZ$. An independent third
+generator must anticommute with $Z$ at all three sites, since a third
+diagonal generator would fix all bits. Local phase and Pauli gates give
+$XXX$ and adjust signs. These three checks define the GHZ state.
+\hfill$\square$
+
+\newpage
+\heading{5}{One choice of Pauli axes for all cuts}
+
+At each mark $a$, fix the Pauli axis $P_a$ on the physical output that
+corresponds to the copy basis of Lemma~2. Write $Z_*,X_*,Y_*$ for the
+three classes of labels. Contracting a copy tensor with a basis bra on
+one leg factors its two other legs. For a coloring from Section~3, measure
+all labels in $B$ along their fixed axes. In any nonzero branch, only
+the $z$ ordinary crossing bonds connect $I$ to $J$. The branch has
+Schmidt rank at most $2^z$. These projections are used in the proof.
+
+\topic{Lifting a check.}
+After single-site Pauli measurements on a pure stabilizer state, the
+checks on the remaining sites come from original stabilizers whose factors
+at measured sites are identity or the measured axis. We ignore signs
+when counting dimensions. For one measurement with uncertain outcome,
+choose an anticommuting generator and multiply every other anticommuting
+generator by it. Replace the chosen generator by the signed measurement
+operator, then restrict to the remaining sites. For a certain outcome
+just restrict the original group. Iteration proves the assertion.
+
+\topic{Lemma 3 (conditional cut).}
+\emph{For the same partition into axes at every coloring,}
+\begin{equation}
+ \begin{split}
+ d(I\cup M\cup\{\infty\})+d(I\cup(B\setminus M))&\ge i-z,\\
+ M\in\{B\cap Z_*,\ B\setminus X_*,\ B\setminus Y_*\}& .
+ \end{split} \label{condition}
+\end{equation}
+In fact the post-measurement checks supported inside $I$ have dimension
+at least $i-z$ by flatness. Lift independent checks to original pairs
+$(u,v)\in E\times C$ acting trivially on $J$ and compatibly on $B$.
+Bound the dimension of their span by the dimensions of the image and
+kernel of each of three maps.
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+$M$ & Map & Image lies in & Kernel identified with a subspace of\\
+\midrule
+$B\cap Z_*$     & $u$   & $E_{I\cup(B\setminus M)}$ & $C_{I\cup M}$ \\
+$B\setminus X_*$ & $v$   & $C_{I\cup M}$ & $E_{I\cup(B\setminus M)}$ \\
+$B\setminus Y_*$ & $u+v$ & $C_{I\cup M}$ & $E_{I\cup(B\setminus M)}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, $u+v$ vanishes at measured $Y$ sites. Its kernel has
+$u=v\in E$ and can use only $Y$ on measured sites. Equation~\eqref{dual}
+gives \eqref{condition} in all three cases. Swapping $I,J$ complements
+the two shortening sets and exchanges them. Their original sizes sum to
+$2i+x+1$, so by \eqref{dual} the left side changes by
+$24-(2i+x+1)=j-i$, just as the right side does. \hfill$\square$
+
+\topic{Example.}
+Take $i=j=7$, $x=9$, $z=2$. The right side of \eqref{plain} is zero.
+Let $n_Z,n_X,n_Y$ count the three axes among the nine crossing labels.
+Equation~\eqref{condition} requires $U(8+s)+U(16-s)\ge5$ for each
+$s=n_Z,9-n_X,9-n_Y$.
+\[
+\begin{array}{c|rrrrrrrrrr}
+ s&0&1&2&3&4&5&6&7&8&9\\ \hline
+ U(8+s)+U(16-s)&6&5&4&3&4&3&4&5&6&5
+\end{array}
+\]
+Thus $n_Z\le1$ or $n_Z\ge7$. Each of $n_X,n_Y$ is at most two or at
+least eight. Since the counts sum to nine, one axis occurs at least seven
+times. Two such cuts sharing four crossing labels must have the same
+dominant axis. If the axes differed, one cut would have at most one
+exception and the other at most two. Each shared label would have to
+be an exception in at least one cut.
+
+\newpage
+\heading{6}{Local constraints on the axes}
+
+Let $R_v$ be the set of distinct labels incident with quotient vertex $v$.
+Fixing all output bits $y$ in their copy bases separates both legs of
+every mark. The amplitude factors over ordinary components, including
+the inserted midpoints,
+\begin{equation}
+ \psi(y)=\prod_v F_v(y|_{R_v}). \label{product}
+\end{equation}
+Each factor is a stabilizer amplitude table with repeated arguments
+identified. Its support is affine over $\mathbb F_2$. Indeed the Fourier
+coefficients of a stabilizer measurement distribution are the expectations
+of the diagonal Pauli operators. They vanish off the diagonal stabilizer
+subgroup and form a signed character on it. Fourier inversion gives the
+uniform distribution on the affine solutions of those parity checks.
+Identifying arguments just restricts their equations.
+
+\topic{Lemma 4.}
+\emph{Every $R_v$ of size at most six uses at least two axes.}
+A marked loop at such a vertex is already impossible. The component
+and its marks could be separated using one bond per nonloop label,
+fewer than $f(R_v)=|R_v|$. Suppose all its axes are equal.
+The marginal on $R_v$ is maximally mixed, so $F_v$ is everywhere
+nonzero. Delete the component and all its incident marks, attaching
+each output to the far end through the corresponding change of basis.
+This removes $F_v$ in \eqref{product}, hence divides the amplitudes by
+a nonzero function of $y|_{R_v}$.
+
+Express all outputs in the common axis basis. This change on the other
+outputs commutes with that division. With standard choices of signs and
+phases the original state is uniform on a linear code $L$, namely
+$E$ for $Z$ and $C$ for $X$ or $Y$. For $X$ use the binary Fourier
+transform. For $Y$ first apply the inverse phase gate on all sites,
+which fixes $\zt$ since $E$ is doubly even. In the amplitude matrix
+of any cut $S$, cosets of $L_S+L_{S^c}$ in $L$ give rectangles with
+pairwise disjoint rows and columns. Each had rank one. Division preserves
+support, so each still has rank at least one. The smaller graph is
+admissible and has fewer trivalent vertices even if $v$ was a midpoint,
+a contradiction. In particular consecutive marks have distinct axes.
+\hfill$\square$
+
+\topic{Diagonal checks.}
+Put $Z=Z_*$, $n=|Z|$, $r=\max(0,n-11)$. There are at least $r$ independent
+pure $Z$ checks on these positions since $c(Z)\ge n-11$. The support in
+\eqref{product} is a nonempty intersection of affine solution sets.
+The row space of the combined equations therefore generates all diagonal
+checks. Each equation is supported on some $R_v$. Projecting to $u$ as
+in Lemma~3 bounds their local dimension by
+\[
+ h_v=U(|R_v\cap Z|+1)+U(|R_v\setminus Z|).
+\]
+Thus $\sum_v h_v\ge r$. Let $H$ be the union of the $R_v$ with $h_v>0$.
+
+\topic{Neighborhoods.}
+Let $N_a=(\bigcup_{v:\,a\in R_v}R_v)\setminus\{a\}$. Measuring $N_a$
+in the copy bases isolates $a$ by \eqref{product}. The remaining pure
+one-qubit factor has a nontrivial check. Lift it as in Section~5. If
+$|N_a\setminus Z|\le6$, then $u$ has weight at most seven, forcing
+$u=0$. Consequently $(N_a\cap Z)\cup\{a,\infty\}$ contains the support
+of a nonzero word of $G$. If $a\in Z$, the check is diagonal. Since
+it acts on $a$, some local equation generating it must also involve $a$,
+so $a\in H$.
+Collect all such small-neighborhood labels \emph{outside} $Z$ in $T$.
+Their lifted pure $Z$ checks restrict to distinct unit vectors on $T$,
+independent also of checks inside $Z$. Hence $U(n+|T|+1)\ge r+|T|$.
+
+\newpage
+\heading{7}{Finite verification and conclusion}
+
+\textbf{Enumeration claim.}
+\emph{If the minimum admissible graph has $\gamma\le16$, the first
+pass reports a survivor. If a reduced stabilizer network for $\zt$
+has $\gamma=17$ and Lemma~1 holds, the second pass reports a survivor.}
+
+Sections 3--4 reduce both claims to quotients of minimum degree two.
+For $k=14$ every completed quotient that passes the internal edge bounds
+would already count as a survivor. For smaller $k$, the program tests
+whole-component cuts, assigns the cycles to components, and refines each
+component into a trivalent tree with virtual ports. The appendices prove
+that some branch represents any putative witness throughout this process.
+A survivor is a quotient reaching a complete refinement without rejection.
+The program stops searching that quotient at its first survivor.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{7pt}
+\begin{tabular}{@{}crrrrrr@{}}
+\toprule
+Pass & $k$ & Representatives & Roots & Assignments & Calls & Survivors\\
+\midrule
+39 &14&0&0&0&0&0\\
+&13&4&4&80&80&0\\
+&12&28&28&641&1,684&0\\
+&11&149&148&2,420&27,001&0\\
+&10&1,295&1,120&11,267&814,954&0\\
+&9&16,613&12,614&49,664&4,812,952&0\\
+&8&306,573&216,258&216,258&28,260,908&0\\
+\cmidrule(l){3-7}
+&&324,662&230,172&280,330&\textbf{33,917,579}&0\\
+\midrule
+40 &14&0&0&0&0&0\\
+&13&4&0&0&0&0\\
+&12&28&2&6&29,864&0\\
+&11&149&11&135&336,290&0\\
+&10&1,295&61&684&3,853,942&0\\
+&9&16,613&473&3,877&162,344,194&0\\
+&8&306,573&5,009&16,395&100,842,210&0\\
+&7&1,516,267&51,447&51,447&30,577,450&0\\
+\cmidrule(l){3-7}
+&&1,840,929&57,003&72,544&\textbf{297,983,950}&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Representatives are quotient matrices after partial isomorphism reduction.
+Roots pass the whole-component tests. Assignments distribute virtual port
+pairs and triples. Calls count entries to the recursive refinement procedure,
+including its initial call on each assignment.
+
+\topic{Conclusion.}
+The first pass excludes cycle rank at most 16, as used in Lemma~1.
+In the second pass, all roots at $k=13$ are excluded before expansion.
+For $7\le k\le12$, the program accounts for $\beta=k-7\le5$ ordinary
+cycles. No refinement survives. Hence every connected network for $\zt$
+with binary bonds, 23 output leaves and pure stabilizer tensors of valence
+at most three has cycle rank at least 18. In particular
+$m-22\ge18$, proving Theorem~1. \hfill$\square$
+
+\topic{Reproduction.}
+Compile \src{src/verify40.cpp} twice in C++20 mode, first defining
+\src{A50\_CUT\_ONLY}, then with the default settings. Each executable
+accepts a worker count and optionally one $k$. Running both over their
+full ranges should give successful exits and all 15 rows above. The file
+\src{reference.tsv} also gives the degree-sequence and matrix counts
+and the largest number of fixed tree edges reached in each run.
+
+\newpage
+\heading{A}{Shortening tests and quotient enumeration}
+
+\topic{A.1 \quad Consequences of a cut.}
+Both \eqref{plain} and \eqref{condition} have the form
+$d(A)+d(B')\ge t$. Reject if $U(|A|)+U(|B'|)<t$. Otherwise record
+$d(A)\ge t-U(|B'|)$ and its symmetric counterpart. For a set of size
+above 12 transfer the lower bound to its complement by \eqref{dual}.
+Only two types of information need be retained for the tests below.
+
+\topic{Octads.}
+A set of size at most 11 with positive shortening contains an octad,
+the support of a weight-eight word of $G$. It contains just one, since
+distinct octads intersect in 0, 2 or 4 sites by orthogonality and distance.
+Call such a required set a container. Two containers with union of size
+below 12 must hold the same octad, so intersect them. When their
+intersection has size below eight, the octads must be distinct. Some
+$t\in\{0,2,4\}$ must fit in the intersection with $16-t$ sites available
+in the union.
+
+An eight-site container specifies an octad. If the symmetric difference
+of two known octads has size eight, it too is an octad. For containers
+of sizes nine and ten enumerate their 9 and 45 eight-subsets.
+Discard a candidate inconsistent with a known octad or with every
+candidate of another tested container. Allow intersection eight for
+identical candidates. A singleton list forces its candidate, and an empty
+list rejects. These tests require no choice of the coordinate ordering.
+
+\topic{Halves.}
+If $|A|=12$ and $d(A)\ge2$, both $A$ and $A^c$ have shortening
+dimension two. The three nonzero words on either half have total weight
+at least 24 and at most 24. They are octads and each site belongs to
+exactly two. Removing a site still leaves an octad. An octad cannot meet
+$A$ in one or seven sites, since it would meet one half in a singleton
+and violate orthogonality with an octad covering that site.
+
+Two such halves cannot meet in one or eleven sites, by the same covering
+argument. For an intersection of size ten their two subcodes span a
+space on 14 sites, of dimension at most three by \eqref{table}. Their
+intersection therefore contains an octad. The same applies to the two
+complements. An intersection of size two reduces to ten by complementing
+one half. These are the tests in \src{octads.hpp}.
+
+\topic{A.2 \quad Generating the matrices.}
+In \src{graphs.hpp}, \src{Enumeration} lists nondecreasing degree
+sequences summing to 46 with every degree at least two. Fill upper
+triangles by rows. A loop uses two ports. For each entry loop through
+all multiplicities consistent with the remaining degrees, available
+ports in later columns and the internal edge bounds of Section~4.
+Every partial internal count is a lower bound on its final value.
+When filling a diagonal, check the new vertex together with every
+subset of earlier vertices.
+
+Unprocessed vertices with equal degrees and identical filled column
+prefixes are interchangeable. Sort the entries into each such class in
+nonincreasing order. After completion, order the vertices using their
+adjacency data. Merge only matrices with identical full upper triangles
+after simultaneous row and column permutation. This can retain multiple
+representatives of one isomorphism class. The labels of a possible
+realization travel with the corresponding marked edges.
+
+\newpage
+\heading{B}{Opening cycles and refining the trees}
+
+\topic{B.1 \quad Virtual ports.}
+Consider a connected ordinary component. If an edge belongs to two
+distinct simple cycles, the component contains three internally disjoint
+paths between two vertices. Indeed take a segment of one cycle outside
+the other with both ends on it, and the two arcs joining its ends.
+Parallel edges may form a two-edge cycle. At either endpoint of the three
+paths all three incident edges are ordinary. Deleting that endpoint
+leaves its neighbors connected by the remaining paths. Record the three
+exposed ports as a triple. The cycle rank falls by two. A vertex already
+carrying a virtual port has ordinary degree below three, so it cannot be
+deleted in a later step.
+
+Repeat until the remaining cycles are edge-disjoint. Cut one edge of each
+cycle, including each loop, to form a pair of virtual ports. The remaining
+graph is a tree. The paths connecting the two ends of these pairs are
+edge-disjoint, so deleting any tree edge splits at most one pair.
+Restoring each triple as a vertex and each pair as an edge recovers the
+original component.
+
+For example, three internally disjoint paths between two vertices
+form two independent cycles. Removing one common endpoint leaves a tree
+with three virtual ports. Two disjoint cycles joined by a bridge instead
+give two pairs. The bridge separates neither pair.
+
+By Section~3, components of degree two or three need no virtual ports.
+The function \src{Search::assign} tries all distributions
+of $p_v$ pairs and $t_v$ triples to components of degree at least four
+with $\sum_v(p_v+2t_v)=\beta$. Number pairs and triples arbitrarily.
+The first pass has $\beta\le5$. On the second pass a surviving root
+requiring more than five cycles causes an error. The $k=13$ row in
+Section~7 checks that case before any cycle assignment.
+
+\topic{B.2 \quad Centroid splits.}
+A cell represents a connected part of the final tree awaiting refinement.
+Its slots are its direct ports and each incident fixed tree edge, the
+latter represented by all ports on the far side. For a cell with $d\ge4$
+slots, regard its slots as leaves. Starting at an internal vertex, move
+towards any branch containing more than half the leaves. Such a move
+cannot reverse, so it reaches a centroid. Its three arms have positive
+sizes summing to $d$, each at most $\lfloor d/2\rfloor$.
+
+Generate arms by increasing size. Single slots are available immediately.
+Every larger arm is the disjoint union of the two subarms at its first
+branch point. Test the cut along its attaching edge against the edges
+already fixed, using Appendix~C. Any actual arm passes since that edge
+exists in the completed tree. By induction the arm is generated.
+Two disjoint arms and their complement form a possible centroid triple
+when all three are available and satisfy the size bounds. Appendix~C
+describes the permutations used here. A tree edge splitting the leaves
+equally has a centroid at either end. Comparing the subset codes of its
+two sides retains at least one orientation.
+
+\topic{B.3 \quad Recursion.}
+Every unfinished cell must admit a triple. Choose one such cell and try
+each surviving triple. Split off each nonsingleton arm by a fixed edge,
+checking it also against earlier arms of this triple. An arm of size $a$
+replaces a degree $d'$ by degrees $a+1$ and $d'-a+1$, with
+$2\le a\le d'-2$. Thus the sum of positive excesses over degree three
+decreases by one per split. When all cells have degree at most three
+the refinement succeeds. The cell selection score affects only the order
+of this finite recursion.
+
+\newpage
+\heading{C}{Symmetries and partial cuts}
+
+\topic{C.1 \quad Permuting slots.}
+For the selected cell use the following permutations of the current
+partial graph, carrying the unknown output numbering along.
+\begin{itemize}
+\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\item Permute parallel marked edges to a fixed neighbor. Permute loops
+among themselves and swap their ends. Likewise permute complete virtual
+pairs at this cell and swap their ends.
+\item Permute the direct ports of a single virtual triple at this cell.
+Treat each split pair end and each fixed tree branch separately.
+\item Exchange untouched degree-two or degree-three neighbors that have
+identical marked multiplicities to every current cell and no virtual ports.
+The internal edge bound \eqref{volume} is zero for degree sum at most six.
+Hence such neighbors have no loops or edges to each other. The exchange
+extends to the whole partial graph.
+\end{itemize}
+The last operation permutes entire bundles of equal width. For a group of
+interchangeable bundles, a subset is specified up to these permutations
+by the nonincreasing list of counts taken from the bundles.
+\src{Shapes} in \src{trees.hpp} lists all these vectors. Their indices
+over the groups form a mixed-radix code. Each single-slot orbit is
+represented by taking one port in a single group.
+
+To join two arms, put the first in representative order. For each group
+permute the second count vector in every way that fits alongside the
+first. Among bundles with equal first count, sort the second counts.
+Within a bundle take the first arm's ports first, then the second's.
+These choices exhaust disjoint placements up to the permitted permutations.
+With one bundle or bundles of width one, addition of counts suffices.
+For an intermediate arm, sort the combined counts. For a centroid retain
+the relative placement, since it specifies the two children. Equal-size
+arms may be ordered by their list indices. The complement is forced.
+
+\topic{C.2 \quad Coloring a partial refinement.}
+Encode each fixed edge by the mask of ports on one side in its component.
+XOR the masks of the chosen crossing tree edges. Up to flipping the
+whole component, this gives the port colors, since two vertices have
+different colors exactly when their path crosses an odd number of
+chosen edges. Try both orientations of each component modulo global
+reversal, treating inserted midpoints as in Appendix~D.
+
+The two ends of marked edge $a$ use bits $a$ and $a+23$ in a 64-bit
+word. The next ten bits encode at most five virtual pairs and the next
+six encode at most two triples. Thus even when a tree edge points into
+a previously refined branch, its mask specifies every port on that side.
+
+Count one ordinary crossing per chosen tree edge and per split virtual
+pair. Give each deleted triple vertex the majority color of its ports,
+adding one crossing for each nonmonochromatic triple. This produces
+an actual cut of any completion. Color every unexpanded cell uniformly.
+The rule about splitting at most one pair from Appendix~B applies to
+each individual tree edge.
+
+\src{Cuts::start} tests whole components. \src{Cuts::check} tests a
+new tree edge alone and together with up to two earlier fixed edges.
+Tests with $z\ge11$ may be skipped. The cache key checks the quotient
+serial number, the full marked-port mask normalized by component
+flips, and $z$. Each virtual pair or triple belongs to one original
+component, so its cost is invariant under these flips. Omitting any
+coloring can only retain additional candidates.
+
+\newpage
+\heading{D}{Midpoint choices and a global axis assignment}
+
+\topic{D.1 \quad Midpoints.}
+If the far ends of a consecutive pair have the same color, test the
+midpoint in that color. This uses one necessary cut. If the far colors
+differ, one label crosses and one is exclusive. Let $h$ be the number of
+such split pairs. Temporarily omit their $2h$ labels and let $i_0,j_0,s$
+count the remaining left, right and crossing labels. With $t$ of the $h$
+midpoints placed on the left, the arguments of the cut rules are
+\[
+ i=i_0+t,\qquad j=j_0+h-t,\qquad x=s+h .
+\]
+Check \eqref{plain} using the dimension table for every $t$. When a
+shortening constraint can be extracted, use the actual label sets for
+each of the $2^h$ choices as needed. The first pass uses only these
+unmeasured cuts. The subsequent axis tests apply to the second pass.
+
+The degree-two vertices come first in the sorted degree sequence.
+There are no edges between them by \eqref{volume}. Numbering marked
+edges in upper-triangle order gives the two labels at midpoint $j$
+the consecutive indices $2j,2j+1$ starting at zero. This is why
+\src{exchange} can swap their roles with one bit permutation.
+
+Fix an axis and let $a,b$ count its occurrences at the left and right
+ends of the split pairs. By Lemma~4 these occurrences are on different
+pairs, so $a+b\le h$. Start with all midpoints on the right. Exactly
+$a$ of the crossing labels in these pairs have this axis. Moving a
+midpoint to the left changes this count by $-1,+1,0$ according as its
+left, right or neither endpoint carries the axis. Thus the attainable
+counts after $t$ moves are
+\[
+ a-u+v,\qquad
+ 0\le u\le a,\quad 0\le v\le b,\quad 0\le t-u-v\le h-a-b .
+\]
+Add the count on the $s$ single crossings. Each result $n_P$ must pass
+\eqref{condition} with the upper bounds \eqref{table}, using
+$|M|=n_Z$ for $Z$ and $|M|=x-n_P$ for $P=X,Y$.
+
+\src{prepare\_counts} in \src{tables.hpp} obtains these sets by taking
+or skipping each move. Enumerate the counts for all three axes. Their
+totals on the singles, left and right ends must be $s,h,h$ respectively.
+For each axis its two endpoint counts sum to at most $h$. Store allowed
+axis counts on all seven nonempty unions of the three classes, and the
+allowed single-crossing $Z$ counts given both endpoint $Z$ counts.
+Taking these projections may relax the constraints. When an assignment
+is specified, \src{Cut::condition} also imposes the relevant shortening
+tests on the actual crossing sets.
+
+\topic{D.2 \quad Propagation.}
+First choose the $Z$ set. For a constraint on a subset with $a$ selected
+and $b$ undecided positions, intersect its allowed counts with $[a,a+b]$.
+An empty intersection excludes the choice. If the only remaining value
+is an endpoint, all undecided bits of the subset are forced. Enforce
+Lemma~4 by forbidding the full count on each small $R_v$. Apply the
+diagonal and neighborhood tests of Section~6, and the measured $Z$ cuts
+with their octad tests.
+
+Partition the remaining sites into $X$ and $Y$ by the same procedure.
+For a subset with $n$ non-$Z$ sites test both the $X$ count and its
+complement to $n$. For a small $R_v$ with no $Z$, require both axes.
+The phase gate on every site fixes $\zt$ and exchanges $X,Y$ up to
+sign, so the first non-$Z$ label, if present, can be assigned $X$.
+Finally test the measured $X,Y$ cuts and octad conditions.
+
+\newpage
+\heading{D.3}{Why the search covers every witness}
+
+\topic{The invariant.}
+Suppose a witness exists. At a reachable partial graph it suffices that
+\emph{some} continuation represents the witness, with some bijection
+from its marked edges to the 23 physical coordinates. Every retained
+constraint must hold for every genuine continuation of that partial
+graph, with the corresponding physical code transported by the bijection.
+In the second pass the assigned axes travel with those coordinates.
+
+This holds at the root by Sections~3--6 and Appendix~A. Appendix~B
+gives a representation by virtual ports and trees. A coloring tested
+at an ancestor extends to any refinement by keeping each old cell
+monochromatic. Thus the earlier conditions remain necessary. When an
+arm is replaced by a representative from Appendix~C, permute the
+entire completion, including the coordinate assignment. It is again a
+completion of the same partial graph. The retained tests still apply
+even if only a subset of all valid tests was stored.
+
+The same argument justifies the count search in \src{Axes::possible}.
+Parallel marked edges between the same current cells may be permuted
+freely, with loops in their own bundle. Try each possible $Z$ count in
+a bundle, placing the selected edges first. After fixing $Z$, do this
+for $X$ among the remaining positions. Forced bits remain valid under
+these choices because they hold in every genuine completion. Trial axis
+assignments are used only to test existence. Only necessary consequences
+are passed to the outer recursion.
+
+\topic{Limits and termination.}
+In \src{axes.hpp} the inner feasibility search returns \emph{possible} if
+it exceeds 4,500 visits. Each cached cut result retains at most 16
+measured cuts. The octad and half lists hold at most 48 and 16 entries
+respectively. Excess tests can be discarded. These limits can only
+let more graphs proceed. The outer enumeration runs to exhaustion
+unless it finds a survivor or encounters an error. Representation bounds
+are checked, and an exception invalidates a run. All counting and
+pruning use integer operations.
+
+Consequently the representative of an actual witness can be continued
+until every cell has degree at most three. The function
+\src{Search::refine} would then return success, and the program would
+report a survivor and exit with failure. This proves the enumeration
+claim of Section~7.
+
+\vfill
+{\small
+\renewcommand{\refname}{\large\color{ink}References}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3pt}
+\bibitem{pr}
+A. Paetznick and B. W. Reichardt.
+\emph{Fault-tolerant ancilla preparation and noise threshold lower bounds
+for the 23-qubit Golay code}.
+\href{https://arxiv.org/abs/1106.2190v2}{arXiv:1106.2190v2}, Sections 2 and 6.
+\bibitem{kuprel}
+B. Kuprel. \emph{44 CNOTs in five layers and a lower bound of 37 at any
+depth for the Golay logical zero}.
+\href{https://github.com/Kuprel/oqm-a50/blob/f20f6764e3a299194ce650d8b66b70e0c51f4710/output/pdf/A50.pdf}{Revision f20f676},
+\oqp{162}.
+\bibitem{gulebay}
+T. M. G\"ulebay. \emph{State preparation and syndrome extraction for
+quantum error correction: exact CNOT counts for CSS states, measurements
+on superconducting processors, and schedules for bivariate bicycle codes}.
+\href{https://doi.org/10.5281/zenodo.24938991}{Zenodo
+v1.0}, Section 9.3, Tables 6--7. Gate lists and cyclic coordinates in
+\oqp{100}.
+\end{thebibliography}
+}
+\end{document}

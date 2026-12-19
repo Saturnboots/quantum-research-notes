@@ -1,5 +1,13 @@
 # Quantum research notes
 
+## A 40-CNOT lower bound for Clifford preparation of the quantum Golay logical zero
+
+Preparing the logical zero on 23 qubits requires at least 40 CNOTs at any depth with free single-qubit Cliffords. The computer-assisted proof first bounds Schmidt ranks across cuts, then uses a common choice of Pauli axes to rule out 39 CNOTs.
+
+[Read the paper](A50-golay-logical-zero/paper.pdf) · [LaTeX source](A50-golay-logical-zero/paper.tex) · [Verification code and instructions](A50-golay-logical-zero/README.md) · [Open Quantum Problems A50](https://openquantumproblems.com/p/A50)
+
+**Contributions.** AI selected the problem and generated the proof, code, paper and documentation.
+
 ## A boundary obstruction to the Scrooge hypothesis with a large purifying region
 
 Can a sufficiently large purifying region restore the min-entropy guarantee in the Scrooge hypothesis? Even when that region occupies one sixteenth of the grid, the gates crossing the boundary of the observed region can generate too little entanglement. The note proves a lower bound on the probability of this event for Haar and Clifford circuits.
