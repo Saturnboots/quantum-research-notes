@@ -1,0 +1,1252 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=22mm,bottom=24mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype,booktabs,xcolor,fancyhdr}
+\usepackage{hyperref}
+\ifdefined\pdfinfoomitdate \pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid \pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo \pdfsuppressptexinfo=15\fi
+\definecolor{ink}{HTML}{172C3D}
+\definecolor{teal}{HTML}{006961}
+\hypersetup{
+ pdftitle={Computational-basis optimality of nonlocal stabilizer entropy at Schmidt rank at most eight},
+ pdfauthor={Saturnboots},pdfcreator={},pdfproducer={},
+ colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal
+}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\fancyfoot[L]{\small\color{ink}\href{https://openquantumproblems.com/p/E27}{Open Quantum Problems \enspace E27}}
+\fancyfoot[R]{\small\color{ink}Saturnboots \enspace\textperiodcentered\enspace \thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\linespread{1.09}
+\raggedbottom
+\AtBeginDocument{%
+ \setlength{\abovedisplayskip}{5pt}
+ \setlength{\belowdisplayskip}{5pt}
+ \setlength{\abovedisplayshortskip}{3pt}
+ \setlength{\belowdisplayshortskip}{4pt}}
+\newcommand{\heading}[2]{\phantomsection\pdfbookmark[1]{#2}{sec#1}%
+  {\Large\bfseries\color{ink}#1\enspace #2\par}\nobreak\smallskip}
+\newcommand{\topic}[1]{\par\addvspace{6pt}{\bfseries\color{teal}#1}\enspace\ignorespaces}
+\newcommand{\ket}[1]{\lvert#1\rangle}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\cb}{\mathrm{CB}}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\C}{\mathbb C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\avg}[1]{\big\langle #1\big\rangle}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\pr}[1]{\ket{#1}\!\bra{#1}}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\xp}[2]{\href{https://github.com/heming-xiao/rank-seven-stabilizer-entropy/blob/04896eee2c449fdaa7e0fa98652afdd1f47dfd18/proof/rank7_#1.md}{#2}}
+\begin{document}
+
+\begin{center}
+ {\LARGE\bfseries\color{ink}Computational-basis optimality of nonlocal stabilizer\\[3pt]
+ entropy at Schmidt rank at most eight\par}
+ \vspace{6pt}
+ Published by \href{https://github.com/Saturnboots}{Saturnboots}
+ \quad\textperiodcentered\quad Research preprint
+\end{center}
+
+\textbf{Abstract.}
+We prove that the sorted computational-basis Schmidt representative
+minimizes the second stabilizer R\'enyi entropy over the local-unitary
+orbit of every bipartite pure qubit state of Schmidt rank at most eight.
+Both registers may contain arbitrarily many qubits. A skew-matrix
+inequality gives a determinant correction on every embedded eight-frame.
+We control the remaining overlap by two Pauli defects. Incidence counts
+on seven labels and four cubic inequalities give an analytic proof.
+
+\heading{1}{The minimum over local unitaries}
+For a pure state of $N=n_A+n_B$ qubits let
+\[
+ F(\psi)=2^{-N}\sum_{P\in\{I,X,Y,Z\}^{\otimes N}}
+             \langle\psi|P|\psi\rangle^4,\qquad
+ \cM_2(\psi)=-\log_2 F(\psi).
+\]
+Write $\mu_0\ge\cdots\ge\mu_{r-1}>0$ for the Schmidt amplitudes across
+$A|B$ and set $\ket{\psi_{\cb}}=\sum_{i<r}\mu_i\ket i_A\ket i_B$,
+using binary labels padded on the left on each side.
+
+\textbf{Theorem.} \emph{If $r\le8$, then}
+\[
+ \boxed{\min_{V_A\in U(2^{n_A}),\, V_B\in U(2^{n_B})}
+ \cM_2((V_A\otimes V_B)\psi)=\cM_2(\psi_{\cb}).}
+\]
+\emph{Pad the list to length eight with zeros and put $p_i=\mu_i^2$.
+Let $\cP$ consist of the fourteen four-subsets of $\{0,\ldots,7\}$
+with bitwise XOR zero. The maximum purity is}
+\begin{equation}
+ F_{\cb}=7\Big(\sum_i p_i^2\Big)^2-6\sum_i p_i^4
+   +168\sum_{I\in\cP}\prod_{i\in I}p_i+1344\prod_{i=0}^7\mu_i .
+ \label{eq:answer}
+\end{equation}
+
+The theorem concerns Conjecture~1 of Sierant~\cite{S}, listed as
+\href{https://openquantumproblems.com/p/E27}{Open Quantum Problems E27}.
+Sierant proves the claim through rank six and for dyadic staircases.
+Xiao~\cite{X} treats rank seven in arbitrary registers. Kang~\cite{K}
+proves the full eight-dimensional case on two three-qubit registers.
+In larger registers the unitaries can rotate all eight Schmidt vectors
+into additional modes. The theorem permits these rotations independently
+on the two sides. For example, on three and five qubits with amplitudes
+proportional to $(8,7,6,5,4,3,2,1)$, the optimum is $473957/751689$.
+
+\topic{Proof strategy.}
+We use Sierant's sector identity and compression theorems.
+Section~3 extends Kang's correction to arbitrary embeddings using four
+skew blocks. Sections~4--6 adapt Xiao's two probes. Sections~7--8 bound
+their signed overlap by seven-label counts. Sections~9--14 give the
+quantitative estimates on the probes. Sections~15--16 finish by
+completing squares. In particular, the proof requires only the
+four explicit polynomial checks on page~\pageref{eq:finish} for
+the final scalar comparison.
+
+\vfill
+{\small\textbf{Contributions.} AI selected the problem, developed the proof and wrote the paper.}
+
+\newpage
+\heading{2}{Reduction to a single orthonormal frame}
+Append leading $\ket0$ ancillas until both local dimensions are
+$D=2^n\ge8$. This preserves both purities being compared, since
+$F$ is multiplicative and $F(\ket0)=1$. Every original local operation
+extends by the identity. Conversely, the sorted representative in the
+original registers attains the padded reference value.
+
+On one register let $P_s$ denote the Hermitian Pauli of label
+$s=(x,z)\in\F^{2n}$. Write $[s,t]$ for the symplectic form,
+$\chi_s(t)=(-1)^{[s,t]}$ and $\epsilon_s=(-1)^{x\cdot z}$, so
+$P_s^T=\epsilon_s P_s$. By the diagonal reduction of
+\cite[Lemma 1]{S}, the maximum purity on the balanced cut is the
+maximum over complex orthonormal frames $u_0,\ldots,u_7$ of
+\[
+  \cG=D^{-2}\sum_{s,t}\big[\tr(P_s N_0 P_t N_0)\big]^4,\qquad
+  N_0=\sum_i\mu_i\pr{u_i},\qquad C=N_0^2.
+\]
+Indeed, let $M$ be the diagonal amplitude matrix and put
+$B_s(V)=M^{1/2}V^\dagger P_s V M^{1/2}$.
+For the state $(V_A\otimes\overline{V_B})\ket{\psi_{\cb}}$,
+$D^2F$ is the Hilbert--Schmidt inner product of
+$\sum_s B_s(V_A)^{\otimes4}$ and $\sum_t B_t(V_B)^{\otimes4}$
+by transposing the second Pauli and taking fourth powers.
+Cauchy--Schwarz bounds it by the larger squared norm. Conjugation
+of the second local unitary is a bijection.
+
+Use ordinary exterior products, with increasing wedges $u_I$ of
+orthonormal vectors of norm one. Define
+\[
+ \eta=4/D,\quad m=D/2,\quad \Pi=D^{-2}\sum_s\Lambda^4(P_s),\quad
+ H=\Pi/\eta,\quad x_I=\ip{u_I}{H u_I},\quad A=\Lambda^4(N_0).
+\]
+The fourth powers remove all Pauli phases, so $\Pi$ is a projector.
+With $I$ ranging over four-subsets of the eight labels, put
+\[
+  L=\tr(HA^2)=\sum_I x_I\prod_{i\in I}p_i,\qquad
+  Q=\tr(HAHA),\qquad \cI=7\Big(\sum_i p_i^2\Big)^2-6\sum_i p_i^4.
+\]
+Sierant's identity~\cite[Proposition 2]{S} reads
+\begin{equation}
+           \cG=\cI+72L+96Q-\cD,\qquad \cD\ge0 .                 \label{eq:master}
+\end{equation}
+A star denotes the computational frame. In the coordinate wedge
+basis $H$ has entry one between parallel affine planes and zero
+elsewhere. Each plane in the first eight points has one disjoint
+parallel mate there. Thus $x_I^*=\one_{I\in\cP}$,
+$Q^*=L^*+14\prod_i\mu_i$ and $\cD^*=0$, giving \eqref{eq:answer}.
+
+\topic{Inputs from Sierant.}
+For label sets of the indicated sizes and $i\in Z$ we use
+\begin{equation}
+ \sum_{I\supset T}x_I\le1\ (|T|=3),\qquad
+ \sum_{I\subset Y}x_I\le1\ (|Y|=5),\qquad
+ \sum_{i\in I\subset Z}x_I\le2\ (|Z|=6).                         \label{eq:rows}
+\end{equation}
+These are the completion, five-plane and two-link bounds in
+\cite[appendix on the antisymmetric stabilizer subspace]{S}.
+For any three-form $\omega$, summing $\norm{H^{1/2}(u_j\wedge\omega)}^2$
+over a full basis gives $\norm{\omega}^2$ by the unitary annihilation
+tensor. Uniform occupation and rank-seven compression give
+\begin{equation}
+ \Pi n_x\Pi=\eta\Pi,\qquad
+ P_{\Lambda^4 S} H P_{\Lambda^4 S}\preceq P_{\Lambda^4 S}
+ \quad(\dim S\le7),                                               \label{eq:op}
+\end{equation}
+where $n_x$ projects onto wedges containing a unit vector $x$.
+We use the operator version of the five-plane bound in Section~14.
+
+\newpage
+\heading{3}{Four skew blocks and the determinant correction}
+\textbf{Lemma 1.} \emph{For every orthonormal eight-frame,}
+\begin{equation}
+                  Q\le L+14\prod_{i=0}^7\mu_i .                  \label{eq:det}
+\end{equation}
+
+For a skew matrix $S$ put $b(S)=\sum_{i<j} S_{ij}e_i\wedge e_j$ and
+$\phi(S)=b(S)\wedge b(S)/2$. The entries of $\phi$ are the principal
+Pfaffians of order four. The skew Paulis, indexed by
+$\cS=\{s:\epsilon_s=-1\}$, give an orthonormal basis
+$E_s=b(P_s)/\sqrt m$ of $\Lambda^2\C^D$. In this normalization,
+\begin{equation}
+                H=\frac1{3m}\sum_{s\in\cS}\pr{\phi(P_s)} .         \label{eq:frame}
+\end{equation}
+Indeed $\Lambda^2(P_t)E_s=\epsilon_t\chi_s(t)E_s$. Hence the invariant
+space of the paired action on two copies of $\Lambda^2$ has basis
+$E_s\otimes E_s$. The adjoint of the isometric inclusion of
+$\Lambda^4$ into these two copies takes $v\otimes w$ to
+$v\wedge w/\sqrt6$, since each four-set has six ordered splits.
+Compress the invariant projector through this inclusion and divide by
+$\eta$ to obtain \eqref{eq:frame}. This also follows from the wedge-square
+frame in~\cite{S}.
+
+Suppose $\operatorname{rank}S\le8$. By unitary congruence,
+$b(S)=\sum_{j=1}^4 s_j f_{2j-1}\wedge f_{2j}$ in an orthonormal
+frame, with $s_j\ge0$ and zeros allowed. To see the pairing, the
+antilinear map $Jx=S\bar x$ squares to $-SS^\dagger$. On each
+positive $s^2$ eigenspace of $SS^\dagger$, $J/s$ is antiunitary
+and squares to $-I$, giving orthogonal pairs.
+
+Index the six terms of $\phi(S)$ by the edges $e=ij$ of $K_4$.
+Let $f_e$ be the four-wedge of blocks $i,j$ and $b_e=s_i s_j$.
+Partition the edges into three pairs of disjoint edges. Selecting one
+from each pair gives a star or a triangle. A star has a common occupied
+direction, so $H^{1/2}$ is contractive on its span by
+$H^{1/2}n_xH^{1/2}=\Pi$. A triangle is supported in six dimensions,
+so \eqref{eq:op} gives the same conclusion.
+
+From each pair $e,e'$ choose an edge with probabilities proportional
+to $b_e,b_{e'}$ and give the selected wedge coefficient $b_e+b_{e'}$.
+A zero pair can be resolved either way. The expected vector is
+$\phi(S)$. Convexity of the squared norm now gives
+\begin{equation}
+ \norm{H^{1/2}\phi(S)}^2
+ \le\sum_{\{e,e'\}}(b_e+b_{e'})^2
+ =\norm{\phi(S)}^2+6s_1s_2s_3s_4 .                                \label{eq:star}
+\end{equation}
+Apply this to $S=N_0P_tN_0^T$, so $\phi(S)=A\phi(P_t)$.
+Writing $U=(u_0,\ldots,u_7)$ and $T_t=U^\dagger P_t\bar U$, the
+top exterior product gives $s_1s_2s_3s_4=(\prod_i\mu_i)|\operatorname{Pf}T_t|$.
+The four paired singular values of $T_t$ are at most one. Thus
+\[
+ |\operatorname{Pf}T_t|\le(\norm{T_t}_{\rm HS}^2/8)^2
+ \le\norm{T_t}_{\rm HS}^2/8,\qquad
+ \sum_{t\in\cS}\norm{T_t}_{\rm HS}^2=2\binom82m=56m
+\]
+by Parseval in the $E_t$ basis. Sum \eqref{eq:star} and divide by $3m$.
+Equation~\eqref{eq:frame} identifies the two squared-norm sums with
+$Q$ and $L$. The correction has coefficient $6\cdot56/(3\cdot8)=14$.
+This proves the lemma. By \eqref{eq:master}, it remains to show
+\begin{equation}
+                    168E\le\cD,\qquad E=L-L^* .                 \label{eq:goal}
+\end{equation}
+
+\newpage
+\heading{4}{Two components of the Pauli defect}
+We follow the two-probe strategy of Xiao~\cite{X}, deriving the
+estimates in our normalization. All inner products on Hermitian
+operators are real Hilbert--Schmidt products, with norm $\norm{\cdot}_2$.
+Set
+\[
+ J(B,C)=D^{-2}\sum_{[s,t]=1}\tr(BP_s)^2\tr(CP_t)^2 ,
+\]
+summing over ordered pairs. This is the squared norm of
+$\cA(B\otimes C)$, where $\cA$ retains the anticommuting Pauli pairs.
+In the $E_s$ basis of $\Lambda^2$, let
+\[
+ (\cB K)_{st}=\tfrac12(K_{st}-\chi_s(t)\overline{K_{st}}),
+ \qquad Y=\cB(\Lambda^2 C).
+\]
+This real orthogonal projection satisfies
+$Y=\cA(C\otimes C)|_{\Lambda^2}$. Indeed the matrix entry before
+projection is $\tr(P_s C P_t C^T)/D$. In its expansion the labels
+$s,i,t,j$ must sum to zero. Complex conjugation reverses the four
+Hermitian factors, producing the sign $\chi_s(t)\chi_i(j)$.
+The formula follows and polarizes in $C$.
+
+For an unordered edge $e=ij$ let $P_{ij}(s)=|\ip{u_i}{P_s\bar u_j}|^2$,
+$s\in\cS$. Use the scaled sum $\avg{f}=m^{-1}\sum_{s\in\cS}f(s)$.
+Since $P_{ij}(s)=m|\ip{E_s}{u_i\wedge u_j}|^2$, we have
+$\avg{P_{ij}}=1$. For $K=\sum_e t_e\pr{u_e}$ with $u_e=u_i\wedge u_j$,
+$t_e\in\mathbb R$, and $S_t=\sum_e t_e P_e$, one has
+\begin{equation}
+ 2\norm{\cB K}_2^2=\sum_e t_e^2+
+  \sum_{e\cap f=\varnothing}t_e t_f x_{e\cup f}-\avg{S_t^2}.       \label{eq:transport}
+\end{equation}
+The edge pairs are ordered. To verify the identity, let $B=K\circ K$
+be the entrywise square and $\mathsf P$ the projector onto the
+invariant four-wedges in the $E_s\otimes E_s$ coordinates. The
+wedge-square Gram identity of~\cite{S} gives
+$\Sigma=3D\mathsf P/2-(D-2)I/2$ with zero diagonal and off-diagonal
+$-\chi_s(t)$. Expanding $2\norm{\cB K}_2^2$ gives
+$\tr K^2-\tr B+\tr(\Sigma B)=
+\tr K^2-m\tr B+(3D/2)\tr(\mathsf P B)$.
+Here $K_{ss}=S_t(s)/m$ and $\tr(\mathsf P B)$ is the trace of
+$K\otimes K$ on invariant four-wedges. Each disjoint pair contributes
+$t_et_f\eta x_{e\cup f}/6$, by the ordered splitting in Section~3.
+Overlapping pairs vanish. This yields \eqref{eq:transport}.
+
+\textbf{Lemma 2.} \emph{The defect in \eqref{eq:master} satisfies}
+\begin{equation}
+                    \cD\ge 2J(C,C)+24\norm{Y}_2^2 .             \label{eq:def}
+\end{equation}
+In the proof of Proposition~2 of~\cite{S}, $D^2D_{22}\ge32\mathcal R_D
+=16\norm Y_2^2$ by the mixed-sector certificate.
+Indeed $(\Lambda^2N_0)^2=\Lambda^2C$. For each off-diagonal entry
+of this square, $\cB$ selects the real part for anticommuting
+labels and the imaginary component for commuting labels.
+The sum $\mathcal R_D$ counts each unordered pair once.
+The other retained
+term is $\Delta_D(C)/D=3T^2-2V+24L-D^{-1}\sum_s c_s^4$, where
+$T=\tr C^2$, $V=\tr C^4$, $c_s=\tr(CP_s)$. To evaluate it, set
+$S_C=\sum_{i<j}p_i p_jP_{ij}$ and
+$z_s=\tr(CP_s\bar C P_s)=D^{-1}\sum_t\epsilon_t\chi_s(t)c_t^2$.
+On $\cS$ we have $z_s=2S_C(s)$. Orthogonality and
+$\sum_s\epsilon_s\chi_t(s)=D\epsilon_t$ give
+\[
+ \sum_s z_s^2=\sum_t c_t^4,\qquad
+ \sum_s\epsilon_s z_s^2=D^{-1}\sum_{i,j}\chi_i(j)c_i^2c_j^2
+                          =D(T^2-2J(C,C)).
+\]
+Subtracting yields $4\avg{S_C^2}=D^{-1}\sum_s c_s^4-T^2+2J(C,C)$.
+By \eqref{eq:transport},
+$2\norm Y_2^2=(T^2-V)/2+6L-\avg{S_C^2}$.
+Thus $\Delta_D(C)/D=2J(C,C)+8\norm Y_2^2$, proving \eqref{eq:def}.
+
+\newpage
+\heading{5}{Probes from the first three spectral gaps}
+Subtract $\ell=p_7$ from the eight probabilities. Write the result as
+\[
+ (a+H_1,a+H_2,a+H_3,a,b,c,d,0),\qquad
+ (H_1,H_2,H_3)=(h+k+q,k+q,q).
+\]
+All gaps are nonnegative, $a\ge b\ge c\ge d\ge0$. We shall use
+\begin{equation}
+ g=hq,\quad \Delta=k(h+k+q),\quad
+ R=k^2\big(k^2+(h^2+q^2)/2\big),\qquad w=b(c-d).                \label{eq:gaps}
+\end{equation}
+The unshifted probabilities still define $C$, $Y$ and $S_C$.
+Let $F_j$ project onto the first $j$ directions $u_0,\ldots,u_{j-1}$.
+Define two operators and two functions on $\cS$ by
+\[
+ u'=\cB(\pr{u_{01}}),\qquad u=\cB(\pr{u_{01}}+\pr{u_{02}}),\qquad
+ P'=P_{01},\quad P=P_{01}+P_{02}.
+\]
+The skew unitary row norms give $0\le P'\le P\le1$. By
+\eqref{eq:transport} and polarization,
+\begin{equation}
+ \begin{aligned}
+ \kappa'&=2\norm{u'}_2^2=\avg{P'(1-P')},&
+ \kappa&=2\norm u_2^2=\avg{P(1-P)},\\
+ \rho&=2\ip{u}{u'}=\avg{P'(1-P)}\ge0,&
+ \avg{P'}&=1,\quad \avg{P}=2 .
+ \end{aligned}                                                   \label{eq:kappa}
+\end{equation}
+
+\textbf{Lemma 3.} \emph{The anticommuting part satisfies}
+\begin{equation}
+                   2J(C,C)\ge g^2\kappa+R\kappa'.               \label{eq:anti}
+\end{equation}
+For Hermitian $A,B$, Parseval gives
+$J(A,B)=(4D)^{-1}\sum_s\tr(AP_s)^2\norm{[B,P_s]}_2^2$.
+In the eigenbasis of $C$ each squared eigenvalue difference dominates
+the sum of the squares of the intervening gaps. Apply this first in
+one slot, then in the other by symmetry. With $J_{ij}=J(F_i,F_j)$
+and $(d_1,d_2,d_3)=(h,k,q)$ we get
+$J(C,C)\ge\sum_{i,j=1}^3d_i^2d_j^2J_{ij}$.
+
+Let $A=\cA(F_1\otimes F_3)$ and $B=\cA(F_3\otimes F_1)$.
+Polarization gives $u=(A+B)|_{\Lambda^2}$, so
+$\kappa\le4(J_{13}+\ip AB)$. Regrouping the four Pauli coefficients
+in $\ip AB$ and applying Cauchy--Schwarz gives
+$|\ip AB|\le\sqrt{J_{11}J_{33}}$. Hence
+\[
+ 2(h^4J_{11}+q^4J_{33}+2g^2J_{13})\ge
+ 4g^2(\sqrt{J_{11}J_{33}}+J_{13})\ge g^2\kappa.
+\]
+Similarly $J_{22}\ge\norm{u'}_2^2=\kappa'/2$.
+
+For a projection $F$ write $\lambda_F(U)=\tr F-\tr(FUFU)$ for a
+Hermitian Pauli $U$. If $F$ has odd rank and $U,V$ anticommute, then
+$\lambda_F(U)+\lambda_F(V)\ge1$. Indeed averaging $F$ under conjugation
+by $I,U,V,UV$ gives a positive contraction of even eigenvalue
+multiplicities, since $V$ exchanges the $U$ signs on each eigenspace.
+At fixed odd trace the squared norm therefore falls by at least $1/2$
+(fill pairs to one, then one pair to $1/2$). The decrease is
+$(\lambda_F(U)+\lambda_F(V)+\lambda_F(iUV))/4$. The last leakage is
+bounded by the first two together, since
+$\lambda_F(P_s)=2D^{-1}\sum_{[s,t]=1}\tr(FP_t)^2$.
+
+Insert this odd-rank inequality into $J_{22}$ for $F=F_j$, $j=1,3$.
+Summing one index and using $\lambda_{F_2}\le2$ gives
+$J_{22}\le(2/D)\sum_s\tr(F_2P_s)^2\lambda_{F_j}(P_s)=4J_{2j}$.
+The terms involving $k$ give
+\[
+ 2k^4J_{22}+4k^2(h^2 J_{12}+q^2J_{23})
+ \ge (2k^4+k^2(h^2+q^2))J_{22}\ge R\kappa',
+\]
+completing the proof of \eqref{eq:anti}.
+
+\newpage
+\heading{6}{A prefix bound and a signed comparison}
+Put $M=p_0p_1+p_2p_3+p_4p_5+p_6p_7$ and
+$S_6=\sum_{0\le i<j<6}P_{ij}$. Pointwise on the skew labels,
+\begin{equation}
+ S_C\le M-\Delta(1-P')-g(1-P)-w(3-S_6).                        \label{eq:match}
+\end{equation}
+Here is a direct proof. For $i\le j$ let $R_{ij}$ be the sum in the
+first $i$ rows and first $j$ columns of the symmetric matrix
+$(P_{ab})_{0\le a,b<8}$, with zero diagonal. Row sums are at most one,
+and $R_{ii}\le2\lfloor i/2\rfloor$ because an odd skew principal
+submatrix has a kernel and every singular value is at most one.
+The adjacent pairing $01,23,45,67$ attains these diagonal bounds
+and $R_{ij}=i$ when $i<j$.
+
+Expand the dot product with the probabilities in gaps
+$\gamma_i=p_{i-1}-p_i$ for $1\le i\le8$, taking $p_8=0$. In
+$S_C$ the coefficient of $\gamma_i\gamma_j$ is $R_{ij}$ for $i<j$
+and $R_{ii}/2$ for $i=j$. The adjacent pairing gives $M$.
+The shortfalls for $(1,2),(2,2),(2,3)$ are at least $1-P'$,
+since $R_{23}\le1+P'$ by the odd three-set bound. The shortfall
+for $(1,3)$ is $1-P$. Those for $(5,6),(6,6),(6,7)$ are at least
+$3-S_6$, since $R_{56}\le2+S_6$ and $R_{67}\le S_6+3$ by adding
+the internal sums on the two prefixes. The three products in this
+last group sum to $b(c-d)$. The first group has sum
+$\gamma_2(\gamma_1+\gamma_2+\gamma_3)=\Delta$ and
+$\gamma_1\gamma_3=g$. This proves \eqref{eq:match}.
+
+Let
+\[
+ U_i=\sum_{I\supset\{0,i\}}(x_I-x_I^*)\prod_{j\in I\setminus\{0,i\}}p_j
+ \quad(i=1,2),\qquad U=U_1+U_2.
+\]
+The reference partners of $01$ are $23,45,67$, and those of $02$
+are $13,46,57$. Including the fixed edge, their scores are $M$ and
+$M-\Delta-w$. Polarize \eqref{eq:transport} against $Y$, and use
+\eqref{eq:match} multiplied by $P'$ and $P$, respectively. This gives
+\begin{align}
+ 2\ip{u'}Y&=U_1+M-\avg{P'S_C}\ge U_1+\Delta\kappa', \notag\\
+ 2\ip uY&=U+2M-\Delta-w-\avg{P S_C}\notag\\
+ &\ge U+g\kappa+\Delta\rho-w(\avg{P S_6}-5).                     \label{eq:probes}
+\end{align}
+For example, in the shared bound the $\Delta$ term contributes
+$\Delta(\avg{P(1-P')}-1)=\Delta\rho$, while the $w$ term contributes
+$w(\avg{P(3-S_6)}-1)=w(5-\avg{P S_6})$. We shall prove
+$\avg{P S_6}\le5+17\kappa$ in Sections~11--13. For $0\le s\le g$,
+expand $\norm{Y-su-\Delta u'}_2^2\ge0$ and use
+\eqref{eq:def}, \eqref{eq:anti} and \eqref{eq:probes}. The two
+terms involving $\rho$ cancel since
+\[
+ \norm{su+\Delta u'}_2^2=
+ \tfrac12(s^2\kappa+\Delta^2\kappa')+s\Delta\rho .
+\]
+We obtain
+\begin{equation}
+ \cD\ge24(sU+\Delta U_1)+(12\Delta^2+R)\kappa'
+      +[g^2+12s(2g-34w-s)]\kappa .                             \label{eq:budget}
+\end{equation}
+We shall take $s=(g-17w)_+$, where $z_+=\max(z,0)$. Then the square
+bracket equals $g^2+12s^2$. To prove \eqref{eq:goal} it suffices to
+bound $24(7E-sU-\Delta U_1)$ by the last two terms of
+\eqref{eq:budget}. The signed expression lets us shift the spectrum
+without shifting either of the Pauli defects.
+
+\newpage
+\heading{7}{Counting incidences on seven labels}
+Throughout Sections~7--8 let $0\le s\le g$. Expand
+$7E-sU-\Delta U_1$ using $p_i=t_i+\ell$. For a proper subset
+$T$ of a four-set $I$, the coefficient of $\ell^{4-|T|}$ obtained
+by retaining the labels of $T$ is
+\[
+    7\prod_{i\in T}t_i-
+    \sum_{e\subseteq T,\ e=01,02}\lambda_e\prod_{i\in T\setminus e}t_i,
+    \qquad \lambda_{01}=s+\Delta,\quad\lambda_{02}=s .
+\]
+This is nonnegative since $g\le t_0t_2\le t_0t_1$ and
+$\Delta\le t_0t_1$. In the eight-frame the mass $\sum_{I\supseteq T}x_I$
+is at most $14,7,3,1$ for $|T|=0,1,2,3$, by summing the completion
+bound \eqref{eq:rows}. The reference attains all four bounds.
+Thus all terms containing $\ell$ contribute a nonpositive amount to
+the difference. In the remaining terms $t_7=0$, and both probes
+use only labels $0,1,2$. We can now restrict all sums to
+$S=\{0,\ldots,6\}$.
+
+Write $T=\sum_I x_I$, $T_i=\sum_{I\ni i}x_I$,
+$V_{ij}=\sum_{I\supset\{i,j\}}x_I$, with $I\subset S$.
+The seven reference four-sets are the complements of the lines of
+a Fano plane. Equivalently, deleting label 7 removes seven planes,
+three through each retained point and one through each retained pair.
+Thus the reference values of $T,T_i,V_{ij}$ are $7,4,2$. Define
+\[
+ \begin{gathered}
+ D_* =7-T,\qquad d_i=4-T_i,\qquad v=V_{01}-2,\qquad v_2=V_{02}-2,\\
+ n_0=v+v_2,\qquad V=v_+,\qquad W=\max(n_0,V/2).
+ \end{gathered}
+\]
+Here $V,W$ measure the only two excesses needed in the proof. We claim
+\begin{equation}
+       d_i\ge W\quad(i=0,1,2),\qquad D_*\ge V+2W,\qquad n_0\le1/2 .
+                                                                    \label{eq:inc}
+\end{equation}
+For any distinct $i,j$, the six-label bound gives
+$T_i-V_{ij}\le2$. Since $\sum_{j\ne i}V_{ij}=3T_i$, summing over
+the six choices of $j$ gives $T_i\le4$.
+Omitting $j=1$ in the sum for $i=0$ gives $2T_0+V_{01}\le10$,
+so $d_0\ge v/2$, and likewise $d_1\ge v/2$.
+Omitting both $1,2$ gives $T_0+V_{01}+V_{02}\le8$,
+so $d_0\ge n_0$. Also $T_0\ge V_{01}+V_{02}-1$ by completion of
+$012$, whence $n_0\le1/2$.
+
+For any three labels, the sum of the three $V_{ij}$ on their pairs
+is at most six. Indeed sum the five-plane bound over the six ways to
+add two of the remaining four labels. Four-sets meeting the triple
+twice are counted once and those meeting it three times are counted
+three times. Consequently $n_0\le 2-V_{12}\le\min(d_1,d_2)$ and
+$v\le (2-V_{02})+(2-V_{12})\le2d_2$.
+Finally the five-plane bound outside $i,j$ says
+$T-T_i-T_j+V_{ij}\le1$, or $D_*\ge d_i+d_j+V_{ij}-2$.
+Use $01$ if $v\ge0$, and $02$ if $v<0$ and $n_0>0$.
+In the remaining case $D_*\ge0$ follows by summing $T_i\le4$.
+
+\topic{The estimate to be proved.}
+For all choices of $s$ as above we will show
+\begin{equation}
+ \begin{aligned}
+ 7E-sU-\Delta U_1\le{}&
+ 6\Delta d^2 V+(7g-s)cd\,W\\
+ &-7bcd\,[a(V+2W)+(h+2k+3q)W].
+ \end{aligned}                                                     \label{eq:exterior}
+\end{equation}
+The negative terms come from the constant and linear parts of an
+expansion in the three increments $H_1,H_2,H_3$.
+
+\newpage
+\heading{8}{The signed exterior estimate}
+Start with weights $(a,a,a,a,b,c,d)$ on $S$. Expand the shifted
+expression of Section~7 in the first three increments, keeping
+$s,\Delta$ fixed as coefficients. In the constant term of $E$,
+choose each of $4,5,6$ independently with probabilities $b/a,c/a,d/a$
+and always include $0,1,2,3$. The value is $a^4$ times the expected
+mass difference on the selected set. The case $a=0$ follows directly.
+For each size $4,5,6,7$ the reference masses $1,1,3,7$ are maximal
+by \eqref{eq:rows} and Section~7. In size six sum the six single-label
+bounds and divide by four. For the linear coefficient of each $H_i$
+the same argument uses $a^3$ and the masses through the fixed label,
+with maxima $1,1,2,4$. Keeping the deficit only when all seven
+labels are selected therefore bounds these terms of $7E$ by
+$-7bcd[aD_*+(H_1+H_2+H_3)W]$.
+
+For $e=01,02,12$ define the base-weighted completion difference
+\[
+ B_e=\sum_{e\subset I\subset S}(x_I-x_I^*)\prod_{j\in I\setminus e}z_j,
+ \qquad (z_j)_{j=0}^6=(a,a,a,a,b,c,d).
+\]
+The pair terms, including both probes, are
+\[
+ 6\Delta B_{01}+(7g-s)(B_{01}+B_{02})
+     +7H_2 H_3(B_{01}+B_{02}+B_{12}).
+\]
+Indeed $H_1H_2-H_1H_3=\Delta$ and $H_1H_3-H_2H_3=g$.
+The coefficient of the triple completion difference is
+$7H_1H_2H_3-(s+\Delta)H_3-sH_2\ge0$. Its reference completion
+has the largest available weight $a$, so this term is nonpositive.
+
+\topic{Pair terms.}
+Sum over the first $r=1,2,3$ edges in the order $01,02,12$.
+For each edge, the remaining list has weights $(a,a,b,c,d)$.
+Let $A_j$ sum the masses of completions internal to the first $j$
+positions of those lists. Let $R_{ij}$ sum the oriented completion
+masses from the first $i$ positions to the first $j$, for $i\le j$.
+Thus $R_{jj}=2A_j$ and $R_{j,j+1}=A_j+A_{j+1}$.
+In the expansion in the gaps $(a-b,b-c,c-d,d)$, the diagonal
+coefficients are $A_j$ and the cross coefficients are $R_{ij}$,
+with positions $j=2,3,4,5$.
+
+Each position has degree at most one by triple completion.
+Consequently $R_{2j}\le2r$, $R_{35}\le3r$, with equality in the
+reference. Also $A_3\le r$ by the five-plane bound. For $A_4$ all
+completions use the first six labels. For $r=1$ the degree bound gives
+two. For $r=2$ count through label 0 and add the common triple, giving
+$2+1=3$. For $r=3$ sum over the three five-sets containing $012$
+in the first six labels, then add one triple completion, giving four.
+Thus $A_4\le r+1$. The bounds on $A_3,A_4$ are attained by the
+reference, which pairs the two remaining top labels and uses the
+extra pairs $45,46,56$, respectively.
+
+Only $R_{45}$ and $A_5$ remain. For $r=1$, $R_{45}\le4$ by degrees
+and $A_5=2+v$. For $r=2$, $A_5=4+n_0$ and $R_{45}\le7+n_0$.
+For $r=3$, Section~7 gives $A_5\le6$, hence $R_{45}\le10$.
+The reference has $v=n_0=0$ and attains each baseline.
+For instance, for $r=2$ the excess is bounded by
+$(c-d)d\,n_0+d^2 n_0=cd\,n_0$, with both terms carrying the
+same signed $n_0$. This proves
+\[
+ B_{01}\le d^2v,\qquad B_{01}+B_{02}\le cd\,n_0,\qquad
+ B_{01}+B_{02}+B_{12}\le0 .
+\]
+Combining these estimates with \eqref{eq:inc} proves \eqref{eq:exterior}.
+
+\newpage
+\heading{9}{Geometry of a fixed pair}
+We prove the following three estimates in Sections~9--14.
+\begin{equation}
+  V\le\tfrac{21}{10}\kappa',\qquad
+  \max(V,W)\le\tfrac{128}{15}\kappa,\qquad
+  \avg{P S_6}\le5+17\kappa .                                      \label{eq:geo}
+\end{equation}
+For a five-space $Y_5$ with orthonormal basis $y_1,\ldots,y_5$ let
+$M_Y$ be the operator on two-forms with quadratic form
+\[
+ \mathcal V(\alpha;Y_5)=\sum_{i<j}
+       \norm{H^{1/2}(\alpha\wedge y_i\wedge y_j)}^2 .
+\]
+For $\alpha=u_i\wedge u_j$ and the five remaining directions of $S$
+this is $V_{ij}$. Apply the full completion identity to
+$\alpha\wedge y_i$ and sum over $i$. Each chosen pair appears twice,
+so $0\preceq M_Y\preceq(5/2)I$. Put $L_Y=2I-M_Y$. Then
+$\norm{L_Y-3I/4}_{\rm op}\le5/4$.
+
+\topic{An odd cut.}
+First we record Xiao's \xp{fractional_cycle}{odd-cut estimate}
+$V_{ij}\le7/3$. Complete the fixed pair to a basis. On its complement
+put weight $x_{\{i,j,a,b\}}$ on edge $ab$. All degrees are one.
+In this basis each skew Pauli under unitary congruence has the form
+\[
+ \begin{pmatrix}tJ_2&B\\-B^T&Z\end{pmatrix},
+ \qquad J_2=\begin{pmatrix}0&1\\-1&0\end{pmatrix}.
+\]
+Its four-Pfaffians containing the pair form the skew matrix
+$tZ-B^TJ_2B$. For $t\ne0$ this is $t$ times the Schur complement,
+whose inverse is a compression of a unitary. Its least singular
+value is therefore at least $|t|$ after multiplication by $t$.
+A five-dimensional principal block has a unit kernel vector. Its image
+under the full matrix gives squared mass at least $|t|^2$ across the cut,
+also true for $t=0$. By \eqref{eq:frame} and $\sum_{s\in\cS}|t_s|^2=m$
+the cut weight is at least $1/3$. Thus $2V_{ij}\le5-1/3$.
+
+\topic{One stabilizer direction.}
+We recall the \xp{two_link_astra}{triple argument} of~\cite{X}.
+$L_Y$ is positive semidefinite on $s\wedge\C^D$ whenever $s$ is
+a stabilizer vector. For a unit $s\wedge y$ we can first project
+$Y_5$ off its two legs and extend the image to dimension five.
+This can only increase $\mathcal V$, since the induced map on pairs
+is a contraction. Clifford conjugation preserves $H$ and lets us take
+$s=e_0$. Planes through zero now correspond to triples
+$\{i,j,i\oplus j\}$ of nonzero labels, with a unique triple per pair.
+
+Put $Y_6=Y_5\oplus\C y$. For $j=5,6$ sample a $j$-set with
+probabilities given by the squared coordinates of the unit volume form
+$\Omega_j$ of $Y_j$. Let $T_j$ count the triples it contains.
+The probability of containing a fixed triple is the corresponding
+principal minor of the projection onto $Y_j$, by Cauchy--Binet.
+Since each plane direction has just one plane through zero, subtracting
+the two sums of minors gives
+$\mathcal V(s\wedge y;Y_5)=\mathbb E T_6-\mathbb E T_5$.
+Adding one label creates at most two triples, since the other labels
+form disjoint pairs. Projecting $\Omega_6=y\wedge\Omega_5$ onto
+$T_6\ge k+2$ thus uses only the part with $T_5\ge k$. Wedge
+multiplication by $y$ is contractive, so the first probability is at
+most the second. Sum over $k\ge1$ to get $\mathcal V\le2$.
+
+\newpage
+\heading{10}{A single probe near a two-dimensional code}
+Let $B$ be a two-dimensional stabilizer code, a joint eigenspace
+of $n-1$ independent commuting Pauli operators, with orthonormal
+stabilizer basis $s_0,s_1$. Up to phase a unit decomposable two-form is
+\[
+ \alpha=c_0\,s_0\wedge s_1+\eta_0+\eta_1+\zeta,\quad
+ \eta_i\in s_i\wedge B^\perp,\quad \zeta\in\Lambda^2 B^\perp .
+\]
+By principal angles $c_0=\cos\theta_1\cos\theta_2$ and
+$z=\norm\zeta=\sin\theta_1\sin\theta_2\le e=1-c_0$.
+Write $b_i^2=\ip{\eta_i}{L_Y\eta_i}$. Each $\eta_i$ shares a
+stabilizer direction with $s_0\wedge s_1$. By Section~9 the first
+three diagonal terms and the two cross terms with the leading vector
+sum to at least $-2b_0b_1$. Indeed, putting
+$b_*^2=c_0^2\ip{s_0\wedge s_1}{L_Y(s_0\wedge s_1)}$, they sum to at least
+\[
+ b_*^2+b_0^2+b_1^2-2b_*(b_0+b_1)
+   =(b_*-b_0-b_1)^2-2b_0b_1 .
+\]
+Moreover
+\[
+ b_0b_1-\Re\ip{\eta_0}{L_Y\eta_1}
+ \le b_0b_1+\prod_{i=0}^1\sqrt{2\norm{\eta_i}^2-b_i^2}
+ \le 2\norm{\eta_0}\norm{\eta_1}
+\]
+by positivity of $M_Y$ and orthogonality. Bound the cross term with
+$\zeta$ by $5z/2$ using $L_Y-3I/4$. For $e\le1/10$ this proves
+\begin{equation}
+ \mathcal V(\alpha;Y_5)-2
+ \le 2(1-c_0^2-z^2)+5z/2+z^2/2
+ \le 13e/2-7e^2/2 ,                                               \label{eq:stable}
+\end{equation}
+since the middle expression increases with $z$ up to $e$.
+This refines the \xp{rank2_stability_route}{stability estimate} of~\cite{X}.
+
+\topic{Locating the code.}
+Take $\alpha=u_0\wedge u_1$ and write $p'_a=P'(a)$.
+If $\kappa'\ge4/25$, the odd-cut estimate gives
+$V\le1/3\le21\kappa'/10$. Otherwise use Xiao's
+\xp{wedge_pauli_rounding}{skew Pauli rounding}. For skew labels,
+\[
+ [a+b,a+c]=1\quad\Longrightarrow\quad p'_a+p'_b+p'_c\le2.
+\]
+Indeed the three vectors $P_t\bar u_1$ are, up to phases,
+$x,P_{a+b}x,P_{a+c}x$ with $x=P_a\bar u_1$. Their Gram matrix
+minus the identity has two real off-diagonal entries and one purely
+imaginary entry above the diagonal. Its eigenvalues are $0,\pm r$,
+so $r\le1$. Projecting onto $u_0$ proves the assertion.
+
+Choose a maximizing $a_0$, so $p'_{a_0}\ge1-\kappa'$ by
+\eqref{eq:kappa}. Labels with $p'_a>(1+\kappa')/2$ have mutually
+commuting differences from $a_0$. Their span of differences $U$
+is isotropic. The function $u\mapsto\epsilon_{a_0+u}/\epsilon_{a_0}$
+is a character on $U$ and equals one on the generators. Hence the
+coset $\mathcal B_0=a_0+U$ consists of skew labels.
+Its size is at most $m$. Otherwise $U$ would be maximal isotropic
+of size $D$, with sign sum $-D$ on $\mathcal B_0$ and zero on every
+other coset by nondegeneracy, contradicting $\sum_a\epsilon_a=D$.
+The low labels have scaled mass at most
+$2\kappa'/(1-\kappa')<8/21$. Hence there are more than $m/2$
+high labels and $|\mathcal B_0|=m$.
+
+\newpage
+\heading{11}{Concentration for one and two probes}
+The joint eigenspaces of $U$ are two-dimensional stabilizer codes.
+Indeed a Clifford change of basis diagonalizes independent commuting
+generators as single-qubit $Z$ operators. This follows by reducing
+one nonidentity generator to a single $Z$ with one-qubit Cliffords
+and CNOTs, clearing that coordinate in the others, and iterating.
+For $a\in\mathcal B_0$, the antiunitary $z\mapsto P_a\bar z$
+preserves each code, since its sign of
+commutation with $P_u$ is $\epsilon_u\chi_a(u)=1$ for $u\in U$.
+It squares to $-I$. Thus the $E_a$ on this coset form an orthonormal
+basis for the direct sum of the code volume lines, with coordinate
+modulus $1/\sqrt m$ on every line.
+
+Let $g_i$ be the code volume coordinates of $\alpha$. Then
+$\sum |g_i|\le1$ by bounding each minor by the product of the two
+projected lengths and using Cauchy--Schwarz. In particular
+$\sqrt m|\ip{E_a}{\alpha}|$ on the coset is the modulus of a sum of
+the $g_i$ with unit phase factors. Write
+\[
+ l=1-\avg{\one_{\mathcal B_0} P'},\qquad
+ 1-l=\sum_i |g_i|^2,\quad c_0=\max_i |g_i|,\quad e=1-c_0.
+\]
+We have $l<8/21$, $c_0\ge1-l>1/2$ and $1-l\le c_0^2+e^2$.
+Inside the coset, $p'_a\ge(2c_0-1)^2\ge1-2l$ by the reverse
+triangle inequality. For any skew $b$ outside there exists $u\in U$
+with $[b+a_0,u]=1$. Otherwise adjoining $b+a_0$ to $U$ would give an
+all-skew coset of size $D$. Average the three-label bound for $b,a,a+u$
+over $a\in\mathcal B_0$ to get $p'_b\le2l$. The missing mass inside
+and the mass outside both equal $l$, so $\kappa'\ge2l(1-2l)$.
+On $[1/10,8/21]$ this is at least $4/25$, whence $l<1/10$.
+Now $2c_0 e\le l$ gives $e<3/50$ and
+$\kappa'\ge(16/5)c_0e$. Insert these bounds into \eqref{eq:stable},
+using $13/2-7e/2\le(21/10)(16/5)(1-e)$.
+This proves the first inequality of \eqref{eq:geo}.
+
+\topic{The shared probe.}
+If $\kappa\ge1/17$ then $V\le1/3$ by the odd cut, $W\le1/2$ by \eqref{eq:inc},
+and $\avg{P S_6}\le6$ since $S_6\le3$. This gives both remaining
+estimates. Suppose henceforth that $\kappa<1/17$. For $x=u_0$,
+$X=\pr x$ and the projector $M$ onto $\operatorname{span}(u_1,u_2)$ set
+\[
+ r_s=\tr(XP_s),\quad t_s=\tr(MP_s),\quad B_s=\norm{MP_s x}^2,
+ \qquad D_0=D^{-1}\sum_s t_s^2(1-r_s^2).
+\]
+Xiao's \xp{shared_anchor_fourier_rounding}{Fourier reduction} gives
+\begin{equation}
+ D_0=D^{-1}\sum_s r_s^2[2-\tr(MP_sMP_s)],\qquad
+ \kappa=D_0+D^{-1}\sum_s r_s t_s B_s.                            \label{eq:fourier}
+\end{equation}
+For the first equality use $D^{-1}\sum_s\chi_a(s)r_s^2=r_a^2$.
+For the second extend $P(a)$ to all labels as
+$\tr(MP_a\bar X P_a)=D^{-1}\sum_s\epsilon_s\chi_a(s)r_st_s$.
+Its square sums to $\sum_s r_s^2t_s^2$. Weighting the sum by
+$\epsilon_a$ instead gives $\sum_s r_s t_s B_s$ by the signed
+character sum of Section~4 and $B_s=D^{-1}\sum_t\chi_s(t)r_t t_t$.
+Subtract the sums and use $\avg P=2$.
+
+\newpage
+\heading{12}{Locating two parallel codes}
+For a fixed label write $r=|r_s|$, $t=|t_s|$, $B=B_s$ and
+\[
+ a_0=1-r^2-B,\quad l_0=2-\tr(MP_sMP_s)-B,\quad
+ D_s=t^2(B+a_0)+r^2(B+l_0).
+\]
+The first two quantities are the squared leakages from $X$ and $M$
+out of $X+M$. Thus $\sum D_s=2D D_0$. When $r_s t_s<0$,
+$a_0+l_0\ge[1-(t-r)^2]_+$ because three numbers in $[-1,1]$ of
+sum $z$ with $|z|\le1$ have squared sum at most $2+z^2$.
+Apply this to the three-dimensional compression of $P_s$.
+We claim on these negative terms that
+\[
+ 2rtB\le(4/5)D_s,\qquad 2rtB\le D_s/\sqrt2\quad(r^2\le1/2).
+\]
+For $t\le2r$, $a_0+l_0\ge B$ so $D_s\ge B(t^2+r^2+\min(t^2,r^2))$.
+For $t\ge2r$ use $2rt/(r^2+t^2)\le4/5$, which improves to $1/\sqrt2$
+for $t/r\ge1+\sqrt2$. In between, if $r^2\le1/2$ and $z=t/r$,
+$a_0+l_0\ge1-(z-1)^2r^2\ge[2-(z-1)^2]B$.
+This gives $2rtB\le zD_s/(1+z)\le D_s/\sqrt2$.
+
+Extend the labels with $r_s^2>1/2$ to a maximal commuting group $G$.
+They commute since anticommuting Paulis have squared expectations
+summing to at most one. In its joint basis take the two largest
+diagonals of $M$, with coordinate projection $Q'$, and put
+$e=2-\tr(MQ')$. Their sum dominates the sum of squared diagonals
+by the box constraints and trace two. By Parseval,
+$e\le D^{-1}\sum_{s\notin G}t_s^2$. Outside $G$, $D_s\ge t_s^2/2$.
+Using \eqref{eq:fourier} and the two bounds just proved gives
+\[
+ D_0\ge e/2,\qquad \kappa\ge D_0/5+(4/5-1/\sqrt2)e/4
+ \ge D_0/5+9e/400 .
+\]
+Hence $e<400/833<49/100$ and $D_0<5/17-9e/80<(1-e)^2$.
+For the last comparison the difference decreases up to $49/100$.
+
+Choose signs on the commuting representatives so that they form a
+group, which leaves all squared coefficients and $r_s t_s$ unchanged.
+The two coordinates of $Q'$ agree on an index-two subgroup $H_0$ of
+$G$. Among its two-dimensional character spaces choose $Q$ maximizing
+$\ip{x}{Qx}$ and set $f=1-\ip{x}{Qx}$. On $H_0$ the contribution of
+$Q'$ to $t_s$ has modulus $2-e$, so $|t_s|\ge2(1-e)$ there.
+For the probabilities $\pi_B=\ip{x}{Bx}$ on these blocks,
+character Parseval gives
+\[
+ \frac2D\sum_{s\in H_0} r_s^2=\sum_B\pi_B^2\le1-f,\qquad
+ D_0\ge2(1-e)^2 f .
+\]
+Thus $f<1/2$.
+The spaces $Q,Q'$ differ since $e+f<1$ and $X+M$ is a projection.
+
+Use the two disjoint regions $H_0$ and the complement of its symplectic
+orthogonal $H_0^\perp$. On the former the sum of squared character
+probabilities is at most $(1-f)^2+f^2$. On the latter $P_s$ moves
+$Q$ to an orthogonal block, so $|r_s|\le2\sqrt{f(1-f)}$.
+Indeed apply Cauchy--Schwarz on $Q$ and $I-Q$ to $x,P_s x$,
+using $\norm{QP_s x}^2\le f$. The squared Pauli mass of $M$ there,
+divided by $D$, equals its squared off-block norm by Pauli orthogonality.
+It is at least $2\tr[Q'M(I-Q')M]\ge2e(1-e)$. Indeed the two
+eigenvalues of $Q'MQ'$ on its block are $1-\delta_i$ with
+$\delta_i\ge0$, $\sum\delta_i=e$, and
+$\tr[Q'M(I-Q')M]=\sum_i\delta_i(1-\delta_i)$. Consequently
+\begin{equation}
+ D_0\ge2e(1-e)(1-2f)^2+4(1-e)^2 f(1-f).                         \label{eq:ef}
+\end{equation}
+
+\newpage
+\heading{13}{Leakage and the six-label score}
+The right side of \eqref{eq:ef} is a weighted average of $2e(1-e)$
+and $(1-e)^2$. If $e\ge1/3$ it is at least $(1-e)^2$, impossible.
+Hence $D_0\ge2e(1-e)$ and $e<1/6$, since at $1/6$ the lower bound
+already exceeds $5/17-9e/80$. The second term of \eqref{eq:ef}
+now gives $f(1-f)<9/85$, so $f<1/8$. Put $E_0=e+2f<5/12$.
+Using $(1-e)(1-2f)\ge1-E_0$ in both terms gives
+\[
+ D_0\ge2(1-E_0)(E_0-4ef)\ge2E_0(1-E_0)(1-E_0/2).
+\]
+This last function increases up to $5/12$ and at $1/4$ exceeds
+$5/17$. Thus $E_0<1/4$.
+
+Put $D_4=Q+Q'$, $f_o=\norm{(I-D_4)x}^2$, $e_o=\tr[M(I-D_4)]$ and
+$E_o=2f_o+e_o\le E_0$. Each antiunitary $y\mapsto P_a\bar y$ translates
+all $H_0$ characters by the same character $s\mapsto\epsilon_s\chi_a(s)$.
+Let $\mathcal C$ consist of the skew labels sending $Q$ to $Q'$.
+By the exterior-square character formula of Section~3, their $E_a$
+form a basis for $\bigoplus_{B\leftrightarrow B'} B\wedge B'$,
+where unordered pairs of blocks differ by that nonzero character.
+There are $D/4$ such pairs and $|\mathcal C|=D$.
+Inside $\mathcal C$ the quantity $1-P(a)$, and outside it $P(a)$,
+are bounded by
+\[
+   \tau=(\sqrt e+\sqrt f)^2\le3E_0/2<3/8 ,
+\]
+because $\norm{M-Q'}_{\rm op}\le\sqrt e$ by principal angles and
+$P_a\bar x$ has norm $\sqrt f$ outside its target block.
+
+Since $\avg P=2$, set
+$\lambda=\avg{\one_{\mathcal C^c}P}=\avg{\one_{\mathcal C}(1-P)}$.
+Then $\kappa\ge2(1-\tau)\lambda\ge5\lambda/4$.
+By Parseval, $\lambda$ is the total squared weight of $u_{01},u_{02}$
+outside the displayed direct sum. This includes every component across
+$D_4$ and its complement. For $x\wedge u_i$ the two terms across this
+cut have cross contribution $2|\ip{D_4x}{D_4u_i}|^2$ by $\ip{x}{u_i}=0$.
+Therefore
+\begin{equation}
+ \lambda\ge(1-f_o)e_o+f_o(2-e_o)
+ \ge E_o(1-E_o/4)\ge15E_o/16,\qquad
+ \kappa\ge75 E_o/64.                                             \label{eq:out}
+\end{equation}
+
+\topic{The six-label score.}
+As in Xiao's \xp{four_level_1231_packing}{packing estimate},
+$\avg{\one_{\mathcal C} S_6}$ is the trace of $\Lambda^2 F_6$
+on the direct sum. Each block pair contributes
+\[
+ \tr(BF_6)\tr(B'F_6)-\norm{BF_6B'}_2^2
+ \le \tfrac14\big(\tr(BF_6)+\tr(B'F_6)\big)^2 .
+\]
+The pair traces lie in $[0,4]$ and sum to six. Concentrating the
+sum at $4,2$ gives a bound of five. Since $S_6\le3$, we get
+$\avg{P S_6}\le5+3\lambda\le5+17\kappa$, as used in Section~6.
+
+A single Clifford transformation makes $Q,Q'$ parallel coordinate
+pairs, so $D_4$ becomes an affine plane. We use its parallel cosets
+as four-point blocks, with $D_4$ the reference block numbered zero.
+
+\newpage
+\heading{14.1}{A five-particle estimate on parallel blocks}
+We claim that for any two-plane $F$ of unit volume form $\alpha$,
+\begin{equation}
+ \mathcal V(\alpha;Y_5)-2\le10 E_1,\qquad E_1=\tr[P_F(I-D_4)] .  \label{eq:local}
+\end{equation}
+We develop the local operator bound first. For a direction $L$
+of affine planes put $\psi_L=\sqrt\eta\sum_{G\parallel L} e_G$.
+The $\psi_L$ form the plane basis of $\operatorname{ran}\Pi$.
+Write $a_\xi$ for the adjoint of left wedge multiplication by $\xi$.
+For a unit decomposable two-form $\alpha$ define
+\[
+ \beta_L=\eta^{-1/2}a_\alpha\psi_L,\qquad
+ A_j(\alpha)=\sum_L a_{\beta_L}^\dagger a_{\beta_L}
+                       \quad\text{on }\Lambda^j\C^D .
+\]
+If $\Omega$ is the unit volume form of $Y_5$, expansion in its
+orthonormal frame gives
+$\ip{\Omega}{A_5(\alpha)\Omega}=\ip{\alpha}{M_Y\alpha}$.
+
+\topic{Eight points.}
+Restrict both the fixed pair and the operators to any affine
+eight-point set. Only planes inside the set contribute, and the
+normalization cancels the factor in their plane vectors. The internal
+operators are exactly those of the eight-dimensional construction
+in~\cite{S}. On the six-dimensional orthogonal complement of the
+two fixed legs we have
+\begin{equation}
+                  A_j(\alpha)\preceq\lfloor j/2\rfloor I
+                  \qquad(0\le j\le5).                             \label{eq:half}
+\end{equation}
+Indeed $A_2\preceq I$ by \eqref{eq:op}, since the wedges share a fixed
+leg. For $\alpha=x\wedge y$ with orthonormal legs, the map
+$r\otimes\psi_L\mapsto r\wedge\beta_L$ on this complement is the
+restriction of Sierant's five-plane map $B_{xy}$ divided by
+$\sqrt{\eta_{\rm loc}}$, with $\eta_{\rm loc}=1/2$.
+His five-plane operator bound $B_{xy}B_{xy}^\dagger\preceq
+\eta_{\rm loc} I$ gives $A_3\preceq I$.
+
+By full triple completion the summed one-particle density of the
+$\beta_L$ is the identity on the complement. In detail,
+$\sum_L\norm{a_z\beta_L}^2=\norm z^2$ there by completing
+$x\wedge y\wedge z$. Hence $\sum_L\norm{\beta_L}^2=3$.
+The exterior anticommutation relations give
+\[
+             \sum_L a_{\beta_L}a_{\beta_L}^\dagger-A_j=(3-j)I .
+\]
+For a single two-form this follows by putting it in skew blocks.
+Distinct even blocks commute, and a unit pair contributes one minus
+the two occupations. For $j=5$ the creation term vanishes. For $j=4$
+it equals $\sum_L\pr{\star\beta_L}$ with the antiunitary Hodge map
+in six dimensions, of norm $\norm{A_2}_{\rm op}\le1$. These facts
+give \eqref{eq:half}. Including the fixed legs only reduces the
+number of active particles.
+
+\topic{Four points.}
+If $\alpha$ lies in block zero, each $\beta_L$ lies in a single block.
+A contributing plane has two points in block zero, so its direction
+projects to dimension at most one in the quotient by that block.
+The other two points lie in the same block determined by this image.
+Thus $A_j$ preserves all block occupations and is a sum of block
+operators. Each active block has summed one-particle density equal
+to the identity and $A_2\preceq I$. On an external block of dimension
+four the number $3$ above becomes $2$, giving $A_3=I$, $A_4=2I$.
+Block zero has two active dimensions. This proves \eqref{eq:half}
+in each block at its actual occupation.
+
+\newpage
+\heading{14.2}{Summing the local deficits}
+Decompose the unit wedge of $F$ by principal angles with block zero,
+\[
+ \alpha=c_0\alpha_0+\xi_1+\xi_2+\zeta,\qquad
+ \norm{\xi_1}^2+\norm{\xi_2}^2\le E_1,\qquad \norm\zeta\le E_1/2.
+\]
+Here $c_0\ge0$, $\alpha_0$ is a unit wedge in block zero, each
+$\xi_i$ keeps one of its two legs and has the other outside, and
+$\zeta$ has both legs outside. The four terms are orthogonal.
+These estimates follow by writing $E_1$ as the sum of the two
+squared sines. Let $\delta=\ip{\alpha_0}{L_Y\alpha_0}\ge0$ by the
+four-point bound and $\sum_b\lfloor n_b/2\rfloor\le2$ for five
+particles of block occupations $n_b$.
+
+Write $\xi_i=\sum_{b\ne0}\xi_{ib}$ by the block of the outside leg.
+In the cross term of $\alpha_0$ with $\xi_{ib}$ the common plane
+direction must project to $\{0,b\}$. Indeed it contains a difference
+internal to block zero and a difference between blocks zero and $b$.
+After contracting the fixed legs, the reference pair is in $b,b$
+and the varied pair in $0,b$. The other three particles are unchanged.
+Thus this cross term is entirely local to the affine eight-point
+union of $0,b$, and both sides have $n_b\ge1$, $j=n_0+n_b\ge2$.
+
+Project $\Omega$ onto these occupation conditions and decompose
+by $j$ and a basis, indexed by $r$, of the remaining blocks.
+For the resulting unnormalized components $\Omega_{jr}$ define
+\[
+  D_b(\gamma)=\sum_{j,r}\left[
+   \lfloor j/2\rfloor\norm{\gamma}^2\norm{\Omega_{jr}}^2
+    -\ip{\Omega_{jr}}{A_j^{0,b}(\gamma)\Omega_{jr}}\right],
+  \qquad \delta_b=D_b(\alpha_0),
+\]
+where $A_j^{0,b}$ is restricted to the union.
+Every linear combination of $\alpha_0$ and
+$\xi_{ib}$ is decomposable because they share a leg. Consequently
+\eqref{eq:half}, extended by homogeneity, makes $D_b$ positive
+semidefinite on their span. Its cross term agrees with the global one just
+described, since the two forms are orthogonal. Its diagonal on
+$\xi_{ib}$ is at most $2\norm{\xi_{ib}}^2$. Cauchy--Schwarz gives
+\[
+             |\ip{\alpha_0}{L_Y\xi_{ib}}|
+                   \le\sqrt{2\delta_b}\,\norm{\xi_{ib}} .
+\]
+
+\topic{Why each deficit is used at most twice.}
+On the reference side simultaneously diagonalize the block operators
+and occupations. Denote the occupied external blocks by $1,\ldots,k$.
+Let $z_i$ be the eigenvalue in block $i$, $d_i'=\lfloor n_i/2\rfloor-z_i\ge0$,
+$o_i=n_i\bmod2$ and $t=\sum_{i=0}^k o_i$. The global deficit is
+$(t-1)/2+\sum_i d_i'$. The sum of local deficits on this component is
+\[
+ \sum_{b=1}^k\big(\lfloor(n_0+n_b)/2\rfloor-z_0-z_b\big)
+       = k d_0'+\sum_{b=1}^k d_b'+o_0(t-o_0).
+\]
+Since $t$ is odd, $o_0(t-o_0)\le t-1$. If $k>2$ and $d_0'>0$,
+the occupations must be $(2,1,1,1)$, where $d_0'\le1$ and $t=3$.
+In that case the additional $(k-2)d_0'$ is at most $t-1$ and $o_0=0$.
+This proves the claimed comparison on every joint eigenspace, hence
+$\sum_b\delta_b\le2\delta$.
+
+Summing by Cauchy--Schwarz gives
+\[
+ |\ip{\alpha_0}{L_Y(\xi_1+\xi_2)}|
+ \le\left(4\sum_b\delta_b\right)^{1/2}
+       \left(\sum_{i,b}\norm{\xi_{ib}}^2\right)^{1/2}
+ \le\sqrt{8E_1\delta}.
+\]
+Together with $c_0^2\delta$ this costs at most $8E_1$ by completing
+a square. The diagonal on $\xi_1+\xi_2$ costs at most $E_1/2$.
+For $\zeta$ the cross term costs at most $5E_1/4$ by centering
+$L_Y$ at $3I/4$, and the diagonal at most $E_1^2/8\le E_1/4$.
+This proves \eqref{eq:local}. Apply it to $01,02$ with their respective
+five-spaces. Their leakages sum to $E_o$, so by \eqref{eq:out}
+$\max(V,W)\le10E_o\le(128/15)\kappa$. This completes \eqref{eq:geo}.
+
+\newpage
+\heading{15}{Reduction to three scalar inequalities}
+Take $s=(g-17w)_+$ in \eqref{eq:budget} and \eqref{eq:exterior}.
+If $d=0$ or $W=0$, the latter right side is nonpositive, which
+proves \eqref{eq:goal}. Otherwise divide the comparison by $W(cd)^2$.
+Equivalently, normalize the shifted probabilities by $\sqrt{cd}$,
+scaling $s,g,\Delta,w$ quadratically and $R$ quartically. Henceforth
+$cd=1$, $d\le1$ and
+\[
+         a\ge b\ge c\ge1,\qquad w=b(c-d)\le b^2-1 .
+\]
+Use $R\ge\Delta^2/5$ by Cauchy--Schwarz in \eqref{eq:gaps}.
+Write $v=V/W\in[0,2]$, $m_v=\max(1,v)$, $Y_0=h+2k+3q$.
+Since $\kappa'/W\ge10v/21$ and $\kappa/W\ge15m_v/128$,
+it suffices to prove
+\begin{equation}
+ \begin{aligned}
+ 0\le{}&\tfrac{122}{21}v\Delta^2+\tfrac{15}{128}m_v(g^2+12s^2)
+          -144v\Delta-168g+24s\\
+       &+168\big[(v+2)b^2+bY_0\big].
+ \end{aligned}                                                     \label{eq:scalar}
+\end{equation}
+Indeed the difference of the last two terms of \eqref{eq:budget}
+and 24 times the right side of \eqref{eq:exterior}, in the new
+normalization and divided by $W$, is
+\[
+ \begin{aligned}
+ &(12\Delta^2+R)\kappa'/W+(g^2+12s^2)\kappa/W\\
+ &\qquad{}-144v\Delta d^2-24(7g-s)
+     +168 b\big[a(v+2)+Y_0\big].
+ \end{aligned}
+\]
+Use $d^2\le1$ on the gain and $a\ge b$ on the deficit in addition
+to the three bounds above to obtain \eqref{eq:scalar}.
+This expression is affine in $v$ on each side of one.
+It suffices to check $v=0,1,2$.
+
+\topic{The linear penalty.}
+For $v=0,1$ use $Y_0\ge2\sqrt{\Delta+3g}$. For $v=2$ use
+\begin{equation}
+ Y_0\ge2\sqrt{\min(\Delta+7g/2,\,4\Delta/3+3g)}.                 \label{eq:root}
+\end{equation}
+Indeed $Y_0^2-4\Delta-12g=(h-3q)^2+8kq$. If this is at least $2g$
+we are done. Otherwise $q>0$ and rescaling to $q=1$ gives
+$8k<7-(h-4)^2$. In particular $k<7/8$ and
+$4k(h+k-5)\le(7/2)(h-4)_+\le3(h-3)^2$.
+Rearranging gives $(h-3)^2+8k\ge4\Delta/3$ as required.
+
+Write $Y_0\ge2\sqrt{\alpha\Delta+\beta g}$, with
+$(\alpha,\beta)=(1,3)$ for $v=0,1$ and whichever of
+$(1,7/2),(4/3,3)$ gives the minimum for $v=2$.
+Put $Z=\alpha\Delta+\beta s$ and $t=g-s\le17(b^2-1)$.
+By Cauchy--Schwarz,
+\[
+ b\sqrt{Z+\beta t}\ge\sqrt Z+\sqrt{(b^2-1)\beta t}
+                     \ge\sqrt Z+t\sqrt{3/17}.
+\]
+In \eqref{eq:scalar} use $g^2\ge s^2+t^2$ and $b^2\ge1+t/17$.
+The remaining terms involving $t$ are bounded below by
+\[
+ \tfrac{15}{128}m_v t^2+
+ 168t\big[(v+2)/17+2\sqrt{3/17}-1\big].
+\]
+For $v=1,2$ these are nonnegative. For $v=0$ the bracket exceeds
+$-1/20$ and completing the square gives a lower bound greater than
+$-168$, absorbed by the constant $336$. We may therefore set
+$g=s$, $b=1$ in the lower bound, using $2\sqrt Z$ for $Y_0$
+and dropping the whole constant for $v=0$. In summary, writing
+$c_v=2+v$ for $v>0$ and $c_0=0$, it remains to prove
+\[
+ \tfrac{122}{21}v\Delta^2+\tfrac{195}{128}m_v s^2
+ -144(v\Delta+s)+168\big[c_v+2\sqrt{\alpha\Delta+\beta s}\big]\ge0 .
+\]
+
+\newpage
+\heading{16}{Four cubic checks}
+Divide the remaining bound by $168$. Write $2\sqrt Z$ as the
+infimum of $\tau+Z/\tau$ over $\tau>0$ and set $z=6\tau/7$.
+For each fixed $\tau$, minimize separately in $\Delta,s\ge0$.
+Using $\min_{x\ge0}(Ax^2-Bx)=-(B_+)^2/(4A)$ for $A>0$, with
+$B=144v-168\alpha/\tau$ or $144-168\beta/\tau$ before the
+division by $168$, it suffices to show
+\begin{equation}
+ c_v+\tfrac76 z\ \ge\
+ \tfrac{16}3 v\left(1-\frac{\alpha}{vz}\right)_+^2+
+ \frac{61}{3m_v}\left(1-\frac{\beta}{z}\right)_+^2 ,              \label{eq:finish}
+\end{equation}
+omitting the first term at $v=0$. In fact the respective coefficients
+before rounding up are $324/61$ and $9216/455$, from
+$144^2/(4\cdot168\cdot(122/21))$ and
+$144^2/(4\cdot168\cdot(195/128))$.
+For $v=0$ use $\sup_{z>0}(1-3/z)_+^2/z=4/81$, attained at $z=9$.
+
+For $v=1,2$ and $z\le\beta$ the second term vanishes. When the first
+is active, it suffices to take $v=2,\alpha=1$, since its value divided
+by $v$ increases and the left side divided by $v$ decreases.
+Otherwise there is nothing to check. For $z\ge\beta$ both terms
+are active. In all cases multiply the difference by $z^2$ to form
+\[
+ P(z)=(2+v)z^2+\tfrac76 z^3
+       -\tfrac{16}3 v(z-\alpha/v)^2
+       -\tfrac{61}{3v}(z-\beta)^2 .
+\]
+Omit the last term in the first row below. Write
+$P=Az^3+Bz^2+Cz+D'$ and $\Gamma(r)=4A(C+Br+Ar^2)-(B+Ar)^2$.
+Direct substitution gives
+\begin{center}
+\begin{tabular}{ccccccc}
+\toprule
+$v$ & $\alpha$ & $\beta$ & range & $r$ & $P(r)$ & $\Gamma(r)$\\
+\midrule
+2 & 1 & -- & $z\ge1/2$ & $1/3$ & $31/162$ & $65/108$\\
+1 & 1 & 3 & $z\ge3$ & $9/4$ & $3343/384$ & $1345/192$\\
+2 & 1 & $7/2$ & $z\ge7/2$ & $7/2$ & $145/48$ & $1595/144$\\
+2 & $4/3$ & 3 & $z\ge3$ & $11/5$ & $1333/6750$ & $694/675$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In each row $z\ge r$, and
+\[
+ P(z)=P(r)+(z-r)\big[Az^2+(B+Ar)z+C+Br+Ar^2\big].
+\]
+The bracket is positive because $A>0$ and $\Gamma(r)>0$.
+This proves \eqref{eq:finish}, hence \eqref{eq:scalar} and
+\eqref{eq:goal}. Lemma~1 and \eqref{eq:master} now give
+$\cG\le F_{\cb}$ for every frame. The sorted representative attains
+equality, proving the theorem.\hfill$\square$
+
+\topic{Scope.}
+The determinant step uses exactly four possible skew blocks. The
+spectral step removes the least of eight probabilities, leaving seven
+labels with uniform reference incidences. The proof allows arbitrarily
+many additional zero Schmidt values. The general higher-rank question
+remains open.
+
+\newpage
+\heading{17}{Sources and relation to earlier proofs}
+The normalization $H=\Pi/\eta$ makes the reference plane entries
+equal to one at every ambient dimension. In the notation of Sierant
+\cite{S}, our $L$ is $c_{\rm F}(N_0^2)/\eta$ and $Q$ is
+$Q_{(1^4)}(N_0)/\eta^2$. Sections~2--4 and 14 use his diagonal
+reduction, sector identity, wedge-square Gram formula, occupation
+bounds and compression theorem. In Section~4, $\mathcal R_D$ is
+evaluated at the exterior square of $N_0$ in his mixed-sector
+certificate. Our $Y$ uses its square, the exterior square of $C$.
+
+Kang~\cite{K} uses the Hodge map in ambient dimension eight to correct
+the compression inequality by a determinant. In Section~3 the same
+coefficient comes from the opposite edges of four skew blocks, followed
+by Parseval over skew Paulis. This argument applies to every embedding.
+
+Sections~4--6 and 9--14 build on the proof notes accompanying Xiao's
+rank-seven theorem~\cite{X}. In particular we use the ideas of
+\xp{two_level_defect_transport}{defect transport},
+\xp{general_two_probe_matching}{two-probe matching},
+\xp{shared_anchor_twelve_and_anticommuting}{shared-anchor estimates}
+and \xp{shared_anchor_fourier_rounding}{Fourier rounding}.
+The quantitative changes include the single-probe estimate in
+Section~10, the cutoff $1/17$ and the sum of local deficits in
+Section~14. The proof uses the original eight probabilities in both
+defects. Only the signed comparison in Sections~7--8 loses a label.
+The four polynomial checks in Section~16 apply to the full range of
+the shifted probabilities.
+
+A parallel unpublished project note~\cite{P} gives separate arguments
+for two special cases on arbitrary registers. It controls $L$ and $Q$
+separately, using a logarithmic comparison for a bounded probability
+ratio and a weighted operator inequality for two exceptional entries.
+Here the defect in \eqref{eq:master} compensates a possible positive
+value of $L-L^*$. All estimates needed beyond the inputs from
+Sierant are derived above.
+
+\begingroup
+\renewcommand{\refname}{\large\color{ink}References}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{4pt}
+\bibitem{S}
+P. Sierant. \emph{Spectral geometry of nonlocal stabilizer entropy}.
+\href{https://arxiv.org/abs/2609.13106v2}{arXiv:2609.13106v2}.
+Conjecture 1, Lemma 1, Proposition 2, Theorem 7 and the appendices
+on the mixed sector and antisymmetric stabilizer subspace.
+\bibitem{X}
+H. Xiao. \emph{Exact nonlocal stabilizer R\'enyi entropy at Schmidt
+rank seven}. Version 3.1.
+\href{https://github.com/heming-xiao/rank-seven-stabilizer-entropy/tree/04896eee2c449fdaa7e0fa98652afdd1f47dfd18}{Revision 04896ee},
+\href{https://github.com/heming-xiao/rank-seven-stabilizer-entropy/blob/04896eee2c449fdaa7e0fa98652afdd1f47dfd18/proof/rank7_submission_proof_guide.md}{proof guide and supplementary arguments}.
+\bibitem{K}
+D. Kang. \emph{Computational-basis optimality of nonlocal stabilizer
+entropy for two three-qubit registers}. Version 0.4, Sections 3--6.
+\href{https://github.com/d3741141-arch/e27-stabilizer-entropy/blob/ec77c96c56d47130710c5452b9c6f29699c67129/paper/manuscript.tex}{Revision ec77c96}.
+\bibitem{P}
+\emph{Exact optimality for two families of rank-eight spectra on
+arbitrary registers}. Unpublished project note, 18 December 2026
+(in Chinese, title translated). Sections 2--4 cover $p_0\le2p_7$
+and the case of at least six equal positive probabilities.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -1,5 +1,13 @@
 # Quantum research notes
 
+## Computational-basis optimality of nonlocal stabilizer entropy at Schmidt rank at most eight
+
+For any bipartite pure qubit state of Schmidt rank at most eight, the sorted computational-basis representative minimizes the second stabilizer Rényi entropy over all local unitaries. The analytic proof allows arbitrarily large and unequal registers.
+
+[Read the paper](E27-rank-eight/paper.pdf) · [LaTeX source](E27-rank-eight/paper.tex) · [Open Quantum Problems E27](https://openquantumproblems.com/p/E27)
+
+**Contributions.** AI selected the problem, developed the proof and wrote the paper.
+
 ## Algebraic criteria for single-qubit multivariable quantum signal processing
 
 A monomial curve and first derivatives recover the rotation axes and variable assignments of a shortest circuit. The paper gives a nonrecursive test for a polynomial pair, a finite test for the upper-left entry alone, and the exact degree threshold at which the elementary conditions suffice.
