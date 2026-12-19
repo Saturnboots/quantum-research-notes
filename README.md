@@ -1,5 +1,13 @@
 # Quantum research notes
 
+## Algebraic criteria for single-qubit multivariable quantum signal processing
+
+A monomial curve and first derivatives recover the rotation axes and variable assignments of a shortest circuit. The paper gives a nonrecursive test for a polynomial pair, a finite test for the upper-left entry alone, and the exact degree threshold at which the elementary conditions suffice.
+
+[Read the paper](A48-multivariable-qsp/paper.pdf) · [LaTeX source](A48-multivariable-qsp/paper.tex) · [Open Quantum Problems A48](https://openquantumproblems.com/p/A48)
+
+**Contributions.** AI selected the problem, developed the proofs and wrote the paper.
+
 ## A 40-CNOT lower bound for Clifford preparation of the quantum Golay logical zero
 
 Preparing the logical zero on 23 qubits requires at least 40 CNOTs at any depth with free single-qubit Cliffords. The computer-assisted proof first bounds Schmidt ranks across cuts, then uses a common choice of Pauli axes to rule out 39 CNOTs.

@@ -1,0 +1,740 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=22mm,bottom=24mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype,xcolor,fancyhdr}
+\usepackage{hyperref}
+\ifdefined\pdfinfoomitdate \pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid \pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo \pdfsuppressptexinfo=15\fi
+\definecolor{ink}{HTML}{172C3D}
+\definecolor{teal}{HTML}{006961}
+\hypersetup{
+  pdftitle={Algebraic criteria for single-qubit multivariable quantum signal processing},
+  pdfsubject={Open Quantum Problems A48. Published by Saturnboots.},
+  pdfauthor={AI},pdfcreator={},pdfproducer={},
+  colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal
+}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\fancyfoot[L]{\small\color{ink}\href{https://openquantumproblems.com/p/A48}{Open Quantum Problems \enspace A48}}
+\fancyfoot[R]{\small\color{ink}Saturnboots \enspace\textperiodcentered\enspace \thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\linespread{1.07}
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}
+  \setlength{\belowdisplayskip}{6pt}
+  \setlength{\abovedisplayshortskip}{3pt}
+  \setlength{\belowdisplayshortskip}{4pt}}
+\newcommand{\heading}[2]{\phantomsection\pdfbookmark[1]{#2}{sec#1}%
+  {\Large\bfseries\color{ink}#1\enspace #2\par}\nobreak\smallskip}
+\newcommand{\topic}[1]{\par\addvspace{7pt}{\bfseries\color{teal}#1}\enspace\ignorespaces}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\va}{\mathbf a}
+\newcommand{\vx}{\mathbf x}
+\newcommand{\vz}{\mathbf z}
+\newcommand{\vd}{\mathbf d}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Newt}{\operatorname{Newt}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\vnorm}[1]{\lVert #1\rVert}
+
+\begin{document}
+\begin{center}
+  {\LARGE\bfseries\color{ink}Algebraic criteria for single-qubit\\[3pt]
+   multivariable quantum signal processing\par}
+  \vspace{5pt}
+  Published by \href{https://github.com/Saturnboots}{Saturnboots}
+  \quad\textperiodcentered\quad 19 December 2026
+\end{center}
+
+\textbf{Abstract.}
+We characterize the Laurent polynomial pairs realized by a single qubit
+with commuting signal variables and interleaved $Z$ rotations.
+One monomial curve determines the rotation axes. First derivatives along
+the individual variables recover the signed query counts on each axis.
+This gives a nonrecursive coefficient identity and a shortest circuit.
+For a prescribed upper-left entry alone, fixing the last variable bounds
+the number of complementary polynomials to test. We also determine
+exactly which multidegrees make the elementary conditions sufficient
+and give a direct scalar test at bidegree $(2,2)$.
+
+\heading{1}{The two realization problems}
+
+Write $X,Y,Z$ for the Pauli matrices and $\T$ for the unit circle.
+For a Laurent polynomial $F$ in $m\ge1$ variables let $\bar F$ conjugate
+its coefficients and put $F^*(\va)=\bar F(\va^{-1})$. For a matrix or
+column use $F^\#(\va)=\bar F(\va^{-1})^T$. Set
+\[
+ W(t)=t\,\frac{I+X}{2}+t^{-1}\frac{I-X}{2},
+ \qquad Z(\phi)=e^{i\phi Z}.
+\]
+In the model of Rossi and Chuang~\cite{rossi} and Ito et al.~\cite[Sec.~2]{ito},
+a pair $(P,Q)$ is achievable in $n$ queries if, for real phases and
+indices $s_k\in\{1,\ldots,m\}$,
+\begin{equation}\label{eq:model}
+ U(\va)=\begin{pmatrix}P&Q\\-Q^*&P^*\end{pmatrix}
+ =Z(\phi_0)\prod_{k=1}^{n} W(a_{s_k})Z(\phi_k).
+\end{equation}
+A pair is achievable if \eqref{eq:model} holds for some $n$. A scalar
+$P$ is achievable if it belongs to some achievable pair $(P,Q)$.
+Ito et al.~\cite[Theorem~1]{ito} decide the pair problem by recursively
+removing queries. Their Section~5 and
+\href{https://openquantumproblems.com/p/A48}{Open Quantum Problems A48}
+ask for an algebraic condition on the input and a characterization of $P$ alone.
+
+\topic{Results.}
+Let $d_j=\max_{k\in\supp P}|k_j|$, taking $d_j=0$ for $P=0$,
+and $N=\sum_jd_j$.
+Theorem~1 gives a pair criterion using a Gram matrix of order at most
+$\sum_j d_j^2$. Section~5 expresses the extra condition beyond symmetry,
+degree, parity and normalization as a single scalar equality.
+Theorem~2 uses only $P$ and tests at most
+$\sum_{j:d_j>0}2^{d_j-1}$ candidates for nonconstant $P$.
+Theorem~3 shows that the elementary conditions suffice for every pair of
+a given multidegree exactly when at most one coordinate exceeds one.
+For either input, a prescribed length $n$ adds just the conditions
+$n\ge N$ and $n\equiv N\pmod 2$ (Section~2).
+
+\topic{Scope.}
+All identities are exact. The scalar criterion uses polynomial factorization.
+Its candidate bound is exponential in the largest individual degree.
+The matrix size bound concerns
+reconstruction on the curve. Verifying equality of the full multivariate
+polynomials is part of the criterion.
+
+\vfill
+{\small\textbf{Contributions.} AI selected the problem, developed the proofs and wrote the paper.\par}
+
+\newpage
+\heading{2}{Reduced products and the geometry of the support}
+
+For a vector $\vd$ of nonnegative integers, call $(P,Q)$ \emph{admissible
+at $\vd$} if both supports satisfy $|k_j|\le d_j$ and
+$k_j\equiv d_j\pmod 2$ for every $j$, and
+\begin{equation}\label{eq:basic}
+ P(\va^{-1})=P(\va),\qquad Q(\va^{-1})=-Q(\va),\qquad
+ P\bar P-Q\bar Q=1.
+\end{equation}
+The inversion acts on all variables simultaneously. Thus $U$ has bottom row
+$(\bar Q,\bar P)$, and the last identity says $|P|^2+|Q|^2=1$ on the torus.
+We use the actual degrees of $P$ unless a degree bound is specified.
+
+\topic{Axes.}
+For $|\omega|=1$ write
+\[
+ A=\begin{pmatrix}0&\bar\omega\\ \omega&0\end{pmatrix},\qquad
+ \Pi_A^\pm=(I\pm A)/2,\qquad E_A(t)=t\Pi_A^++t^{-1}\Pi_A^-.
+\]
+We call $A$ an equatorial axis. Since $Z(\theta)XZ(-\theta)=A$
+when $e^{-2i\theta}=\omega$, conjugating $W$ realizes $E_A$.
+Move every phase in \eqref{eq:model} to the right. Using
+$E_{-A}(t)=E_A(t^{-1})$ and $E_A(s)E_A(t)=E_A(st)$, merge
+neighboring factors with parallel axes and delete zero exponents until
+\begin{equation}\label{eq:reduced}
+ U(\va)=\prod_{\ell=1}^b E_{A_\ell}(\va^{u_\ell})\,U(\one),
+ \qquad u_\ell\in\Z^m\setminus\{0\},\qquad A_{\ell+1}\ne\pm A_\ell.
+\end{equation}
+Here $\va^u=\prod_j a_j^{u_j}$ and $U(\one)$ is a $Z$ rotation.
+We allow $b=0$.
+
+\topic{Lemma 1.}
+For a reduced product, the convex hull $\Newt(P)$ of the support and the
+coordinate degrees are
+\begin{equation}\label{eq:geometry}
+ \Newt(P)=\sum_{\ell=1}^b[-u_\ell,u_\ell],\qquad
+ d_j=\sum_{\ell=1}^b|u_{\ell j}|.
+\end{equation}
+For any two vertices $v,w$, their coefficients satisfy $c_v/c_w\in\R\cup i\R$.
+
+\textit{Proof.}
+For $b>0$, choose a linear functional $\xi$ nonzero on all $u_\ell$.
+In the expansion the unique maximizing choice is
+$\epsilon_\ell=\operatorname{sgn}\xi(u_\ell)$, with
+$v=\sum_\ell\epsilon_\ell u_\ell$. The selected eigenvectors are
+$(1,\epsilon_\ell\omega_\ell)^T/\sqrt2$. Writing $\lambda=U_{11}(\one)$ gives
+\begin{equation}\label{eq:vertex}
+ c_v=2^{-b}\lambda\prod_{\ell<b}
+   (1+\epsilon_\ell\epsilon_{\ell+1}\bar\omega_\ell\omega_{\ell+1})\ne0.
+\end{equation}
+Adjacent axes are nonparallel. Every vertex of the sum of segments is
+exposed by such a functional, and the entire expansion lies in that sum.
+This proves \eqref{eq:geometry}. Using $(1+z)/(1+\bar z)=z$
+for $z\in\T\setminus\{-1\}$ gives
+$c_v/\bar c_v=\lambda^2\epsilon_1\epsilon_b\bar\omega_1\omega_b$.
+Only the sign varies. For $b=0$ the sole vertex is the origin.\done
+
+\topic{Query count.}
+Merging signed counts $x,y$ saves $|x|+|y|-|x+y|$ queries in
+that coordinate, an even number.
+Expand $u_\ell$ into $|u_{\ell j}|$ unit queries for each $j$,
+using $-A_\ell$ for a negative component. The factors on that axis
+commute. By \eqref{eq:geometry} the expanded product uses each variable
+$d_j$ times. Parity follows, and $ZW(t)Z=W(t^{-1})$ and unitarity give
+\eqref{eq:basic}. This proves minimality of $N$, recovering the length reduction
+of~\cite[Lemma~1]{ito}. All lengths $n\ge N$ with $n\equiv N\pmod2$
+occur by inserting $W(t)Z(\pi/2)W(t)Z(-\pi/2)=I$. Constant $P$ requires
+$|P|=1$ and $Q=0$, which suffice at every even length.
+
+\newpage
+\heading{3}{A monomial curve and its truncated shifts}
+
+Suppose $(P,Q)$ is admissible at the actual degrees and $P$ is nonconstant.
+Choose $v\in\supp P$ of maximum Euclidean norm and put
+\begin{equation}\label{eq:curve}
+ g=\gcd_j |v_j|,\qquad w=v/g,\qquad
+ F_w(t)=F(t^{w_1},\ldots,t^{w_m}),\qquad
+ D=w\cdot v=\vnorm{v}_2^2/g\le\sum_j d_j^2.
+\end{equation}
+Cauchy--Schwarz gives a unique maximizer $v$ of $w\cdot k$ on the support.
+By inversion the minimum is attained only at $-v$. Thus $\deg P_w=D$.
+Comparing extreme coefficients in $P_w\bar P_w-Q_w\bar Q_w=1$
+gives $\deg Q_w=D$. All exponents on this curve have parity $D$.
+
+We also need the bound $|w\cdot k|\le D$ for each $k\in\supp Q$
+before substitution. Otherwise the part of $Q$ of largest weight
+$w\cdot k$ times its coefficient conjugate would be a nonzero
+polynomial of weight greater than $2D$ in $Q\bar Q$, contradicting
+\eqref{eq:basic}. Thus the bound holds for the individual terms even
+when they cancel on the curve.
+
+If a realization exists, \eqref{eq:geometry} implies $w\cdot u_\ell\ne0$
+for every segment. A perpendicular segment would lie, up to translation,
+in the maximizing face, which is a point. Replace $(A_\ell,u_\ell)$ by
+$(-A_\ell,-u_\ell)$ as needed to make
+$r_\ell=w\cdot u_\ell>0$. Consequently $\sum_\ell r_\ell=D$.
+The curve expands each segment into $r_\ell$ identical factors.
+
+\topic{Univariate factorization.}
+We give the left-factor form of Haah's decomposition~\cite[Sec.~3]{haah}.
+For $z=t^2$ let $F(z)=t^D U_w(t)$ and $L_R(z)=R+z(I-R)$.
+There is a unique ordered factorization
+\begin{equation}\label{eq:haah}
+ F(z)=L_{R_1}(z)\cdots L_{R_D}(z)\,U(\one),
+ \qquad ZR_k Z=I-R_k,\qquad R_k R_{k+1}\ne0
+\end{equation}
+with rank-one orthogonal projections $R_k$.
+Indeed, writing $F_j=[z^j]F$, we have $\det F=z^D$, $F_0\ne0$ and
+$F(z)=z^D Z F(z^{-1})Z$. For $D>0$, $F_0$ has rank one and
+unitarity on the circle gives $F_0^\dagger F_D=0$. Since $F_D=ZF_0Z$, the image projection $R$ of
+$F_0$ satisfies $ZRZ=I-R$. Multiplication on the left by
+$R+z^{-1}(I-R)$ removes both the negative and top powers. The resulting
+matrix has the same properties with $D$ reduced by one, and its
+constant coefficient projects onto $F_0$ under $R$. Iteration ends
+at $F(1)=U(\one)$. At each step the image fixes $R$, and nonzero
+$F_0$ precludes consecutive orthogonal projections.
+
+\topic{Lemma 2.}
+Write $e_1=(1,0)^T$. Set
+\[
+ f(z)=F(z)e_1,\qquad
+ f^{(k)}(z)=L_{R_k}(z)\cdots L_{R_D}(z)U(\one)e_1.
+\]
+Truncate $f,zf,\ldots,z^{k-1}f$ to powers below $k$, taking the usual
+inner product on the $2k$ coefficients. Subtract from the first column
+its projection onto the span of the others. The residual $h_k$ satisfies
+\begin{equation}\label{eq:residual}
+ h_k(z)=L_{R_1}(z)\cdots L_{R_{k-1}}(z) f^{(k)}(0),
+ \qquad h_k(1)\ne0 .
+\end{equation}
+
+\textit{Proof.}
+Each $f^{(k)}(0)$ is nonzero. Indeed $U(\one)e_1$ is a phase times
+$e_1$, which has nonzero projection onto every equatorial eigenline,
+and adjacent image lines in \eqref{eq:haah} are nonorthogonal.
+For $k=1$ the claim follows at once. For $k>1$ first project away the
+last column, which spans $z^{k-1}\im R_1$. The remaining columns are
+exactly $L_{R_1}$ times the length-$(k-1)$ truncated shifts of $f^{(2)}$.
+Indeed the input term at degree $k-1$ contributes only its $R_1$ part
+after truncation, and this is precisely what was removed.
+Multiplication by $L_{R_1}$ is an isometry as it delays one of two
+orthogonal components. Induction gives the residual formula, and
+$L_R(1)=I$ gives the last assertion.\done
+
+\newpage
+\heading{4}{Recovering which variables occur on each axis}
+
+Each residual in Lemma~2 uses the original input. Write the truncated
+columns as $[c\ S]$. For $k>1$, the coefficient vector of $h_k$ is
+$c-S(S^\dagger S)^{-1}S^\dagger c$. The shifts are independent
+since $f(0)\ne0$. In reverse shift order their Gram matrices are
+leading principal blocks of a single matrix of order $D$, with entries
+\[
+ \Gamma_{ij}=\sum_{s=0}^{\min(i,j)}f_{i-s}^\dagger f_{j-s},\qquad
+ f_i=[z^i]f,\qquad 0\le i,j<D .
+\]
+
+For $1\le k\le D$ form the following matrices using the input alone,
+where $h_k(t^2)^\#$ denotes the adjoint Laurent row in $t$.
+\begin{equation}\label{eq:axis}
+ B_k(t)=I-2\,\frac{h_k(t^2)h_k(t^2)^\#}{\vnorm{h_k(1)}^2},
+ \qquad C_k=B_k(1)=I-2R_k .
+\end{equation}
+Each $C_k$ is an equatorial axis. Split $C_1,\ldots,C_D$ into maximal
+constant runs of lengths $r_1,\ldots,r_b$. Let $A_\ell,M_\ell$ denote
+$C_k,B_k$ at the start of run $\ell$. Consecutive runs have nonparallel
+axes by \eqref{eq:haah}. With $V_{<\ell}=\prod_{h<\ell} E_{A_h}(t^{r_h})$,
+Lemma~2 gives
+\begin{equation}\label{eq:transport}
+ B_k(t)=M_\ell(t)=V_{<\ell}(t) A_\ell V_{<\ell}(t)^\#
+ \quad\text{throughout run }\ell .
+\end{equation}
+In fact $L_{R_k}(t^2)=t E_{C_k}(t)$. Monomial prefactors cancel in
+the outer product, and earlier factors of the same run commute with $A_\ell$.
+
+\topic{Theorem 1 (pair criterion).}
+For a nonconstant admissible input, form
+\begin{equation}\label{eq:system}
+ Y_j(t)=(a_j\partial_{a_j}U)_w(t)\,U_w(t)^\#,\qquad
+ Y_j=\sum_{\ell=1}^b u_{\ell j}M_\ell\quad(1\le j\le m).
+\end{equation}
+The second equality is a linear system in Laurent coefficient space.
+Its columns are independent. The pair is achievable if and only if
+the system has integer solutions satisfying
+\[
+ w\cdot u_\ell=r_\ell,\qquad
+ \sum_\ell |u_{\ell j}|=d_j,\qquad
+ \boxed{\displaystyle U(\va)=\prod_{\ell=1}^b
+  E_{A_\ell}(\va^{u_\ell})\,U(\one).}
+\]
+The last equality is a full multivariate identity. The resulting reduced
+product is unique with the convention $w\cdot u_\ell>0$.
+
+\textit{Proof.}
+Write $\Pi_h^\pm=\Pi_{A_h}^\pm$. The highest power of $M_\ell$
+is exactly $2s_\ell$ for $s_\ell=\sum_{h<\ell}r_h$, since
+\begin{equation}\label{eq:leading}
+ [t^{2s_\ell}]M_\ell=
+ \Pi_1^+\cdots\Pi_{\ell-1}^+ A_\ell
+ \Pi_{\ell-1}^-\cdots\Pi_1^-\ne0.
+\end{equation}
+For $\ell=1$ this is $A_1$. Otherwise the middle matrix element between
+the opposite eigenlines of $A_{\ell-1}$ is nonzero, since a diagonal
+$A_\ell$ in that basis would be $\pm A_{\ell-1}$. All outer overlaps
+are nonzero as in Lemma~1. The distinct highest powers prove independence.
+
+For an achievable input, orient \eqref{eq:reduced} as in Section~3.
+Uniqueness in \eqref{eq:haah} identifies its runs and axes. Since
+$x\partial_x E_A(x)=A E_A(x)$, differentiating the reduced product
+\emph{before restriction} and multiplying by its inverse gives
+\eqref{eq:system} with its true signed exponents. Lemma~1 supplies the
+degree counts. Conversely the boxed identity expands into the desired
+circuit by Section~2. Independence proves uniqueness.\done
+
+\newpage
+\heading{5}{A single equality in the input coefficients}
+
+An equivalent formula dispenses with the explicit partition into runs.
+Stack the four entries and the Laurent coefficients at powers $-2D$
+through $2D$ in a common order. Let $\mathcal B$ have the $D$ columns
+$B_k$ from \eqref{eq:axis} in this representation, and let $\mathcal Y$
+have the $m$ columns $Y_j$ from \eqref{eq:system}. With $+$ denoting
+the Moore--Penrose inverse, define
+\begin{equation}\label{eq:pinv}
+ H=\mathcal B^+\mathcal B,\qquad T=\mathcal B^+\mathcal Y,\qquad
+ e_{kj}=\frac{H_{kk}-H_{k,k-1}}{H_{kk}^2}\,T_{kj},\qquad H_{1,0}=0 .
+\end{equation}
+The columns from different runs are independent by \eqref{eq:leading},
+and columns within a run coincide. Thus the range of $\mathcal B^\dagger$
+consists of vectors constant on each run. Its orthogonal projection $H$
+has a block of all $1/r$ on every run of length $r$, so $H_{kk}>0$.
+For a realizable input, the minimum-norm solution $T$ distributes
+each $u_\ell$ evenly among its $r_\ell$ rows. Formula~\eqref{eq:pinv}
+places $u_\ell$ in the first row of the run and zero in every other row.
+
+Let $L_d(a,x)$ be the polynomial in $x$ of degree at most $2d$
+with $L_d(a,s)=a^s$ for $s=-d,\ldots,d$. Define
+\[
+ \psi_k(\va)=\prod_{j=1}^m L_{d_j}(a_j,e_{kj}),\qquad
+ V(\va)=\prod_{k=1}^D\left(\psi_k(\va)\Pi_{C_k}^+
+                 +\psi_k(\va^{-1})\Pi_{C_k}^-\right) U(\one).
+\]
+Write $\vnorm{F}_{\rm c}^2$ for the sum of squared moduli of all coefficients
+of all entries. For any nonconstant admissible input the criterion is
+\begin{equation}\label{eq:identity}
+ \boxed{\displaystyle
+ \vnorm{U-V}_{\rm c}^2+
+ \sum_{k=1}^D\sum_{j=1}^m
+ \left|\prod_{s=-d_j}^{d_j}(e_{kj}-s)\right|^2=0.}
+\end{equation}
+Necessity follows from \eqref{eq:pinv} and Theorem~1. Conversely, the
+second term forces each $e_{kj}$ to be an integer in the prescribed
+interval. Every $\psi_k$ is then a Laurent monomial. The first term
+identifies the resulting circuit with $U$, so Section~2 applies.
+
+\topic{Algebraic form.}
+For fixed degree bounds, $w,D$ and rank of $\mathcal B$, clearing
+nonzero denominators gives a real polynomial equality in the input
+coefficients and their conjugates. In particular, for
+$G=\mathcal B^\dagger\mathcal B$ and $\nu=D-\rank\mathcal B$,
+\[
+ \mathcal B^+=
+ \frac{[x^\nu]\big(\operatorname{adj}(G+xI)\mathcal B^\dagger\big)}
+      {[x^\nu]\det(G+xI)} .
+\]
+This follows by diagonalizing $G$ in
+$(G+xI)^{-1}\mathcal B^\dagger$ and taking $x\to0$.
+The kernel of $G$ is orthogonal to the image of $\mathcal B^\dagger$.
+Support and rank choices are finite zero tests. For direct evaluation
+Theorem~1 avoids interpolation, and its last product has at most
+$\prod_j(d_j+1)$ possible exponent locations after the count checks.
+
+\topic{Why keep derivatives?}
+For $E_X(a)E_Y(b)$ and $E_X(b)E_Y(a)$ the choice $w=(1,1)$
+gives identical restrictions. Their $a$ derivatives in \eqref{eq:system}
+are respectively $X$ and $E_X(t)Y E_X(t)^\#$. These are the two
+independent columns in \eqref{eq:transport}, so the variable assignments differ.
+
+\newpage
+\heading{6}{Completion from the upper-left entry alone}
+
+For nonconstant $P$, check its support parity, simultaneous inversion,
+and $|P(\one)|=1$. Put $x_i=a_i^2$ and $p(\vx)=\va^{\vd}P(\va)$.
+For $q(\vx)=\va^{\vd}Q(\va)$ to give an admissible pair we require
+an ordinary polynomial of coordinate degrees at most $\vd$ with
+\begin{equation}\label{eq:completion}
+ \vx^{\vd}q(\vx^{-1})=-q(\vx),\qquad q\bar q=p\bar p-\vx^{\vd}.
+\end{equation}
+These conditions express \eqref{eq:basic}. Indeed $p$ is reciprocal
+in the same box, $\vx^{\vd}p(\vx^{-1})=p(\vx)$, and the common
+shift squares to $\vx^{\vd}$.
+
+\topic{Theorem 2 (scalar criterion).}
+For each $j$ with $d_j>0$ put $y=x_j$, $d=d_j$ and let $\vz$
+denote the other variables. Work over $K=\C(\vz)$ with conjugation
+fixing the variables. Both $A=[y^d]p$ and $C=[y^0]p$ are nonzero.
+Take all monic $h\in K[y]$ with
+\begin{equation}\label{eq:allocation}
+ h\bar h=\frac{p\bar p-\vx^{\vd}}{A\bar A},\qquad h(0)=-C/A.
+\end{equation}
+Keep $q=Ah$ if it is a polynomial in all the variables with the required
+degrees and satisfies \eqref{eq:completion}. Then $P$ is achievable
+exactly when some retained $Q=\va^{-\vd}q(\va^2)$ passes Theorem~1.
+For this $j$ there are at most $2^{d-1}$ choices of $h$.
+
+\textit{Proof.}
+Suppose $P$ is achievable and take a shortest realization with complement $Q$.
+By Section~2 it uses $a_j$ exactly $d_j$ times. If its last query
+uses $a_j$, only $\Pi_X^+$ contributes from that gate to the highest
+$a_j$ slice. Its equal columns become proportional by a unit phase
+after the final $Z$ rotation, as in~\cite[Algorithm~1]{ito}.
+Conjugating the entire circuit by $Z(\theta)$ multiplies $Q$ by
+$e^{2i\theta}$ while preserving $P$. We can therefore set
+$[y^d]q=A$. Simultaneous inversion forces $[y^0]q=-C$.
+Now $q/A$ occurs in \eqref{eq:allocation}. The converse follows from Theorem~1.
+
+Factor the monic right side of \eqref{eq:allocation} in $K[y]$.
+A conjugation-fixed monic irreducible must have even multiplicity,
+half of which goes to $h$. For each distinct conjugate pair with
+multiplicities $e,e$, allocate $e$ copies, each chosen from the two
+members. If there are $s$ such binary choices in total, $s\le d$
+by degree. When $s<d$ the claimed bound follows. When $s=d$ all
+chosen factors are linear. After any $d-1$ choices, the last two
+monic linear alternatives have distinct nonzero constant terms.
+At most one gives $h(0)=-C/A$. This counts every $h$, even if some
+allocations coincide.\done
+
+\topic{Individual degree two.}
+For $d=1$ the only candidate is $q=Ay-C$. For $d=2$ put
+$p=Ay^2+By+C$, $q=Ay^2+Ty-C$, $M=\prod_{i\ne j}x_i^{d_i}$.
+The cubic coefficient of \eqref{eq:completion} gives $T=B+i\rho A$
+with $\rho=\bar\rho\in K$. Its linear and quadratic coefficients give
+\begin{align*}
+ 2(B\bar C+C\bar B)+i\rho(A\bar C-C\bar A)&=0,\\
+ A\bar A\,\rho^2+i(A\bar B-\bar A B)\rho&=2(A\bar C+C\bar A)-M .
+\end{align*}
+The second equation has nonzero leading coefficient. Thus if every
+$d_j\le2$ there are at most $2m$ candidates, obtained by linear or
+quadratic equations over rational function fields.
+
+\topic{Size of the search.}
+At bidegree $(3,2)$ the two choices of last variable contribute at
+most four and two candidates, respectively. For general
+algebraic input one can factor absolutely after clearing denominators
+and removing content in $y$, by Gauss's lemma. The candidate bound
+counts polynomials tested, with factorization cost separate.
+
+\newpage
+\heading{7}{When the elementary conditions suffice}
+
+\topic{Theorem 3 (degree threshold).}
+Fix any $\vd\in\Z_{\ge0}^m$ as degree bounds with prescribed parity.
+The following statements are equivalent.
+\begin{enumerate}
+ \setlength{\itemsep}{1pt}
+ \item At most one $d_j$ exceeds one.
+ \item Every admissible pair at $\vd$ has a realization with $d_j$
+       queries to each $a_j$.
+ \item Every $P$ admitting an admissible completion at $\vd$ is achievable.
+\end{enumerate}
+When condition 1 fails there is a counterexample to condition 3 whose
+actual degree vector is $\vd$.
+
+\topic{Splitting at a variable of degree one.}
+Let $H(\vx)=\va^{\vd} U(\va)$, $\vx=\va^2$. For a polynomial matrix
+or column with degree bounds $e$ write
+$F^{\vee_e}(\vx)=\vx^eF(\vx^{-1})$.
+Admissibility is equivalent to the coordinate bounds and
+\begin{equation}\label{eq:poly}
+ X\bar H X=H,\qquad ZH^{\vee_{\vd}}Z=H,\qquad \det H=\vx^{\vd}.
+\end{equation}
+Suppose $d_j=1$, set $y=x_j$, and let $\vz,\vd'$ omit coordinate $j$.
+We claim that for some $e+f=\vd'$ there exist $L,R$ in $\vz$
+satisfying \eqref{eq:poly} at bounds $e,f$, respectively, such that
+\begin{equation}\label{eq:split}
+ H=L\left(y\Pi_X^++\Pi_X^-\right)R .
+\end{equation}
+
+Write $H=yA+ZA^{\vee_{\vd'}}Z$. The quadratic coefficient of the
+determinant gives $\det A=0$, and $A\ne0$. Factor $A=uv^T$ over
+$\C[\vz]$ by dividing a nonzero column by the gcd of its entries to
+obtain $u$. Every column is a rational multiple of $u$. A denominator
+in lowest terms would divide both entries, so all multiples are polynomial.
+
+Since $X\bar A X=A$, the primitive columns $X\bar u,u$ span the same
+line over the fraction field. Hence $X\bar u=\lambda u$ for a constant
+$\lambda\in\T$, by primitivity and applying the involution twice.
+Rescaling $u,v$ by $\mu,\mu^{-1}$ with $\mu/\bar\mu=\lambda$ gives
+$X\bar u=u$ and then $X\bar v=v$. In each variable the degree of $A$
+is the sum of the vector degrees of $u,v$ since every product of entries
+occurs. Choose bounds $e,f$ for them with $e+f=\vd'$.
+
+For the real Hadamard matrix $J=2^{-1/2}
+\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)$ take
+\[
+ L=[u,Zu^{\vee_e}]J,\qquad R=J[v,Zv^{\vee_f}]^T.
+\]
+Since $J\operatorname{diag}(y,1)J=y\Pi_X^++\Pi_X^-$, the proposed
+product is $yuv^T+Z u^{\vee_e}(v^{\vee_f})^T Z=H$.
+Writing $u=(g,\bar g)^T$,
+the first row of $L$ is $(g+g^{\vee_e},g-g^{\vee_e})/\sqrt2$ and
+the second is its conjugate in reverse order. This gives both symmetries
+in \eqref{eq:poly}. They hold for $R^T$ by the same calculation and
+are preserved by transposition.
+
+Now $\det L\det R=\vz^{\vd'}$, so both determinants are monomials
+times constants. From $\det L(\vz)=\vz^{2e}\det L(\vz^{-1})$
+we obtain $\det L=c\vz^e$, with $c=2|g(\one)|^2>0$
+by the nonzero product at $\one$. Thus $\det R=c^{-1}\vz^f$.
+Replace $L,R$ by $L/\sqrt c,\sqrt c R$. This proves the claim.
+
+\newpage
+\heading{8}{The sharp obstruction from two coefficients}
+
+\topic{Proof of Theorem 3.}
+Under condition 1, discard coordinates of bound zero. If there are at
+least two variables left, one has bound one. Undoing the monomial
+shift in \eqref{eq:split} puts a single $W(a_j)$ between two admissible
+matrices on fewer variables. Both still satisfy condition 1.
+Induct on the number of variables. A constant requires just a phase.
+In one variable, comparing the top powers in \eqref{eq:basic}
+gives equal degrees for $P,Q$ when either is nonconstant.
+Use \eqref{eq:haah} at that degree and pad with inverse pairs,
+as parity makes the unused allowance even. The resulting counts
+are exactly $\vd$. This proves $1\Rightarrow2$, and $2\Rightarrow3$
+is immediate.
+
+For the converse suppose $d_1\ge d_2\ge2$ after reordering. Start
+with the pair of N\'emeth et al.~\cite[Sec.~4, Eqs.~(73)--(74)]{nemeth}
+at zero phases, also given in~\cite[Sec.~4]{ito}. Let $a=a_1,b=a_2$,
+write $s_\pm(x)=x\pm x^{-1}$ and put $K=25\sqrt{37\cdot493}$.
+For a self-contained check the rescaled polynomials are
+\begin{align*}
+ S={}&222s_+(a^2b^2)-(732+48i)s_+(b^2)+(684+336i)s_+(a^2/b^2)\\
+    &+(724-496i)s_+(a^2)+1384-719i,\\
+ T={}&222s_-(a^2b^2)-(732+396i)s_-(b^2)-(336+684i)s_-(a^2/b^2)\\
+    &+(724-836i)s_-(a^2).
+\end{align*}
+Multiplication gives $S\bar S-T\bar T=11\,400\,625=K^2$.
+Thus $P_0=S/K,\ Q_0=T/K$ are admissible at $(2,2)$.
+Write $U_0$ for their matrix. The ratio of the coefficients of $P_0$
+at $(2,-2)$ and $(2,2)$ is
+\[
+ \frac{684+336i}{222}=\frac{114+56i}{37}\notin\R\cup i\R .
+\]
+Both are vertices. Lemma~1 excludes every realization of $P_0$,
+regardless of the complementary entry or query count.
+
+\topic{Extension to every larger degree vector.}
+Let $r=\vd-(2,2,0,\ldots,0)$. The case $r=0$ is settled. For $r\ne0$
+consider the matrix
+\[
+ U=U_0 W(\va^r).
+\]
+It retains \eqref{eq:basic} and has the required support bounds and
+parity. In its upper-left entry, both
+$v_\pm=(2,\pm2,0,\ldots,0)+r$ are exposed vertices.
+Indeed choose a functional with positive first coordinate, second
+coordinate of the indicated sign, and positive value on $r$.
+If $r_1>0$ increase the first coordinate. If $r_1=0$ then $r_2=0$,
+so use a positive coordinate of $r$ elsewhere. Each extreme term
+comes uniquely from the indicated corner of $U_0$ and the positive
+power of $\va^r$. Its coefficient comes from $(S+T)/(2K)$, giving
+\[
+ c_{v_+}=222/K,\qquad
+ \frac{c_{v_-}}{c_{v_+}}=\frac{(684+336i)-(336+684i)}{444}
+ =\frac{29}{37}(1-i).
+\]
+The first coefficient certifies the exact degrees since $v_+=\vd$.
+The ratio violates Lemma~1. Thus condition 3 fails, completing the proof.\done
+
+\topic{Example.}
+At degrees $(7,1,1,1)$ any admissible completion yields a circuit by
+splitting. At $(2,2,1)$ taking $r=(0,0,1)$ above gives a scalar
+with an admissible completion and no circuit.
+
+\newpage
+\heading{9}{A scalar coefficient test at bidegree \texorpdfstring{$(2,2)$}{(2,2)}}
+
+The first exceptional bidegree has a direct test using five coefficients.
+Assume $\deg_a P=\deg_b P=2$, put $\gamma=P(1,1)$,
+and require $|\gamma|=1$. For $t=a,b$ define
+$x_t=(t+t^{-1})/2$ and $y_t=(t-t^{-1})/2$.
+Require the expansion
+\begin{equation}\label{eq:five}
+ P/\gamma=x_a^2x_b^2+A y_a^2x_b^2+B x_a^2 y_b^2
+   +C x_a y_a x_b y_b+D y_a^2 y_b^2 .
+\end{equation}
+The five indicated products are linearly independent, since
+$x_t^2,y_t^2,x_ty_t$ are independent in one variable.
+
+\topic{Corollary.}
+The scalar is achievable exactly when the preceding checks hold,
+$|A|=|B|=|D|=1$ and at least one of the following tests succeeds.
+\begin{enumerate}
+ \setlength{\itemsep}{5pt}
+ \item \textbf{Adjacent pairs} ($aabb,bbaa$).
+   \quad $D=AB$ and $|C|=|1+A|\,|1+B|$.
+ \item \textbf{Nested pairs} ($abba,baab$).
+   For $(O,J)=(A,B)$ or $(B,A)$,
+   \[
+    O=JD,\qquad |C|\le2|1+J|,\qquad
+    C\,\overline{(1+J)}=(1+J)D\bar C .
+   \]
+ \item \textbf{Alternation} ($abab,baba$).
+   \quad $C^2 ABD=[AB+(A+B+AB)D]^2$.
+\end{enumerate}
+
+\textit{Proof.}
+By Section~2 a shortest circuit has two queries of each kind. Put
+\[
+ (u,v,w)=(e^{-2i\phi_1},e^{-2i\phi_2},e^{-2i\phi_3}).
+\]
+These phases range independently over $\T$, and the end phases set
+$\gamma$. Each query contributes $x_t$ when the state stays in the same
+basis vector and $y_t$ when it flips. In $P/\gamma$, a path with two flips
+at positions $j<k$ receives the phase $\prod_{h=j}^{k-1}e^{-2i\phi_h}$.
+Four flips contribute $D=uw$. Enumerating the six two-flip paths gives
+\[
+\begin{array}{c|ccc}
+ \text{word}& A & B & C\\ \hline
+ aabb & u & w & v(1+u)(1+w)\\
+ abba & uvw & v & (1+v)(u+w)\\
+ abab & uv & vw & u+v+w+uvw
+\end{array}
+\]
+Exchanging $a,b$ covers the other words. The first row gives the
+modulus test, with $v$ arbitrary if the product vanishes.
+
+In the second row take $v=J$. If $J=-1$, then $C=0$ and any
+$uw=D$ works. Otherwise $z=C/(1+J)$ must have $z=D\bar z$
+and $|z|\le2$. These conditions describe precisely the sums
+$u+w$ for $u=\sqrt D\,e^{i\theta}$ and $w=\sqrt D\,e^{-i\theta}$.
+
+In the third row $v^2=AB/D$ and $Cv=AB/D+A+B+AB$.
+Squaring the second relation and using the first gives the stated
+test. Conversely one of the two square roots of $AB/D$ satisfies
+the unsquared relation, including when $C=0$. Then $u=A/v$ and
+$w=B/v$ realize the row.\done
+
+\topic{A vanishing mixed term.}
+Take $A=-i$, $B=i$, $C=0$, $D=-1$ and $\gamma=1$.
+Specializing either variable to $1$ confirms degree two in the other.
+The nested test holds with $(O,J)=(-i,i)$, and the choice
+$(u,v,w)=(1,i,-1)$ realizes the word $abba$.
+
+\newpage
+\heading{10}{Examples and relation to earlier work}
+
+\topic{Two complements for the same last query.}
+With $y=a^2,z=b^2$, consider
+\[
+ p=\frac{(y^2+1)(z+1)}4,\qquad
+ q_\pm=\frac{(y^2-1)(z+1)}4\ \pm\ \frac{i y(z-1)}2 .
+\]
+For last variable $a$, $A=C=(z+1)/4$, $B=0$ and $M=z$.
+The linear equation vanishes and the quadratic gives the two displayed
+answers. Indeed $p^2-q_\pm\bar q_\pm=y^2z$ and
+$y^2z q_\pm(y^{-1},z^{-1})=-q_\pm$.
+The circuits $E_X(a)E_{\mp Y}(b)E_X(a)$ realize these two completions.
+They are transposes of one another.
+
+\topic{Cancellation on the diagonal.}
+Consider $E_X(a)E_{-X}(b)=E_X(a/b)$. Restriction to $a=b$
+loses both queries. In \eqref{eq:curve} the choice $v=(1,-1)$
+gives $w=(1,-1)$ and $D=2$. There is one run, $M_1=X$,
+with $Y_1=X$ and $Y_2=-X$, hence $u_1=(1,-1)$.
+The reduced product keeps both individual degrees.
+
+\topic{Prior work.}
+Rossi and Chuang~\cite{rossi} introduced the alternating signal and phase
+model. Mori, Mizuta and Fujii~\cite[Sec.~4]{mori} studied the limitations
+of a highest-slice condition and appended a query to a bidegree-$(2,2)$
+example. N\'emeth et al.~\cite[Theorem~4.2]{nemeth} proved sufficiency
+for a bivariate matrix model with arbitrary constant $SU(2)$ gates when
+one degree is at most one. Their Appendix~A specializes both signals to
+$t$ and searches over assignments of the resulting univariate factors.
+Ito et al.~\cite[Sec.~4]{ito} excluded their specified pair at all lengths.
+Bernard and Wiebe~\cite[Sec.~6]{bernard} derive necessary conditions for
+bivariate QSP from biorthogonality.
+
+Here the choice of direction preserves every segment of a reduced product.
+The derivative system fixes the variable assignments even with repeated
+axes. The vertex argument excludes every completion of the scalar in
+Section~8. The splitting argument preserves the $Z$-rotation constraint
+for any number of variables.
+
+\vfill
+{\small
+\renewcommand{\refname}{\large\color{ink}References}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{4pt}
+\raggedright
+\bibitem{rossi}
+Z.~M. Rossi and I.~L. Chuang.
+\emph{Multivariable quantum signal processing (M-QSP): prophecies of
+the two-headed oracle}. \arxiv{2205.06261v2}.
+\bibitem{ito}
+Y.~Ito, H.~Mori, K.~Sakamoto and K.~Fujii.
+\emph{Polynomial time constructive decision algorithm for multivariable
+quantum signal processing}. \arxiv{2410.02332v3}.
+\bibitem{haah}
+J.~Haah. \emph{Product decomposition of periodic functions in quantum
+signal processing}. \arxiv{1806.10236v4}.
+\bibitem{nemeth}
+B.~N\'emeth, B.~K\"ov\'er, B.~Kulcs\'ar, R.~B. Mikl\'osi and A.~Gily\'en.
+\emph{On variants of multivariate quantum signal processing and their
+characterizations}. \arxiv{2312.09072v1}.
+\bibitem{mori}
+H.~Mori, K.~Mizuta and K.~Fujii.
+\emph{Comment on \textquotedblleft Multivariable quantum signal processing (M-QSP):
+prophecies of the two-headed oracle\textquotedblright}. \arxiv{2310.00918v2}.
+\bibitem{bernard}
+P.-A. Bernard and N.~Wiebe.
+\emph{Analytical angle-finding and series expansions for quantum signal
+processing via orthogonal polynomial theory}. \arxiv{2605.05321v1}.
+\end{thebibliography}
+}
+\end{document}
