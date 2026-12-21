@@ -1,5 +1,15 @@
 # Quantum research notes
 
+## Sharp Trace Bounds for Cyclic Matrix Words and Partition Function Derivatives
+
+The mean trace of words with $n$ copies of $A$ and $m$ copies of $B$ is at most $\operatorname{Tr}(A^nB^m)$ for all positive semidefinite matrices exactly when $1/n+1/m\ge 1/2$. The shortest violation occurs at $(4,5)$ in dimension three. A maximum flow gives the optimal exponent for each cyclic word and determines the sharp boundary of the four-factor trace inequality of Ando, Hiai and Okubo.
+
+For a Gibbs state $\rho$ and a positive contraction $V$, fix $c=\operatorname{Tr}(\rho V^m)>0$. At each order $m\ge3$, the supremum of the normalized partition function derivative has order $c^{2/m}/(1+\log(1/c))^{m-1}$ as $c$ tends to zero.
+
+[Read the paper](M14-cyclic-words/paper.pdf) · [LaTeX source](M14-cyclic-words/paper.tex) · [Companion paper on the lower bound](M14-refined-bmv/paper.pdf) · [Open Quantum Problems M14](https://openquantumproblems.com/p/M14)
+
+**Contributions.** AI developed the proofs and wrote the paper.
+
 ## The lower bound in the refined Bessis–Moussa–Villani conjecture
 
 For all positive integers $n,m$ and positive semidefinite matrices $A,B$ of any size, the average trace of words with $n$ copies of $A$ and $m$ copies of $B$ is at least $\operatorname{Tr}[(A^{n/m}B)^m]$. This proves the conjectured trace-exponential lower bound. The paper characterizes equality in both inequalities and gives sharp two-sided bounds on the trace-exponential gap in terms of the commutator.

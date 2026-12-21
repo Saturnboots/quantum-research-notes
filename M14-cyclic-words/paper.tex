@@ -1,0 +1,1062 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,top=22mm,bottom=24mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype,xcolor,fancyhdr,tikz}
+\usepackage{hyperref}
+
+\ifdefined\pdfinfoomitdate \pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid \pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo \pdfsuppressptexinfo=15\fi
+\definecolor{ink}{HTML}{172C3D}
+\definecolor{teal}{HTML}{006961}
+\hypersetup{
+  pdftitle={Sharp Trace Bounds for Cyclic Matrix Words and Partition Function Derivatives},
+  pdfauthor={Saturnboots},
+  pdfsubject={Refined BMV upper bounds. Open Quantum Problems M14.},
+  pdfcreator={},pdfproducer={},
+  colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal
+}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\fancyfoot[L]{\small\color{ink}\href{https://openquantumproblems.com/p/M14}{Open Quantum Problems \enspace M14}}
+\fancyfoot[R]{\small\color{ink}Saturnboots \enspace\textperiodcentered\enspace \thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\linespread{1.10}
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{8pt}
+  \setlength{\belowdisplayskip}{8pt}
+  \setlength{\abovedisplayshortskip}{5pt}
+  \setlength{\belowdisplayshortskip}{6pt}}
+\newcommand{\heading}[2]{\par\addvspace{8pt}\pdfbookmark[1]{#1  #2}{sec#1}%
+  {\Large\bfseries\color{ink}#1\enspace #2\par}\nobreak\smallskip}
+\newcommand{\subheading}[2]{\pdfbookmark[2]{#2}{#1}%
+  {\large\bfseries\color{ink}#2\par}\nobreak\smallskip}
+\newcommand{\topic}[1]{\par\addvspace{6pt}{\bfseries\color{teal}#1}\enspace\ignorespaces}
+\newcommand{\done}{\unskip\nobreak\hspace{0.5em}\hfill$\square$}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Rea}{Re}
+\newcommand{\Av}{\mathcal A}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Frob}[1]{\lVert #1\rVert_{\mathrm F}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+
+\begin{document}
+\begin{center}
+  {\LARGE\bfseries\color{ink}Sharp Trace Bounds for Cyclic Matrix Words\\[3pt]
+  and Partition Function Derivatives\par}
+  \vspace{6pt}
+  Published by \href{https://github.com/Saturnboots}{Saturnboots}
+  \quad\textperiodcentered\quad Research preprint
+  \quad\textperiodcentered\quad 21 December 2026
+\end{center}
+
+\textbf{Abstract.}
+For positive semidefinite $A,B$, we determine when the mean trace
+of words with $n$ copies of $A$ and $m$ copies of $B$ is bounded
+above by $\Tr(A^nB^m)$. The exact condition is $1/n+1/m\ge1/2$.
+Outside this range the ratio is unbounded in dimension three. For a single cyclic
+word with positive real exponents, a maximum flow gives the optimal
+power of the clustered trace. One pair of three-dimensional matrices
+realizes the corresponding lower bounds simultaneously. This also
+settles the sharpness question of Carlen and Lieb for four factors.
+For a Gibbs state $\rho$ and a positive contraction $V$, fix the
+measurement moment $c=\Tr(\rho V^m)$. The supremum of the normalized
+$m$th partition function derivative, taken over all dimensions, has
+order $c^{2/m}(1+\log(1/c))^{1-m}$ for each $m\ge3$.
+
+\heading{1}{The clustered trace}
+For positive integers $n,m$ and $d\times d$ matrices $A,B$, let
+\begin{equation}
+ \Av_{n,m}(A,B)
+ =\binom{n+m}{m}^{-1}[x^ny^m]\Tr\big[(xA+yB)^{n+m}\big].
+ \label{eq:average}
+\end{equation}
+Each linear word occurs once. The trace is unnormalized. Matrices are
+complex and finite dimensional. For Hermitian letters, reversal pairs
+each trace with its conjugate, so the average is real.
+
+H\"agele's refinement~\cite{Ha} of the Bessis--Moussa--Villani (BMV)
+conjecture asks, for $A,B>0$, whether
+\[
+ \Tr e^{n\log A+m\log B}\ \le\ \Av_{n,m}(A,B)\
+                  \le\ \Tr(A^nB^m).
+\]
+The left inequality is the subject of the companion paper~\cite{lower}.
+Cha and Lee~\cite{Cha} disproved the right inequality. We ask which
+multiplicities admit the upper bound and how large the average can be
+when it fails.
+
+\topic{The first failure.}
+At total length nine, consider the word
+\[
+                 A^2 B A B^3 A B .
+\]
+The two long runs can use different top eigenspaces. Each of the
+two paths between them passes through just one short run of each
+letter. Section~4 shows that this one word and its rotations suffice
+to violate the bound for a pair of positive definite integer matrices.
+At every smaller length even the absolute trace of each word is
+bounded by the clustered trace.
+
+\vfill
+{\small\textbf{Contributions.} AI developed the proofs and wrote the paper.\par}
+
+\newpage
+\subheading{overview}{From a single word to a thermal derivative}
+Bessis, Moussa and Villani~\cite{BMV} proposed that the partition
+function $\Tr e^{H-tV}$, with $H$ Hermitian and $V\succeq0$, is the
+Laplace transform of a positive measure on $[0,\infty)$. Lieb and
+Seiringer~\cite{LS} showed that this is equivalent to nonnegativity of
+the coefficients in \eqref{eq:average} for positive semidefinite inputs.
+Stahl~\cite{Stahl} proved the conjecture.
+
+Cha and Lee~\cite{Cha} use a weighted shortest-bridge formula to
+compute the leading power of each word for a particular family of
+matrices. They obtain divergence of the ratio of the mean to the
+clustered trace for $\min(n,m)>4$. Dinh~\cite{Dinh} analyzes the
+spectral mechanism and proves the upper bound for $m=2$.
+
+We give a bound for every pair of matrices by splitting powers at
+the interfaces between runs, following the four-factor argument of
+Carlen and Lieb~\cite{CL}. The best splitting is a maximum flow.
+A small overlap between two eigenvectors makes every cut in the
+dual problem appear in a three-dimensional trace expansion.
+Theorems~1 and~2 give the optimal exponent for one word and the
+exact classification for integral multiplicities.
+
+\topic{A fixed reference value.}
+Take a positive definite density matrix $\rho$ and $0\preceq V\preceq I$.
+Under $A=\rho^{1/n}$ and $B=V$, the clustered trace stays equal to
+$c=\Tr(\rho V^m)$ as $n$ varies. The word average converges to
+\[
+ \left.\frac{d^m}{dz^m}\Tr e^{\log\rho+zV}\right|_{z=0}.
+\]
+For $0<c\le1$ write $L=\log(1/c)$. At fixed $c$ and $m\ge3$ the
+largest possible word average, up to factors depending only on $m$,
+is
+\[
+ \frac{c^{\min\{1,\,2/n+2/m\}}}{(1+\min\{n,L\})^{m-1}} .
+\]
+Theorems~3 and~4 explain the change of scale at $n$ of order $L$.
+In continuous time, traces close to the largest power bound come
+from a region of volume of order $L^{1-m}$ near the vertices of a
+simplex. The same three-dimensional construction works throughout
+that region.
+
+\topic{Example.}
+For $m=3$ the clustered trace gives the exact upper bound up to
+$n=6$. At $n=7$ the optimal exponent drops to $20/21$. In the
+continuous limit the largest ratio of the derivative to $c$ grows
+like $c^{-1/3}/(1+L)^2$ up to constant factors as $c\downarrow0$.
+
+\topic{Scope.}
+We use positive real powers for individual cyclic words. The
+multiplicities in the averages and the derivative orders are integers.
+All upper estimates for the derivatives use the normalization
+$\|V\|\le1$. Replacing $V$ by $V/\|V\|$ rescales both moments by
+$\|V\|^{-m}$ whenever $V\ne0$.
+
+\newpage
+\heading{2}{The exponent of a cyclic word}
+Combine equal adjacent letters, including the last and first. Absorb
+the total exponent of each letter into its matrix. We obtain
+\[
+ W=X^{a_1}Y^{b_1}\cdots X^{a_r}Y^{b_r},\qquad
+ a_i,b_i>0,\quad \sum_i a_i=\sum_i b_i=1 .
+\]
+The $2r$ runs have weights $w=(a_1,b_1,\ldots,a_r,b_r)$. Edge $i$
+joins runs $i$ and $i+1$ cyclically. For $r=1$ keep two parallel
+edges. Define
+\begin{equation}
+ \kappa(W)=\max\left\{\sum_i u_i\ \middle|\
+  0\le u_i\le\tfrac12,\quad u_{i-1}+u_i\le w_i\right\}.
+ \label{eq:flow}
+\end{equation}
+A flow of size $u_i$ uses that much of the exponent at both ends of
+edge $i$. In particular $0<\kappa(W)\le1$.
+
+\topic{Theorem 1 (optimal exponent).}
+Let $0\preceq X,Y\preceq I$, $C=X^{1/2}YX^{1/2}$, $\tau=\Tr/d$
+in dimension $d$, and $\kappa=\kappa(W)$. Then
+\begin{align}
+ |\Tr W|&\le\Tr(C^\kappa),&
+ |\tau W|&\le(\tau XY)^\kappa . \label{eq:spectral}
+\end{align}
+If $\Tr X=1$, there is also the bound
+\begin{equation}
+                   |\Tr W|\le(\Tr XY)^\kappa . \label{eq:state}
+\end{equation}
+In both scalar power bounds the exponent is optimal even for real
+positive definite matrices of size three and with any finite
+multiplicative constant depending on $W$. For arbitrary $X,Y\succeq0$,
+\[
+ |\Tr W|\le\Tr(XY)\quad\text{universally}\quad
+                         \Longleftrightarrow\quad \kappa(W)=1.
+\]
+
+\topic{The dual formula.}
+Send flow from a source to the $X$ runs with capacities $a_i$, along
+adjacent edges from $X$ to $Y$ with capacity $1/2$, and from the $Y$
+runs to a sink with capacities $b_i$. This gives \eqref{eq:flow}.
+In a cut let $S$ consist of the $X$ runs on the source side and the
+$Y$ runs on the sink side. Write $e(S)$ for the number of cycle edges
+internal to $S$. The max-flow min-cut theorem~\cite{FF} gives
+\begin{equation}
+ \boxed{\displaystyle
+ \kappa(W)=\min_{S\subseteq\{1,\ldots,2r\}}
+       \left(\sum_{i\notin S} w_i+\tfrac12 e(S)\right).}
+ \label{eq:cut}
+\end{equation}
+
+\topic{Testing for a full flow.}
+If $\kappa=1$, every run is saturated. Write
+$q_j=\sum_{i=1}^j(-1)^{i+1}w_i$ and $z=u_{2r}$.
+Then $q_{2r}=0$ and the equations $u_{i-1}+u_i=w_i$ give
+$u_i=q_i-z$ for odd $i$ and $u_i=z-q_i$ for even $i$.
+Consequently a full flow exists exactly when
+\[
+ \bigcap_{i\text{ odd}}[q_i-1/2,q_i]\ \cap\
+ \bigcap_{i\text{ even}}[q_i,q_i+1/2]\ne\varnothing .
+\]
+One pass through the weights tests this condition.
+
+\newpage
+\subheading{upper}{Proof of the upper bounds}
+Write $\|\cdot\|$ for the operator norm and $\|\cdot\|_p$ for
+the Schatten $p$-norm with the usual trace. For $0<u\le1/2$ we use
+\begin{equation}
+ \|X^uY^u\|\le\|X^{1/2}Y^{1/2}\|^{2u},\qquad
+ \|X^uY^u\|_{1/u}\le(\Tr XY)^u . \label{eq:edge}
+\end{equation}
+For positive definite inputs put $D=\|X^{1/2}Y^{1/2}\|^2$.
+Then $X\preceq D Y^{-1}$. Taking the order-preserving power $2u$
+and conjugating by $Y^u$ proves the first inequality. For $0<p<1$
+order preservation follows by integrating $T(T+tI)^{-1}$ against
+$(\sin\pi p/\pi)t^{p-1}\,dt$.
+
+Apply the first inequality to each exterior power. With $s_j$ denoting
+decreasing singular values and the eigenvalues of $C$ in decreasing
+order, we get
+\begin{equation}
+ \prod_{j=1}^k s_j(X^uY^u)^{1/u}\le\prod_{j=1}^k\lambda_j(C)
+                       \qquad (1\le k\le d).
+ \label{eq:edgeproducts}
+\end{equation}
+Indeed, exterior powers preserve products and positive real powers
+of positive matrices. Their operator norms are products of the
+largest singular values.
+
+For decreasing lists of positive numbers, prefix product inequalities
+imply the corresponding inequality of sums. To see this, take
+logarithms. For either log list $z$,
+\[
+ \sum_j(z_j-t)_+=\max_{0\le k\le d}
+                   \left(\sum_{j=1}^k z_j-kt\right).
+\]
+Integrate against $e^t\,dt$ on the real line. This proves the second
+inequality of \eqref{eq:edge}, also used in~\cite{CL}. Both bounds
+extend to semidefinite inputs by continuity.
+
+\topic{Splitting the runs.}
+Fix a maximizing flow. Split run $Z^{w_i}$ into three successive
+powers with exponents $u_{i-1},\,w_i-u_{i-1}-u_i,\,u_i$.
+Omit zero powers. Each positive edge now gives $X^uY^u$ or its
+adjoint. The remaining powers are contractions. When $\Tr X=1$,
+assign each remaining $X^a$ its Schatten $1/a$-norm, equal to one,
+and the remaining $Y$ powers their operator norms. The reciprocals
+of the chosen indices sum to $\kappa+(1-\kappa)=1$. Schatten
+H\"older and \eqref{eq:edge} give \eqref{eq:state}.
+
+\topic{Spectral comparison.}
+Read the split product starting between factors so that no edge
+factor is split. Cyclic shifts preserve eigenvalues with multiplicity
+by the determinant identity for $PQ$ and $QP$. For the $k$th exterior
+power, bound its spectral radius by the product of the operator
+norms of the factors. Each edge contributes at most
+$(\prod_{j\le k}\lambda_j(C))^u$ by \eqref{eq:edgeproducts}.
+Thus, in decreasing order of modulus,
+\[
+ \prod_{j=1}^k|\lambda_j(W)|\le
+           \prod_{j=1}^k\lambda_j(C)^\kappa .
+\]
+For positive definite inputs the log-list argument gives
+$|\Tr W|\le\sum_j|\lambda_j(W)|\le\Tr C^\kappa$. Continuity and
+scalar Jensen for $x^\kappa$ give \eqref{eq:spectral}.
+
+\newpage
+\heading{3}{Realizing the cuts in dimension three}
+For a unit vector $z$ write $P_z=zz^*$. Take $0<c\le1/4$ and set
+\begin{align*}
+ p&=e_1,& u&=(e_2+e_3)/\sqrt2,\\
+ q&=\sqrt c\,e_1+\sqrt{1-c}\,e_3,&
+ v&=(\sqrt{1-c}\,e_1+e_2-\sqrt c\,e_3)/\sqrt2,\\
+ X_0&=P_p+cP_u,&Y_0&=P_q+cP_v .
+\end{align*}
+The pairs $(p,u)$ and $(q,v)$ are orthonormal. The matrix of
+inner products between them is
+\[
+ R=\begin{pmatrix}
+ \sqrt c&\sqrt{(1-c)/2}\\[2pt]
+ \sqrt{(1-c)/2}&(1-\sqrt c)/2
+ \end{pmatrix}.
+\]
+The three entries other than $R_{11}$ are at least $1/4$.
+In the projection expansion of $W(X_0,Y_0)$ choose the top
+eigenvector at runs in $S$ and the second at all other runs.
+The trace of the product of the projections is the product of the
+successive inner products around the cycle. All contributions are
+nonnegative. The second eigenvalues cost $c^{\sum_{i\notin S}w_i}$
+and the top-to-top edges cost $c^{e(S)/2}$. Taking a minimizing cut
+in \eqref{eq:cut} gives
+\begin{equation}
+              \Tr W(X_0,Y_0)\ge 4^{-2r}c^{\kappa(W)} .
+ \label{eq:witness}
+\end{equation}
+The overlap $\sqrt c$ allows a cut to pay for a single internal edge.
+This possibility will determine the four-factor boundary.
+
+\topic{Normalization.}
+The clustered trace in the construction is
+\[
+ D_c=\Tr(X_0Y_0)=c+c(1-c)+c^2(1-\sqrt c)^2/4,
+ \qquad c(1+c)<D_c\le2c .
+\]
+Therefore \eqref{eq:witness} rules out any larger power in the
+normalized trace bound. To impose both $\Tr X=1$ and $\Tr XY=c$,
+put
+\[
+ X=\frac{X_0}{1+c},\qquad Y=\frac{c(1+c)}{D_c}\,Y_0.
+\]
+The second scalar is less than one. Each word trace is multiplied
+by $c/D_c\ge1/2$ because the two totals of exponents are one.
+This proves optimality in \eqref{eq:state} as well.
+
+To approximate by positive definite matrices, put $\delta>0$ on
+each null space of $X_0,Y_0$ and normalize again, first dividing
+the new $X_0$ by its trace and then scaling the new $Y_0$ to make
+$\Tr XY=c$. The latter multiplier stays below one for small
+$\delta$. For each word the trace converges as $\delta\downarrow0$.
+This transfers the obstructions to real positive definite inputs.
+
+When $\kappa=1$, scaling each nonzero matrix by its operator norm
+extends the trace bound to arbitrary positive semidefinite matrices.
+Zero inputs are immediate. When $\kappa<1$, the ratio to $\Tr XY$
+can be arbitrarily large by \eqref{eq:witness} and the normalization.
+This completes Theorem~1.\done
+
+\newpage
+\subheading{simultaneous}{One pair for a distribution of words}
+\topic{Lemma 1 (simultaneous lower bound).}
+Let $W$ have any fixed probability law on the normalized words of
+Section~2 with at most $m$ runs of each letter. For $0<c\le1$,
+\begin{equation}
+ \frac{4^{-2m}}2\,\E c^{\kappa(W)}
+ \ \le\
+ \sup_{\substack{X>0,\ \Tr X=1\\0\preceq Y\preceq I,\ \Tr XY=c}}
+       \Rea\,\E\Tr W(X,Y)
+ \ \le\ \E c^{\kappa(W)} .
+ \label{eq:common}
+\end{equation}
+The lower estimate holds even with the supremum restricted to
+real positive definite matrices of size three.
+
+\topic{Proof.}
+Use \eqref{eq:state} for the right side. The pair above works for
+every word at once when $c\le1/4$. The bound $|\Tr W|\le1$ permits
+dominated convergence in the positive definite approximation.
+For $c>1/4$, take $X=I/3$ and $Y=cI$. Then every trace equals
+$c\ge c^{\kappa(W)}/4$.\done
+
+\medskip
+\subheading{four}{Four factors and the sharp boundary}
+Consider $W=X^sY^tX^{1-s}Y^{1-t}$ with $0<s,t<1$. Ando, Hiai
+and Okubo~\cite{AHO} proved the upper bound $|\Tr W|\le\Tr XY$
+for $s,t\ge1/2$ and $s+t\le3/2$. Plevnik~\cite{Plevnik} found a
+counterexample beyond that line. Carlen and Lieb~\cite{CL} gave a
+different proof of the bound and asked whether the line is sharp.
+
+\topic{Corollary 1.}
+For the four-factor word,
+\begin{equation}
+ \kappa(W)=\min\left\{1,\ \tfrac32-
+                 |s-\tfrac12|-|t-\tfrac12|\right\}.
+ \label{eq:four}
+\end{equation}
+In particular, for $1/2\le s,t<1$ the universal bound holds exactly
+when $s+t\le3/2$. At every point with $s+t>3/2$ in this range the
+ratio to $\Tr XY$ is unbounded for real positive definite matrices
+of size three.
+
+\topic{Proof.}
+The cycle is the complete bipartite graph on two vertices of each
+type. Choosing only one type in \eqref{eq:cut} costs at least one,
+with equality when the whole type is chosen. A mixed set with at
+least three vertices has at least two internal edges. For a pair
+of opposite types the least cost is
+\[
+ \tfrac12+\min\{s,1-s\}+\min\{t,1-t\}.
+\]
+This gives \eqref{eq:four} and Theorem~1 applies.\done
+
+If any exponent vanishes, omit its factor and combine the adjacent
+runs. The trace then equals $\Tr XY$ identically. This accounts for
+the outer edges of the parameter square.
+
+\newpage
+\heading{4}{The refined BMV upper bound}
+For positive integers $n,m$ put
+\[
+                \theta_{n,m}=\min\{1,\,2/n+2/m\}.
+\]
+
+\topic{Theorem 2 (integer classification).}
+The universal upper bound holds exactly in the following range.
+\begin{equation}
+ \boxed{\displaystyle
+ \Av_{n,m}(A,B)\le\Tr(A^nB^m)\ \text{ for all }A,B\succeq0
+       \quad\Longleftrightarrow\quad \frac1n+\frac1m\ge\frac12 .}
+ \label{eq:classification}
+\end{equation}
+In this range the absolute trace of every word satisfies the same
+bound. For $n,m\ge2$, equality of the average holds exactly for
+commuting pairs. For $\min(n,m)=1$ it always holds.
+
+More generally, for positive contractions $A,B$, let $W$ be any
+linear word of the prescribed multiplicities and put
+$C=A^{n/2}B^mA^{n/2}$. Then, with $\theta=\theta_{n,m}$,
+\begin{equation}
+ |\tau W|\le \tau(C^\theta)\le(\tau A^nB^m)^\theta .
+ \label{eq:integer}
+\end{equation}
+The exponent on the right is optimal even for the average and in
+dimension three. When $\theta<1$, the ratio of the average to the
+clustered trace is unbounded for real positive definite $3\times3$
+matrices.
+
+\topic{Proof of the bound.}
+Set $X=A^n,\ Y=B^m$. Each cyclic $X$ run has weight at least
+$1/n$, and each $Y$ run at least $1/m$. We show every cut in
+\eqref{eq:cut} costs at least $\theta$. A set $S$ containing just
+one type, the empty set, or a set with at least two internal edges
+costs at least one. For a mixed set two cases remain.
+
+\emph{No internal edge.} Join a selected $X$ to a selected $Y$
+along the two arcs of the cycle. On each arc the first and last
+interior vertices are unselected, one of each type. The interiors
+are disjoint, giving cost at least $2/n+2/m$.
+
+\emph{One internal edge.} On the other arc between its endpoints
+the same argument gives an unselected vertex of each type.
+The cost is at least $1/2+1/n+1/m\ge\theta$.
+
+Now \eqref{eq:spectral} and $0\preceq C\preceq I$ give
+\eqref{eq:integer}. When $\theta=1$, homogeneity removes the norm
+restrictions. Averaging proves the claimed upper bound.
+
+\topic{The first failure.}
+For $n\le m$, the valid pairs have $n\le2$, or $n=3$ and $m\le6$,
+or $n=m=4$. The shortest violations therefore have length nine, at $(4,5)$ and
+$(5,4)$. The two-dimensional bound below shows that dimension
+three is minimal.
+
+\newpage
+\subheading{bridge}{A word attaining the exponent}
+If $\theta<1$ then $n,m\ge3$. In the word
+\begin{equation}
+                         A^{n-2} B A B^{m-2} A B
+ \label{eq:bridge}
+\end{equation}
+select the runs $A^{n-2}$ and $B^{m-2}$. They share no edge.
+The four remaining runs have total weight $2/n+2/m$, attaining the
+cut bound. For $\theta=1$ the clustered word already has exponent one.
+Thus the least exponent over all words is $\theta$.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,
+  run/.style={draw=ink!70,rounded corners=3pt,minimum width=12mm,
+    minimum height=8mm,fill=white,text=ink},
+  chosen/.style={run,fill=teal,draw=teal,text=white},
+  flow/.style={line width=1.15pt,draw=teal},
+  emptyedge/.style={dashed,draw=ink!60},
+  amount/.style={fill=white,inner sep=2pt,font=\small,text=ink}]
+ \node[chosen] (a) at (0,0) {$A^2$};
+ \node[chosen] (b) at (10,0) {$B^3$};
+ \foreach \y/\side in {1/t,-1/b} {
+    \node[run] (l\side) at (3,\y) {$B$};
+    \node[run] (r\side) at (7,\y) {$A$};
+    \draw[flow] (a) -- node[amount] {$1/5$} (l\side);
+    \draw[emptyedge] (l\side) -- node[amount] {$0$} (r\side);
+    \draw[flow] (r\side) -- node[amount] {$1/4$} (b);
+ }
+\end{tikzpicture}
+
+\parbox{0.93\linewidth}{\small\color{ink}
+\textbf{Figure 1.} The six cyclic runs for $(4,5)$. The filled vertices
+form $S$. The other four weights sum to $9/10$. The edge labels show
+a feasible flow of the same value, with every edge directed from its
+$A$ run to its $B$ run.}
+\end{center}
+
+Apply Lemma~1 to the uniform distribution on the linear words,
+using $A=X^{1/n}$ and $B=Y^{1/m}$. The number of runs of each
+type is at most $m$. A word attaining $\theta$ has probability at least
+$\binom{n+m}{m}^{-1}$. In particular, among three-dimensional real
+positive definite contractions,
+\[
+ \sup_{\Tr(A^nB^m)=c}\Av_{n,m}(A,B)
+       \ge \frac{4^{-2m}}{2\binom{n+m}{m}}\,c^\theta .
+\]
+Passing to $\tau$ changes only this constant. This proves sharpness
+and the necessity in \eqref{eq:classification}.
+
+\topic{An explicit violation.}
+For $h=36$ let
+\[
+ A=\begin{pmatrix}3h^5&0&0\\0&2&1\\0&1&2\end{pmatrix},\qquad
+ B=\begin{pmatrix}2&1&0\\1&2&0\\0&0&3h^4\end{pmatrix}.
+\]
+Both are positive definite and entrywise nonnegative.
+The diagonal entries of the $k$th power of the small block are
+$(3^k+1)/2$. Hence $\Tr(A^4B^5)=19845h^{20}+5002$.
+The path $1,2,3,2,1$ in \eqref{eq:bridge}, waiting at $1$ and $3$
+during the long runs, contributes $(3h^5)^2(3h^4)^3=3^5h^{22}$.
+The word has nine distinct rotations since $\gcd(4,5)=1$. Thus
+\[
+ \Av_{4,5}(A,B)\ge \frac{9\cdot3^5h^{22}}{126}
+                >19845h^{20}+5002.
+\]
+
+\newpage
+\subheading{equality}{Equality and the role of dimension}
+We first record strictness in the second part of \eqref{eq:edge}.
+Suppose for some $0<u<1/2$ that
+$\|X^uY^u\|_{1/u}^{1/u}=\Tr XY$. For every $u\le v\le1/2$ the
+decreasing lists
+\[
+ (s_j(X^uY^u)^{1/u})_j,\qquad
+ (s_j(X^vY^v)^{1/v})_j,\qquad
+ (\lambda_j(C))_j,\qquad C=X^{1/2}YX^{1/2},
+\]
+have successively larger or equal prefix products. For the first
+comparison apply \eqref{eq:edgeproducts} to $X^{2v},Y^{2v}$ with
+exponent $u/(2v)$, then raise to $1/(2v)$. All three lists have
+the same number of positive entries, the rank of the product of
+the two support projections.
+
+The outer sums agree, so the positive-part functions of their log
+lists agree everywhere by the integral argument of Section~2
+after discarding zeros. These functions determine the lists by
+their slopes. The middle list must agree as well. Taking powers
+$2v$ and summing gives
+\[
+                   \Tr(X^{2v}Y^{2v})=\Tr C^{2v}.
+\]
+Both sides are real analytic for $v>0$, even with zero eigenvalues.
+At $v=1$ their difference is $\Frob{[X,Y]}^2/2$, where
+$\Frob{T}^2=\Tr(T^*T)$. Consequently $X$ and $Y$ commute.
+
+Assume now $n,m\ge2$ and $\theta=1$. For the four runs of
+$A^{n-1}B^{m-1}AB$ a full flow in cyclic order is
+\[
+              (1-1/n-1/m,\ 1/n,\ 0,\ 1/m).
+\]
+At least one positive edge is strictly below $1/2$ unless $n=m=2$,
+when we can instead use four edges of size $1/4$. H\"older with
+this flow is strict for noncommuting $X=A^n,Y=B^m$. Since every
+word is bounded in absolute trace by the clustered trace, equality
+of the average forces commutation. Taking roots gives $AB=BA$.
+The converse and the single-copy cases follow by cyclicity.\done
+
+\topic{Two dimensions.}
+For completeness, in dimension two every normalized word obeys
+$|\Tr W|\le\Tr XY$ \cite{AHO,ACPS}. Diagonalize $X$ and adjust
+phases so that the off-diagonal entry of $Y$ is nonnegative.
+Every $Y^b$ for $b>0$ is then entrywise nonnegative, since its
+off-diagonal entry is that of $Y$ times a nonnegative divided
+difference. A scalar $Y$ is immediate.
+
+In the trace expansion over indices $j_1,\ldots,j_r$, the product
+of the $Y$ entries thus has a nonnegative weight. Replace the
+factor $\prod_i x_{j_i}^{a_i}$ by its upper bound
+$\sum_i a_i x_{j_i}$, where $x_j$ are the diagonal entries of $X$.
+For each $i$ the resulting trace is $\Tr XY$ by cyclicity.
+The original trace is nonnegative, proving the assertion.\done
+
+\newpage
+\heading{5}{Word averages at a fixed measurement moment}
+From now on $X=\rho>0$ has trace one, $0\preceq V\preceq I$ and
+$Y=V^m$. Put $c=\Tr(\rho V^m)$, the $m$th moment of the outcome of
+measuring $V$ in state $\rho$. For $0<c\le1$ define
+\[
+ M_{n,m}(\rho,V)=\Av_{n,m}(\rho^{1/n},V),\qquad
+ F_{n,m}(c)=\sup_{\rho,V:\,\Tr(\rho V^m)=c} M_{n,m}(\rho,V),
+\]
+where the dimension is arbitrary. If $c=0$ then $V=0$.
+Write $L=\log(1/c)$ and use $\asymp_m$ for two bounds by positive
+constant factors depending only on $m$. We write $\gtrsim_m$
+for the corresponding one-sided lower estimate.
+
+\topic{Theorem 3 (uniform estimate).}
+For each $m\ge3$, uniformly in positive integers $n$ and $0<c\le1$,
+\begin{equation}
+ \boxed{\displaystyle
+ F_{n,m}(c)\asymp_m
+ \frac{c^{\theta_{n,m}}}{(1+\min\{n,L\})^{m-1}} .}
+ \label{eq:discrete}
+\end{equation}
+Real positive definite matrices of size three suffice for the lower
+estimate. Whenever $\theta_{n,m}=1$ the exact value is $c$,
+including $m=1,2$. This follows from Theorem~2 and $V=c^{1/m}I$.
+
+\topic{Uniform gaps.}
+Mark one of the $m$ occurrences of $V$ in a uniformly chosen word,
+with equal probabilities. Starting just after the mark, read the
+lengths $k_1,\ldots,k_m$ of the gaps before successive copies of $V$.
+Each weak composition of $n$ has $n+m$ marked preimages, one for
+each position of the mark. This also counts periodic words correctly.
+Cyclicity gives
+\begin{equation}
+ M_{n,m}=\E\Tr W_s,\qquad
+ W_s=\prod_{i=1}^m X^{s_i}Y^{1/m},\qquad s_i=k_i/n ,
+ \label{eq:gaps}
+\end{equation}
+with the uniform law on the $\binom{n+m-1}{m-1}$ compositions.
+A zero gap contributes the identity. Merge consecutive $Y$ powers
+across such gaps before evaluating $\kappa(W_s)$, including across
+the end of the word. Since the average is real, Lemma~1 gives
+\[
+               F_{n,m}(c)\asymp_m\E c^{\kappa(W_s)} .
+\]
+
+\topic{Cuts near a vertex.}
+For any $s_i\ge0$ with $\sum_i s_i=1$ let $\kappa_0(s)$ be the flow
+value with all $m$ gaps retained. Each $Y$ vertex has weight $1/m$,
+so the edge capacities $1/2$ can be increased to infinity without
+changing the value. If $J$ is the set of $X$ vertices on the source
+side, its neighbors $N(J)$ must be on that side too. Putting just
+these $Y$ vertices there minimizes the cut cost. Hence
+\[
+ \kappa_0(s)=\min_{J\subseteq\{1,\ldots,m\}}
+          \left(1-\sum_{i\in J}s_i+\frac{|N(J)|}{m}\right).
+\]
+The empty set costs one. A singleton has two neighbors and any
+larger set has at least three, since $m\ge3$. Writing
+$t=1-\max_i s_i$, we obtain
+\begin{equation}
+       \min\{3/m,\,2/m+t\}\le\kappa_0(s)\le2/m+t .
+ \label{eq:vertex}
+\end{equation}
+In the interior $\kappa(W_s)=\kappa_0(s)$. At the boundary,
+the edges incident to a zero gap carry no flow. Removing those
+edges and merging the neighboring $Y$ powers preserves every
+feasible flow, so $\kappa(W_s)\ge\kappa_0(s)$ there.
+At $(1,0,\ldots,0)$ the merged word is $XY$ and its exponent is
+one, whereas $\kappa_0=2/m$.
+
+\newpage
+\subheading{count}{Counting compositions near a vertex}
+\topic{Upper estimate.}
+Suppose $n\ge4m$ and $L\ge1$. Put $q=n-\max_i k_i$. Combine
+\eqref{eq:vertex} with $\kappa(W_s)\ge\theta_{n,m}=2/m+2/n$ to get
+\[
+ \kappa(W_s)\ge \theta_{n,m}
+             +\min\left\{\frac{1}{2m},\frac{(q-2)_+}{n}\right\}.
+\]
+There are at most $m\binom{q+m-2}{m-2}$ compositions for a given
+$q$, by choosing a largest gap and distributing the remaining units.
+Thus \eqref{eq:state} gives
+\[
+ \frac{F_{n,m}(c)}{c^{\theta_{n,m}}}
+ \le e^{-L/(2m)}
+ +\frac{m}{\binom{n+m-1}{m-1}}
+   \sum_{q=0}^{n}\binom{q+m-2}{m-2}e^{-L(q-2)_+/n}.
+\]
+For $q\ge2$ put $j=q-2$. The binomial coefficient is at most
+$\binom m2\binom{j+m-2}{m-2}$. The negative binomial series
+bounds the sum by $O_m((1-e^{-L/n})^{1-m})$. Since
+$n(1-e^{-L/n})\asymp\min\{n,L\}$, this proves the upper estimate.
+For $n<4m$ or $L<1$, the bound $F_{n,m}\le c^{\theta_{n,m}}$
+suffices.
+
+\topic{Lower estimate.}
+Write $\theta=\theta_{n,m}$. The case $\theta=1$ follows from the
+exact value, since then $n\le2m/(m-2)$. For $L\le4m$ the scalar
+example gives $c\ge e^{-4m}c^\theta$. We may assume $\theta<1$
+and $L>4m$. In particular $n\ge3$.
+
+\topic{When $n\le L$.}
+Take the composition
+\[
+               k_1=n-2,\qquad k_2=k_m=1,
+       \qquad k_i=0\quad(3\le i\le m-1).
+\]
+The merged word is exactly \eqref{eq:bridge}, with $A=\rho^{1/n}$
+and $B=V$, so $\kappa(W_s)=\theta$. Its probability is at least
+a constant depending only on $m$ times $n^{1-m}$. By Lemma~1,
+\[
+                     F_{n,m}(c)\gtrsim_m c^\theta n^{1-m}.
+\]
+
+\topic{When $n>L$.}
+Choose $k_2,\ldots,k_m$ independently from the integers in
+$[n/L,2n/L]$ and let $k_1$ be the remainder. Each interval
+contains at least $n/(2L)$ integers and $k_1>n/2$. All gaps are
+positive, so the singleton cut in \eqref{eq:vertex} gives
+\[
+ \kappa(W_s)\le 2/m+2(m-1)/L,\qquad
+ c^{\kappa(W_s)}\ge e^{-2(m-1)}c^{2/m}.
+\]
+The probability of this set of compositions is at least
+\[
+              \frac{(n/(2L))^{m-1}}{\binom{n+m-1}{m-1}}
+                         \gtrsim_m L^{1-m}.
+\]
+Apply Lemma~1 again and use $c^{2/m}\ge c^\theta$. This proves
+\eqref{eq:discrete} with constants independent of $n,c$ and the
+dimension.\done
+
+\newpage
+\heading{6}{Partition function derivatives}
+For $H=H^*$ and $0\preceq V\preceq I$ put
+\[
+ Z(t)=\Tr e^{-H-tV},\qquad
+ \rho=\frac{e^{-H}}{Z(0)},\qquad
+ M_{\infty,m}(\rho,V)=\frac{(-1)^m Z^{(m)}(0)}{Z(0)} .
+\]
+Every positive definite density matrix occurs, by taking
+$H=-\log\rho$. The BMV theorem~\cite{Stahl} makes $M_{\infty,m}$
+the $m$th moment of a probability measure with Laplace transform
+$Z(t)/Z(0)$. Measuring $V$ in the Gibbs state gives the moment
+$c=\Tr(\rho V^m)$. These moments coincide for commuting inputs.
+
+\topic{Theorem 4 (thermal moments).}
+Let $F_{\infty,m}(c)$ be the supremum of $M_{\infty,m}$ at fixed
+$c$, with the same constraints as in Theorem~3. For $m=1,2$ the
+supremum is $c$. For each integer $m\ge3$ and $0<c\le1$,
+\begin{equation}
+ \boxed{\displaystyle
+ F_{\infty,m}(c)\asymp_m
+         \frac{c^{2/m}}{(1+\log(1/c))^{m-1}} .}
+ \label{eq:continuous}
+\end{equation}
+The lower estimate holds in dimension three for real $H$ and real
+positive definite $V$. In particular $M_{\infty,m}/c$ is unbounded
+for every $m\ge3$. In dimension at most two the supremum of
+$M_{\infty,m}$ equals $c$ at every order.
+
+\topic{Continuous gaps.}
+Let $K=\log\rho$. Expand $\Tr e^{K+zV}$ by iterating Duhamel's
+formula. The coefficient of $z^m$ is
+\[
+ \int_{\substack{u_i\ge0\\u_0+\cdots+u_m=1}}
+ \Tr\left(e^{u_0K}Ve^{u_1K}V\cdots Ve^{u_mK}\right)
+ \,du_1\cdots du_m .
+\]
+Merge the two end intervals by cyclicity. Integrating over their
+splittings gives weight $s_1=u_0+u_m$. Set $s_{i+1}=u_i$ for
+$1\le i<m$. Cyclic averaging replaces $s_1$ by $1/m$, since the
+simplex measure is invariant under coordinate permutations.
+The derivative contributes $m!$. We obtain
+\begin{equation}
+ M_{\infty,m}=(m-1)!\int_{\Delta_{m-1}}\Tr W_s\,ds_2\cdots ds_m,
+ \qquad \Delta_{m-1}=\{s_i\ge0,\ \textstyle\sum_i s_i=1\}.
+ \label{eq:duhamel}
+\end{equation}
+This is the uniform probability law on the simplex. For each fixed
+$\rho,V$ the integrand is continuous, so the uniform lattice averages
+in \eqref{eq:gaps} converge to \eqref{eq:duhamel} by Riemann sums.
+
+\topic{Orders one and two.}
+At first order cyclicity gives $M_{\infty,1}=c$.
+At second order let $p_i$ be the eigenvalues of $\rho$ and use
+the corresponding eigenbasis. Then
+\[
+ M_{\infty,2}=\sum_{i,j}|V_{ij}|^2\int_0^1 p_i^s p_j^{1-s}\,ds
+ \ \le\ \sum_{i,j}|V_{ij}|^2\frac{p_i+p_j}{2}
+ \ =\ \Tr(\rho V^2).
+\]
+Weighted arithmetic-geometric mean gives the inequality, with
+equality precisely when $[\rho,V]=0$. At every order the
+two-dimensional result of Section~4 applied inside
+\eqref{eq:duhamel} gives the clustered bound. Scalar $V$ attains
+it in all these cases.
+
+\newpage
+\subheading{logfactor}{The logarithmic factor}
+We estimate the continuous supremum directly. For $m\ge3$,
+the boundary of the simplex has measure zero. Thus
+$\kappa(W_s)=\kappa_0(s)$ almost surely. Inequalities
+\eqref{eq:state} and \eqref{eq:vertex} give
+$F_{\infty,m}(c)\le c^{2/m}$ and, for $L=\log(1/c)>0$,
+\begin{align*}
+ F_{\infty,m}(c)
+ &\le c^{2/m}\left(e^{-L/m}
+             +\sum_{i=1}^m \E e^{-L(1-s_i)}\right)\\
+ &= c^{2/m}\left(e^{-L/m}
+             +m(m-1)\int_0^1 t^{m-2}e^{-Lt}\,dt\right)\\
+ &\le c^{2/m}\left(c^{1/m}+\frac{m!}{L^{m-1}}\right).
+\end{align*}
+Indeed $\Prob(1-s_i\le t)=t^{m-1}$ for $0\le t\le1$ by scaling
+the simplex about its $i$th vertex. This proves the upper estimate
+for $L\ge1$, and $c^{2/m}$ suffices for $L<1$.
+
+For the lower estimate take the event $1-s_1\le(1+L)^{-1}$.
+It has probability $(1+L)^{1-m}$. The singleton cut gives
+$c^{\kappa(W_s)}\ge e^{-1}c^{2/m}$ almost everywhere on this
+event. Lemma~1 now gives
+\[
+ F_{\infty,m}(c)\ge
+ \frac{4^{-2m}}{2e}\,c^{2/m}(1+L)^{1-m}.
+\]
+The bound uses a common pair of matrices for all intervals in the
+integral. In particular the two exponents in \eqref{eq:continuous}
+are both sharp. This proves Theorem~4.\done
+
+\topic{The cut integral.}
+For $t=1-\max_i s_i<1/m$, \eqref{eq:vertex} gives
+$\kappa_0=2/m+t$. The $m$ vertex regions are disjoint. On the
+complement $\kappa_0\ge3/m$. Hence as $L\to\infty$,
+\[
+ \E c^{\kappa(W_s)}
+ =m(m-1)c^{2/m}\int_0^{1/m} t^{m-2}e^{-Lt}\,dt+O_m(c^{3/m})
+ \ \sim\ \frac{m!\,c^{2/m}}{L^{m-1}} .
+\]
+This computes the leading constant of the scalar upper estimate.
+Lemma~1 transfers its order to the matrix supremum.
+
+\begin{center}
+\begin{minipage}[c]{0.50\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.91,font=\small]
+ \coordinate (a) at (0,4.33);
+ \coordinate (b) at (-2.5,0);
+ \coordinate (c) at (2.5,0);
+ \fill[ink!4] (a)--(b)--(c)--cycle;
+ \foreach \i/\j/\k in {a/b/c,b/c/a,c/a/b} {
+   \path (\i) -- coordinate[pos=0.333333] (u) (\j);
+   \path (\i) -- coordinate[pos=0.333333] (v) (\k);
+   \fill[teal!25] (\i)--(u)--(v)--cycle;
+   \draw[teal,thick] (u)--(v);
+ }
+ \draw[ink,thick] (a)--(b)--(c)--cycle;
+ \node[above] at (a) {$(1,0,0)$};
+ \node[below] at (b) {$(0,1,0)$};
+ \node[below] at (c) {$(0,0,1)$};
+ \node[text=ink] at (0,1.48) {$\kappa_0=1$};
+ \node[right,text=teal] at (0.97,2.89) {$s_1=2/3$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.46\linewidth}
+\small\color{ink}\textbf{Figure 2.}
+At $m=3$ the center has cut cost one. In each shaded triangle,
+$\kappa_0=2/3+t$, where $t$ is the sum of the two smaller gaps.
+A triangle cut off at $t=h\le1/3$ has relative area $h^2$.
+This gives the inverse square of the logarithm at order three.
+\end{minipage}
+\end{center}
+
+\newpage
+\subheading{thermalexample}{A positive definite three-level example}
+Here is a second proof of the lower estimate, using explicit
+real positive definite perturbations. Fix $m\ge3$, choose $L>2(m-1)$
+and write $\epsilon=e^{-L/m}$. Take
+\[
+ H=\frac L2\begin{pmatrix}0&0&0\\0&3&-1\\0&-1&3\end{pmatrix},
+ \qquad
+ V_0=\begin{pmatrix}2\epsilon&\epsilon&0\\
+                     \epsilon&2\epsilon&0\\0&0&1\end{pmatrix}.
+\]
+Their spectra are $0,L,2L$ and $\epsilon,3\epsilon,1$. In particular
+$3\epsilon<1$, since $L/m>2-2/m\ge4/3$.
+Set $x=e^{-L}$ and $a=(3^m+1)x/2$. Direct multiplication gives
+\[
+ Z(0)=1+x+x^2,\qquad
+ Z(0)c_0=a+\frac{(1+a)(x+x^2)}2,\qquad c_0=\Tr(\rho V_0^m).
+\]
+Thus $x\le c_0\le (3^m+2)x$. All entries of $V_0$ and $e^{-sH}$
+are nonnegative for $s\ge0$. The diagonal and off-diagonal entries
+of the lower $2\times2$ block of $e^{-sH}$ are
+\[
+             (e^{-Ls}+e^{-2Ls})/2,\qquad
+             (e^{-Ls}-e^{-2Ls})/2 .
+\]
+For $1/L\le s\le2/L$ both are at least
+$b=e^{-2}(1-e^{-1})/2$.
+
+In \eqref{eq:duhamel} multiply by $Z(0)$ and restrict
+$s_2,\ldots,s_m$ to $[1/L,2/L]$. The resulting box lies inside
+the simplex. Start a closed path at state 1 and remain there during
+$s_1$. The first $V_0$ goes from 1 to 2. The next thermal interval
+goes from 2 to 3. The middle $m-2$ copies of $V_0$ stay at 3,
+as do the intervening thermal intervals. The last interval goes
+from 3 to 2 and the last $V_0$ returns to 1. Keeping only this
+path gives
+\[
+ Z(0) M_{\infty,m}(\rho,V_0)
+              \ge (m-1)!\,\epsilon^2(b/L)^{m-1}.
+\]
+
+Rescale $V=(x/c_0)^{1/m}V_0$. This positive contraction has
+measurement moment exactly $x$. The derivative is multiplied by
+$x/c_0\ge1/(3^m+2)$, so it has the order in \eqref{eq:continuous}
+for every sufficiently small $x$. The two visits across the first
+edge cost $\epsilon^2$ while the volume of the box contributes
+$L^{1-m}$.
+
+\topic{A comparison at three orders.}
+For $m=3$ and $L=60$, the same $H,V_0$ give equality at order
+one and a strict upper bound by the measurement moment at order
+two, since $[H,V_0]\ne0$. At order three the single path just
+computed gives
+\[
+ \frac{M_{\infty,3}(\rho,V_0)}{\Tr(\rho V_0^3)}
+ \ \ge\ \frac{e^{16}(1-e^{-1})^2}{2\cdot29\cdot60^2}>16 .
+\]
+Here we used $Z(0)c_0\le29x$, which follows from its displayed
+formula, and $e>\sum_{j=0}^6 1/j!$ for the last inequality.
+
+\newpage
+\subheading{companion}{The lower bound and its commutator remainder}
+The preceding upper estimates are independent of the lower-bound
+argument in the companion preprint~\cite{lower}. We record how the
+latter passes to the same limit. For $V\succeq0$ define
+\[
+ S_m=\Tr\left[(\rho^{1/(2m)}V\rho^{1/(2m)})^m\right].
+\]
+Theorem~1 of~\cite{lower} gives $M_{n,m}\ge S_m$ for every $n$,
+so $M_{\infty,m}\ge S_m$. The quantity $S_m$ is the integrand in
+\eqref{eq:duhamel} at the center of the simplex. For $V>0$ put
+\[
+ E_m=\Tr e^{\log\rho+m\log V},\quad
+ D=\Frob{[H,\log V]}^2,\quad
+ b_\pm=\lambda_\pm(\rho)\lambda_\pm(V)^m ,
+\]
+where $\lambda_-$ and $\lambda_+$ denote the extreme eigenvalues
+in increasing order. Then
+\begin{align*}
+ \frac{m-1}{24}b_-D &\le M_{\infty,m}-S_m
+                       \le \frac{m-1}{24}b_+D,\\
+ \frac{m}{24}b_-D &\le M_{\infty,m}-E_m
+                       \le \frac{m}{24}b_+D .
+\end{align*}
+Indeed, use $\alpha=(\log\rho)/n$, $\beta=\log V$ and $n\ge m$
+in Section~6 of~\cite{lower}. For $M_{n,m}-S_m$ the coefficient
+there is $n(n+m)(m-1)/24$, and for $M_{n,m}-E_m$ it is
+$nm(n+m-1)/24$. The squared commutator of $\alpha,\beta$ equals
+$D/n^2$ and the two spectral factors equal $b_\pm$. Taking the
+limit proves both estimates. The coefficients are optimal already
+in dimension two. Take $H=\eta P$ and $V=e^{\eta Q}$ with
+noncommuting Hermitian $P,Q$, $Q\preceq0$, and let $\eta\downarrow0$.
+Then $D>0$ and $b_+/b_-\to1$.
+
+\heading{7}{Further questions}
+For fixed $m\ge3$, does
+\[
+      (\log(1/c))^{m-1}c^{-2/m} F_{\infty,m}(c)
+\]
+have a limit as $c\downarrow0$? Theorem~4 bounds this expression
+above and away from zero. A related question is whether dimension
+three gives the optimal leading constant. For finite $n$ one can
+ask for the corresponding limit when $n/\log(1/c)$ tends to a
+fixed positive number. The two estimates in Section~5 suggest
+studying the lattice sums near a single vertex in that regime.
+
+\topic{Real multiplicities.}
+For $A,B>0$, let $D=\sum_\lambda P_\lambda BP_\lambda$ with
+$P_\lambda$ the spectral projections of $A$. The planar measure
+$\zeta_{A,B}$ of Dinh, Le and Vuong~\cite[Theorem~3.1]{DLV} gives
+an extension to real $p,q>2$,
+\[
+ \mathcal T_{p,q}(A,B)=
+ \Tr(A^pD^q)+q(q-1)\int a^p b^{q-2}\,d\zeta_{A,B}(a,b).
+\]
+For integer $p,q$ this equals $\Av_{p,q}$ by coefficient
+comparison, as in Section~2 of~\cite{lower}. Does
+$1/p+1/q\ge1/2$ suffice for
+$\mathcal T_{p,q}(A,B)\le\Tr(A^pB^q)$ throughout the real range?
+
+\newpage
+\begingroup
+\pdfbookmark[1]{References}{references}
+\renewcommand{\refname}{\Large\color{ink}References}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{7pt}
+\setlength{\parskip}{0pt}
+\bibitem{ACPS}
+R. Alaifari, X. Cheng, L. B. Pierce and S. Steinerberger.
+On matrix rearrangement inequalities.
+\emph{Proc. Amer. Math. Soc.} \textbf{148} (2020), 1835--1848.
+\arx{1904.05239v2}, Section~2.
+
+\bibitem{AHO}
+T. Ando, F. Hiai and K. Okubo.
+Trace inequalities for multiple products of two matrices.
+\emph{Math. Inequal. Appl.} \textbf{3} (2000), 307--318.
+
+\bibitem{BMV}
+D. Bessis, P. Moussa and M. Villani.
+Monotonic converging variational approximations to the functional
+integrals in quantum statistical mechanics.
+\doi{10.1063/1.522463}{\emph{J. Math. Phys.} \textbf{16} (1975), 2318--2325}.
+
+\bibitem{CL}
+E. A. Carlen and E. H. Lieb.
+A trace inequality of Ando, Hiai and Okubo and a monotonicity property
+of the Golden--Thompson inequality. \arx{2203.06136v1}.
+See the four-factor proof and the sharpness question after the
+counterexamples.
+
+\bibitem{Cha}
+H. Cha and J. Lee.
+One-parameter counterexamples to the refined Bessis--Moussa--Villani
+conjecture. \arx{2603.19927v6}. See the weighted shortest-bridge formula
+and the corollary on the asymptotic ratio.
+
+\bibitem{Dinh}
+T. H. Dinh. On the failure of the upper bound in the refined BMV
+conjecture and a pinching correction. \arx{2605.17782v1}.
+See the proposition on two copies of $B$.
+
+\bibitem{DLV}
+T. H. Dinh, C. T. Le and T. D. Vuong. Positive planar measures for
+spectral pinching and the corrected BMV conjecture.
+\arx{2610.31851v1}, Section~3.
+
+\bibitem{FF}
+L. R. Ford, Jr. and D. R. Fulkerson. Maximal flow through a network.
+\emph{Canad. J. Math.} \textbf{8} (1956), 399--404.
+
+\bibitem{Ha}
+D. H\"agele. On the lower bound of the refined Bessis--Moussa--Villani
+conjecture: proof of the cases $S_{6,3}$ and $S_{7,3}$ for $3\times3$
+matrices. \arx{2611.00129v1}, introduction.
+
+\bibitem{LS}
+E. H. Lieb and R. Seiringer.
+Equivalent forms of the Bessis--Moussa--Villani conjecture.
+\doi{10.1023/B:JOSS.0000019811.15510.27}{\emph{J. Stat. Phys.} \textbf{115} (2004), 185--190}.
+
+\bibitem{Plevnik}
+L. Plevnik. On a matrix trace inequality due to Ando, Hiai and Okubo.
+\emph{Indian J. Pure Appl. Math.} \textbf{47} (2016), 491--500.
+
+\bibitem{lower}
+Saturnboots. \emph{The lower bound in the refined
+Bessis--Moussa--Villani conjecture}. Research preprint, 21 December 2026.
+\href{https://github.com/Saturnboots/quantum-research-notes/blob/7c093134d02286a9259ee4ffac502f908efd7479/M14-refined-bmv/paper.pdf}{Version 7c09313},
+Theorems~1 and~2 and Section~6.
+
+\bibitem{Stahl}
+H. R. Stahl. Proof of the BMV conjecture.
+\doi{10.1007/s11511-013-0104-z}{\emph{Acta Math.} \textbf{211} (2013), 255--290}.
+\end{thebibliography}
+\endgroup
+\end{document}
