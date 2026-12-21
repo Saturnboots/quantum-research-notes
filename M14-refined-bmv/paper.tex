@@ -1,0 +1,866 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,top=22mm,bottom=24mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype,xcolor,fancyhdr}
+\usepackage{hyperref}
+
+\ifdefined\pdfinfoomitdate \pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid \pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo \pdfsuppressptexinfo=15\fi
+\definecolor{ink}{HTML}{172C3D}
+\definecolor{teal}{HTML}{006961}
+\hypersetup{
+  pdftitle={The lower bound in the refined Bessis--Moussa--Villani conjecture},
+  pdfauthor={Saturnboots},
+  pdfsubject={Open Quantum Problems M14. Research preprint.},
+  pdfcreator={},pdfproducer={},
+  colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal
+}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\fancyfoot[L]{\small\color{ink}\href{https://openquantumproblems.com/p/M14}{Open Quantum Problems \enspace M14}}
+\fancyfoot[R]{\small\color{ink}Saturnboots \enspace\textperiodcentered\enspace \thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\linespread{1.12}
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{8pt}
+  \setlength{\belowdisplayskip}{8pt}
+  \setlength{\abovedisplayshortskip}{5pt}
+  \setlength{\belowdisplayshortskip}{6pt}}
+\newcommand{\heading}[2]{\par\addvspace{8pt}\pdfbookmark[1]{#1  #2}{sec#1}%
+  {\Large\bfseries\color{ink}#1\enspace #2\par}\nobreak\smallskip}
+\newcommand{\subheading}[2]{\pdfbookmark[2]{#2}{#1}%
+  {\large\bfseries\color{ink}#2\par}\nobreak\smallskip}
+\newcommand{\topic}[1]{\par\addvspace{6pt}{\bfseries\color{teal}#1}\enspace\ignorespaces}
+\newcommand{\done}{\unskip\nobreak\hspace{0.5em}\hfill$\square$}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\spec}{spec}
+\DeclareMathOperator{\Imag}{Im}
+\newcommand{\Av}{\mathcal A}
+\newcommand{\T}{\mathcal T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Frob}[1]{\lVert #1\rVert_{\mathrm F}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+
+\begin{document}
+\begin{center}
+  {\LARGE\bfseries\color{ink}The lower bound in the refined\\[3pt]
+  Bessis--Moussa--Villani conjecture\par}
+  \vspace{6pt}
+  Published by \href{https://github.com/Saturnboots}{Saturnboots}
+  \quad\textperiodcentered\quad Research preprint
+  \quad\textperiodcentered\quad 21 December 2026
+\end{center}
+
+\textbf{Abstract.}
+We prove the lower bound in the refined Bessis--Moussa--Villani
+conjecture in every finite dimension. For $A,B\succeq0$, the mean trace
+of words with $n$ copies of $A$ and $m$ copies of $B$ is at least
+$\Tr[(A^{n/m}B)^m]$. We split $x-1-\log x$ at its minimum. Spectral
+pinching gives nonnegativity for one piece. For the other, an integral
+over intervals determined by a matrix pencil gives monotonicity.
+We characterize equality and bound the trace-exponential gap on both
+sides with the sharp commutator coefficient $nm(n+m-1)/24$.
+
+\heading{1}{Main results}
+Let $n,m$ be positive integers and $N=n+m$. For complex $d\times d$
+matrices $A,B$, define
+\[
+ \Av_{n,m}(A,B)=\binom{N}{m}^{-1}[s^nt^m]\Tr\big[(sA+tB)^N\big].
+\]
+This is the mean of the unnormalized traces of all words with $n$
+copies of $A$ and $m$ copies of $B$. Each linear word counts once.
+
+\topic{Theorem 1 (evenly spread product).}
+For $A,B\succeq0$, put $p=n/m$. Then
+\begin{equation*}
+ \boxed{\Av_{n,m}(A,B)\ \ge\ \Tr\big[(A^{p/2}BA^{p/2})^m\big]
+             =\Tr\big[(A^pB)^m\big].}
+ \tag{E}\label{eq:E}
+\end{equation*}
+For $m=1$ equality always holds. For $m\ge2$ equality holds exactly
+when $AB=BA$, including when either matrix is singular.
+
+\topic{Corollary (the refined lower bound).}
+For all Hermitian $\alpha,\beta$,
+\begin{equation*}
+ \boxed{\Av_{n,m}(e^\alpha,e^\beta)\ \ge\ \Tr e^{n\alpha+m\beta}.}
+ \tag{L}\label{eq:L}
+\end{equation*}
+Equality holds exactly when $[\alpha,\beta]=0$.
+
+\topic{Theorem 2 (sharp bounds).}
+Let $\Delta$ be the left side of \eqref{eq:L} minus the right side.
+Use subscripts $-$ and $+$ for the smallest and largest eigenvalues,
+respectively. Set $\ell_\pm=n\alpha_\pm+m\beta_\pm$ and
+$W=\Frob{[\alpha,\beta]}^2$, where $\Frob{X}^2=\Tr(X^*X)$. Then
+\begin{equation*}
+ \boxed{c_{n,m}e^{\ell_-}W\ \le\ \Delta\ \le\ c_{n,m}e^{\ell_+}W,
+        \qquad c_{n,m}=\frac{nm(n+m-1)}{24}.}
+ \tag{Q}\label{eq:Q}
+\end{equation*}
+The coefficient is optimal on each side for every $n,m$, already in dimension two.
+
+\vfill
+{\small\textbf{Contributions.}
+A human contributor selected the problem and corrected the AI's initial
+approach. The AI developed the proofs and wrote the paper.
+The human contributor also asked the AI to explore several unrelated
+questions that caught their interest. Those results will be written up
+and released separately.\par}
+
+\newpage
+\subheading{background}{The problem and the proof}
+The original conjecture of Bessis, Moussa and Villani~\cite{BMV}
+states that $t\mapsto\Tr e^{H-tV}$ is the Laplace transform of a
+positive measure on $[0,\infty)$ for Hermitian $H$ and $V\succeq0$.
+Lieb and Seiringer~\cite{LS} proved
+that this is equivalent to nonnegativity of the coefficients of
+$\Tr[(A+tB)^N]$ for $A,B\succeq0$. Stahl~\cite{Stahl} proved the
+conjecture. The refinement asks for a lower bound on each normalized
+coefficient in terms of the two matrices.
+
+H\"agele proposed \eqref{eq:L} as part of
+\href{https://oqp.iqoqi.oeaw.ac.at/refinement-of-the-bessis-moussa-villani-conjecture/}{IQOQI Problem 40}.
+The lower bound is listed as
+\href{https://openquantumproblems.com/p/M14}{Open Quantum Problems M14}.
+For $n=m=1$ this is the Golden--Thompson inequality, and \eqref{eq:Q}
+bounds its gap with coefficient $1/24$. The proposed upper bound
+$\Tr(A^nB^m)$ fails in dimension three, as shown by
+Cha and Lee~\cite{CL}.
+
+H\"agele~\cite{H} formulated the stronger comparison \eqref{eq:E}.
+He proved \eqref{eq:L} for $\min(n,m)\le2$ in every dimension, for
+$d\le2$ at every length, and for $d=3$ with $N\le7$. His argument
+uses \eqref{eq:E} in one of the two orders of the letters.
+Theorem~1 gives both orders for every $d,n,m$. Fractional powers
+distribute the $n$ copies of $A$ equally among the $m$ gaps between
+successive copies of $B$.
+
+\topic{An example.}
+For $n=m=2$, four words have trace $\Tr(A^2B^2)$ and two have
+trace $\Tr[(AB)^2]$. The gap in \eqref{eq:E} is
+\[
+ \Av_{2,2}(A,B)-\Tr[(AB)^2]
+ =\frac23\left(\Tr(A^2B^2)-\Tr[(AB)^2]\right)
+ =\frac13\Frob{[A,B]}^2 .
+\]
+For longer words we will recover a quadratic expression in $B$ by
+varying the power of $A^{p/2}BA^{p/2}$ while holding $p$ fixed.
+
+\topic{The role of pinching.}
+Write $A=\sum_\lambda\lambda P_\lambda$ and let
+$D=\sum_\lambda P_\lambda BP_\lambda$. Dinh, Le and Vuong~\cite{DLV}
+proved $\Av_{n,m}(A,B)\ge\Tr(A^nD^m)$. To see what remains to be
+proved, set $C=A^{p/2}BA^{p/2}$. Its pinching is $A^pD$. In a joint
+eigenbasis of $A,D$, the diagonal of $C$ equals that of $A^pD$.
+Scalar Jensen applied to each diagonal entry gives
+\[
+ \Tr C^m\ \ge\ \Tr[(A^pD)^m]=\Tr(A^nD^m).
+\]
+Theorem~1 therefore has to account for the gain from restoring the
+off-diagonal blocks of $C$.
+
+\topic{Proof outline.}
+For $A,B>0$ the planar measure of~\cite{DLV} realizes the word average as
+$\T_{A,B}(a^nb^m)$. The two maps $f\mapsto\T_{A,B}(f(a^pb))$
+and $f\mapsto\Tr f(C)$ agree on $1,x,\log x$. Up to scale, the unique
+combination of these three functions vanishing to second order at
+$r>0$ is
+\[
+                        x/r-1-\log(x/r).
+\]
+Splitting at $r$ preserves the first derivative. We reduce the
+comparison to monotonicity of the lower piece in $B$ by truncating
+the eigenvalues of $C$ at $r$ (Section~3). Taking moments in
+$r^{-m}$ then brings in the pencil $tA+B$. Its ordered eigenvalues
+control the endpoints in the interval formula \eqref{eq:interval}.
+Section~5 recovers powers and settles equality. Section~6 estimates
+the two gaps on the way to \eqref{eq:L}. Appendix~A proves the
+pinching formula used in Section~2.
+
+\newpage
+\heading{2}{A trace functional from spectral pinching}
+For Hermitian $A,B$, let $D=\sum_\lambda P_\lambda BP_\lambda$ as
+above. Write $a_i,d_i$ for the eigenvalues in a common orthonormal
+eigenbasis of $A,D$. The numbers $d_i$ lie in $[b_-,b_+]$, where
+$b_\pm$ are the spectral endpoints of $B$. Use $a_\pm$ for those of
+$A$ and put $K=[a_-,a_+]\times[b_-,b_+]$.
+
+\topic{Pinching formula \cite[Theorem 3.1]{DLV}.}
+There is a finite positive measure $\zeta_{A,B}$ supported on $K$,
+absolutely continuous with respect to planar Lebesgue measure, such that
+\begin{equation}
+ \Tr h(sA+tB)=\sum_{i=1}^d h(sa_i+td_i)
+        +t^2\int_K h''(sa+tb)\,d\zeta_{A,B}(a,b)
+ \label{eq:pinch}
+\end{equation}
+for all real $s,t$ and every $h$ of class $C^2$ on a neighborhood
+of the range of $sa+tb$ on $K$. The same measure works for every
+direction $(s,t)$. We use the density given in Appendix~A.
+
+Accordingly, define
+\begin{equation}
+ \T_{A,B}(g)=\sum_{i=1}^d g(a_i,d_i)
+                +\int_K \partial_b^2g(a,b)\,d\zeta_{A,B}(a,b).
+ \label{eq:functional}
+\end{equation}
+We write $\T$ when the pair is clear. Equation~\eqref{eq:pinch} says
+that $\T(h(sa+tb))=\Tr h(sA+tB)$. Take $h(v)=v^{j+k}$ and compare
+coefficients of $s^jt^k$. For nonnegative integers $j,k$ we obtain
+\begin{equation}
+                \T(a^jb^k)=\Av_{j,k}(A,B).
+ \label{eq:words}
+\end{equation}
+Here the same definition of $\Av$ also covers a zero multiplicity.
+
+We will use \eqref{eq:functional} directly for functions continuous
+in both variables, $C^1$ in $b$ and piecewise $C^2$ in $b$ with bounded
+second derivative off finitely many curves. The values of the second
+derivative on the curves are immaterial. In particular,
+\begin{equation}
+ g\ge0\ \text{on }K,\quad \partial_b^2 g\ge0\ \text{a.e. on }K
+                \quad\Longrightarrow\quad \T(g)\ge0 .
+ \label{eq:positive}
+\end{equation}
+
+\topic{Three exact tests.}
+Assume $A,B>0$ until Section~5. Set $p=n/m$ and
+$C=A^{p/2}BA^{p/2}$. We have
+\begin{align*}
+ \T(1)&=d,\\
+ \T(a^pb)&=\Tr(A^pD)=\Tr(A^pB)=\Tr C,\\
+ \T(\log(a^pb))&=p\Tr\log A+\Tr\log B=\Tr\log C.
+\end{align*}
+The second derivative in \eqref{eq:functional} vanishes for the
+linear test in $b$, and $\Tr(P_\lambda D)=\Tr(P_\lambda B)$
+on each eigenspace. For the logarithm, apply \eqref{eq:pinch} to each
+coordinate separately and use $\det C=(\det A)^p\det B$.
+
+It follows that for every $r>0$,
+\begin{equation}
+ \T\big(\psi(a^pb/r)\big)=\Tr\psi(C/r),
+ \qquad \psi(x)=x-1-\log x .
+ \label{eq:exact}
+\end{equation}
+
+\newpage
+\heading{3}{Truncating the spectrum at a threshold}
+Write
+\[
+ \psi_-(x)=\ind_{\{x<1\}}\psi(x),\qquad
+ \psi_+(x)=\ind_{\{x>1\}}\psi(x).
+\]
+Each piece is nonnegative and convex. Both are $C^1$ because
+$\psi(1)=\psi'(1)=0$. Away from $a^pb=r$,
+\[
+ \partial_b^2\psi_-(a^pb/r)=b^{-2}\ind_{\{a^pb<r\}},\qquad
+ \partial_b^2\psi_+(a^pb/r)=b^{-2}\ind_{\{a^pb>r\}}.
+\]
+In particular, for fixed $A$ the two quantities
+\[
+       L_\pm(B;r)=\T_{A,B}\big(\psi_\pm(a^pb/r)\big)
+\]
+are nonnegative by \eqref{eq:positive}. Their sum is known exactly
+by \eqref{eq:exact}.
+
+\topic{Lemma 1 (monotonicity).}
+For each fixed $A>0$ and $r>0$,
+\begin{equation}
+  0<B_1\preceq B_2\quad\Longrightarrow\quad
+           L_-(B_1;r)\ge L_-(B_2;r).
+ \label{eq:order}
+\end{equation}
+The measure in \eqref{eq:functional} depends on $B$. We prove the
+lemma in Section~4 by expressing both sides in terms of the ordered
+eigenvalues of $tA+B_i$.
+
+\topic{Proposition (threshold comparison).}
+For every $r>0$ we have
+\begin{equation}
+ \begin{aligned}
+ \delta_p(r)
+   &:=L_+(B;r)-\Tr\psi_+(C/r)\\
+   &=\Tr\psi_-(C/r)-L_-(B;r)\ \ge\ 0 .
+ \end{aligned}
+ \label{eq:delta}
+\end{equation}
+It vanishes outside $[\lambda_{\min}(C),a_+^p b_+]$.
+
+\topic{Proof.}
+The two expressions agree by \eqref{eq:exact}. Replace each eigenvalue
+$c$ of $C$ by $\min(c,r)$, obtaining $C_r$. Pull this truncation back
+to the second input by setting
+\[
+ B_r=A^{-p/2}C_r A^{-p/2}.
+\]
+Then $0<B_r\preceq B$ and $A^{p/2}B_r A^{p/2}=C_r$.
+The eigenvalues moved to $r$ contribute $\psi(1)=0$. Hence
+\[
+ \Tr\psi_-(C/r)=\Tr\psi(C_r/r)=L_+(B_r;r)+L_-(B_r;r).
+\]
+Subtracting $L_-(B;r)$ gives the decomposition
+\begin{equation}
+ \delta_p(r)=L_+(B_r;r)+\big[L_-(B_r;r)-L_-(B;r)\big].
+ \label{eq:split}
+\end{equation}
+The first term is nonnegative by \eqref{eq:positive}, the bracket by
+Lemma~1. In particular, the two terms in the bracket each use the
+pinching measure for their own matrix pair.
+
+For $r\le\lambda_{\min}(C)$ the second line of \eqref{eq:delta} equals
+$-L_-(B;r)\le0$, hence vanishes. For $r\ge a_+^p b_+$ both terms in
+the first line vanish, since $\|C\|\le a_+^p b_+$ and $a^pb\le r$
+throughout $K$.\done
+
+\newpage
+\heading{4}{Monotonicity through inverse powers}
+Fix $A,B>0$ and put $z=r^{-m}$. We shall integrate
+\[
+ F_B(z)=L_-(B;z^{-1/m})
+        =\T_{A,B}\big(\psi_-((za^nb^m)^{1/m})\big)
+\]
+against a continuous test function. Pairing $F_B$ with $z^{k-1}$
+produces the monomial $a^{-nk}b^{-mk}$. A beta integral expresses this
+monomial as a positive weighted integral of $(ta+b)^{-Nk}$.
+To use \eqref{eq:pinch} in every degree at once, we first
+realize the resulting coefficients as moments of a single variable.
+
+\topic{Lemma 2 (a bounded moment sequence).}
+There exists a random variable $Y$ with
+\begin{equation}
+ 0\le Y\le \frac{N^N}{n^nm^m},\qquad
+ \E Y^k=\frac{1}{mk+1}\binom{Nk}{nk},\qquad k=0,1,\ldots .
+ \label{eq:raney}
+\end{equation}
+
+\topic{Proof.}
+These are the Raney numbers $A_{nk}(N/n,1)$ of~\cite{MPZ}.
+We include a direct beta product construction. Set $c_j=j/N$
+for $1\le j\le N$. Let $e_1\le\cdots\le e_N$ be the sorted union,
+with multiplicities, of the lists
+\[
+ \left(\frac{i}{n}\right)_{i=1}^n,\qquad
+ \left(\frac{i+1}{m}\right)_{i=1}^m .
+\]
+Then $e_j\ge c_j$. Indeed, for $0\le u<1$ at most
+$\lfloor nu\rfloor+\lfloor mu\rfloor\le\lfloor Nu\rfloor$
+entries lie in $[0,u]$. If $e_j<c_j$, taking $u=e_j$ would give
+$j\le\lfloor Nu\rfloor<j$.
+
+Take independent $U_j$ with distribution
+$\mathrm{Beta}(c_j,e_j-c_j)$ if $e_j>c_j$, and $U_j=1$ otherwise.
+Writing $(x)_k=x(x+1)\cdots(x+k-1)$, with $(x)_0=1$, the beta
+integral gives $\E U_j^k=(c_j)_k/(e_j)_k$ in both cases. Now
+\[
+ \prod_{j=1}^N(c_j)_k=\frac{(Nk)!}{N^{Nk}},\qquad
+ \prod_{j=1}^N(e_j)_k=\frac{(nk)!(mk+1)!}{n^{nk}m^{mk}}.
+\]
+Thus $Y=(N^N/(n^nm^m))\prod_j U_j$ satisfies \eqref{eq:raney}.\done
+
+\topic{Lemma 3 (integrals over intervals).}
+Let $\lambda_j(tA+B)$ denote the eigenvalues in increasing order
+with multiplicities. For continuous $\varphi\colon[0,\infty)\to\mathbb R$,
+put $\Phi(x)=\int_0^x\varphi(z)\,dz$. Then
+\begin{equation}
+ \boxed{\displaystyle
+ \int_0^\infty \varphi(z)F_B(z)\,dz
+ =\frac nN\int_0^\infty \E\sum_{j=1}^d
+    \Phi\!\left(\frac{Yt^n}{\lambda_j(tA+B)^N}\right)\frac{dt}{t}.}
+ \label{eq:interval}
+\end{equation}
+
+\topic{Deduction of Lemma 1.}
+If $B_1\preceq B_2$, the min--max principle gives
+$\lambda_j(tA+B_1)\le\lambda_j(tA+B_2)$ for every $j,t$.
+For $\varphi\ge0$, shrinking each integration interval in $\Phi$
+can only decrease the right side of \eqref{eq:interval}. Thus
+$\int_0^\infty\varphi(z)[F_{B_1}(z)-F_{B_2}(z)]\,dz\ge0$ for every
+such test. Continuity on $z>0$, proved below, yields the pointwise
+inequality and hence \eqref{eq:order}.\done
+
+\newpage
+\subheading{intervalproof}{Proof of the interval formula}
+From the definition of $\T$,
+\begin{equation}
+ F_B(z)=\sum_i \psi_-\big((za_i^nd_i^m)^{1/m}\big)
+       +\int_K b^{-2}\ind_{\{za^nb^m<1\}}\,d\zeta_{A,B}.
+ \label{eq:lower}
+\end{equation}
+The boundary curve has measure zero. Dominated convergence in the
+integral proves continuity for $z>0$. The function vanishes for
+$z>M:=a_-^{-n}b_-^{-m}$ and is $O(1+|\log z|)$ at zero.
+
+Each upper endpoint in \eqref{eq:interval} satisfies
+\[
+ 0\le\frac{Yt^n}{\lambda_j(tA+B)^N}
+ \le\frac{N^N}{n^nm^m}\frac{t^n}{(ta_-+b_-)^N}\le M .
+\]
+The upper bound involving $t$ attains its maximum at $t=nb_-/(ma_-)$
+and is integrable against $dt/t$. Since
+$|\Phi(x)|\le x\|\varphi\|_{\infty,[0,M]}$ on $[0,M]$, both sides
+of \eqref{eq:interval} are bounded linear functionals on $C[0,M]$.
+By polynomial density it suffices to prove their equality for
+$\varphi(z)=z^{k-1}$, $k=1,2,\ldots$.
+
+\topic{Moments of the lower piece.}
+For $s>0$ direct integration gives
+\[
+ \int_0^1 x^{s-1}\psi(x)\,dx
+   =\frac1{s+1}-\frac1s+\frac1{s^2}
+   =\frac1{s^2(s+1)}.
+\]
+In the sum in \eqref{eq:lower}, set $x=(za_i^nd_i^m)^{1/m}$
+and use $s=mk$. Then $z^{k-1}dz=m a_i^{-nk}d_i^{-mk} x^{mk-1}\,dx$.
+In the measure term, Tonelli's theorem gives the
+integrand $a^{-nk}b^{-mk-2}/k$ after integration in $z$.
+As $\partial_b^2 b^{-mk}=mk(mk+1)b^{-mk-2}$, the result is
+\begin{equation}
+ \int_0^\infty z^{k-1}F_B(z)\,dz
+      =\frac{\T_{A,B}(a^{-nk}b^{-mk})}{m k^2(mk+1)} .
+ \label{eq:negmom}
+\end{equation}
+
+\topic{Reduction to a single matrix pencil.}
+With $\mathrm B$ denoting the beta function,
+\[
+ \mathrm B(nk,mk)\,a^{-nk}b^{-mk}
+   =\int_0^\infty t^{nk}(ta+b)^{-Nk}\,\frac{dt}{t}.
+\]
+On $K$ the integrand and its first two $b$ derivatives are bounded
+in absolute value by a constant times $t^{nk}(ta_-+b_-)^{-Nk}$.
+We may therefore apply $\T$ under the integral. Equation~\eqref{eq:pinch}
+with $h(v)=v^{-Nk}$ gives
+\[
+ \mathrm B(nk,mk)\,\T(a^{-nk}b^{-mk})
+   =\int_0^\infty t^{nk}\Tr\big[(tA+B)^{-Nk}\big]\,\frac{dt}{t}.
+\]
+Finally, $\mathrm B(nk,mk)=(nk-1)!(mk-1)!/(Nk-1)!$ gives
+\[
+ \frac{1}{m k^2(mk+1)\mathrm B(nk,mk)}
+   =\frac{n}{Nk}\frac{\binom{Nk}{nk}}{mk+1}
+   =\frac nN\frac{\E Y^k}{k}.
+\]
+Substitute in \eqref{eq:negmom} and expand the trace as a sum over
+eigenvalues. This gives \eqref{eq:interval} for $\Phi(x)=x^k/k$ and
+proves Lemma~3.\done
+
+\newpage
+\heading{5}{From thresholds to the word average}
+We first recover \eqref{eq:E} and then show why its equality cases
+can be decided by a quadratic expression in $B$. Throughout this step
+the ratio $p=n/m$ stays fixed.
+
+\topic{Integrating the upper piece.}
+Extend $\psi_+$ to zero by $\psi_+(0)=0$. For $x\ge0$ and $q>1$,
+\begin{equation}
+ \int_0^\infty r^{q-1}\psi_+(x/r)\,dr
+    =x^q\left(\frac1{q-1}-\frac1q-\frac1{q^2}\right)
+    =\frac{x^q}{q^2(q-1)} .
+ \label{eq:powers}
+\end{equation}
+For $x>0$ this follows by integrating up to $r=x$. For $A,B>0$,
+\begin{equation}
+ L_+(B;r)=\sum_i\psi_+(a_i^pd_i/r)
+       +\int_K b^{-2}\ind_{\{a^pb>r\}}\,d\zeta_{A,B}.
+ \label{eq:upper}
+\end{equation}
+Multiply by $r^{q-1}$ and integrate. The sum is covered by
+\eqref{eq:powers}. For the integral use Tonelli's theorem and
+\[
+ \int_0^{a^pb} r^{q-1}b^{-2}\,dr=\frac1q a^{pq}b^{q-2}.
+\]
+After multiplication by $q^2(q-1)$ the last expression becomes
+$\partial_b^2(a^{pq}b^q)$. Applying \eqref{eq:powers} also to the
+eigenvalues of $C$ gives the gap formula
+\begin{equation}
+ \boxed{\begin{aligned}
+ G_{p,q}&:=\T_{A,B}(a^{pq}b^q)-\Tr C^q\\
+        &=q^2(q-1)\int_0^\infty r^{q-1}\delta_p(r)\,dr\ \ge\ 0 .
+ \end{aligned}}
+ \label{eq:gap}
+\end{equation}
+Taking $q=m\ge2$ and using \eqref{eq:words} proves \eqref{eq:E}.
+For $m=1$ every word has trace $\Tr(A^nB)$ by cyclicity.
+
+\topic{Singular inputs.}
+Continuity of positive powers extends \eqref{eq:E} to $A,B\succeq0$.
+To handle equality we extend the gap formula itself for $q\ge2$.
+Use \eqref{eq:upper} with the integrand set to zero at $b=0$, and
+define $\delta_p$ by the first line of \eqref{eq:delta}.
+
+For $A+\varepsilon I,B+\varepsilon I$ the pinching becomes
+$D+\varepsilon I$. The density in \eqref{eq:density} satisfies
+\[
+ k_{A+\varepsilon I,B+\varepsilon I}(a+\varepsilon,b+\varepsilon)
+                  =k_{A,B}(a,b).
+\]
+Thus we can use the original measure in \eqref{eq:upper} and replace
+$a,b$ by $a+\varepsilon,b+\varepsilon$ in the integrand. Fix $r>0$.
+Where the translated indicator is nonzero and $0<\varepsilon\le1$, we have
+\[
+                   b+\varepsilon>r/(\|A\|+1)^p .
+\]
+This bounds the integrand uniformly. The curve $a^pb=r$ has zero
+measure, so dominated convergence in \eqref{eq:upper} and continuity
+of $\psi_+$ give $\delta_p(r)\ge0$ in the limit. Since the coordinate
+axes also have zero measure, the calculation of \eqref{eq:gap} applies
+for $q\ge2$. In this range $b^{q-2}$ is bounded, with $b^0=1$ for
+$q=2$.
+
+\newpage
+\subheading{equality}{Equality and the exponential lower bound}
+Suppose $m\ge2$ and equality holds in \eqref{eq:E}. By
+\eqref{eq:gap}, $\delta_p(r)=0$ for almost every $r>0$. Taking $q=2$
+with the same $p$ now gives $G_{p,2}=0$.
+
+\topic{The quadratic gap.}
+In an eigenbasis of $A$ one has
+\begin{equation}
+ \begin{aligned}
+ G_{p,2}&=\sum_{i,j}|B_{ij}|^2 K_p(a_i,a_j),\\
+ K_p(x,y)&=\int_0^1\big((1-t)x+ty\big)^{2p}\,dt-(xy)^p .
+ \end{aligned}
+ \label{eq:quadratic}
+\end{equation}
+Indeed, for each integer $k\ge0$, mark one of the two copies of $B$
+in a word with $k$ copies of $A$. Each word has two markings. For each
+$j=0,\ldots,k$ there are $k+2$ choices of the marked position with
+exactly $j$ letters $A$ until the next $B$ around the cycle. Thus
+\[
+ \T(a^kb^2)=\frac1{k+1}\sum_{j=0}^k\Tr(A^jBA^{k-j}B).
+\]
+The scalar average of $x^jy^{k-j}$ on the right equals
+$\int_0^1((1-t)x+ty)^k\,dt$ by binomial expansion. Thus for polynomials $f$,
+\[
+ \T(f(a)b^2)=\sum_{i,j}|B_{ij}|^2
+        \int_0^1 f((1-t)a_i+ta_j)\,dt .
+\]
+Both sides are continuous in the uniform norm of $f$ on $[a_-,a_+]$,
+by \eqref{eq:functional} on the left.
+Approximate $f(a)=a^{2p}$ by polynomials and subtract
+$\Tr C^2=\sum_{i,j}|B_{ij}|^2(a_i a_j)^p$ to get \eqref{eq:quadratic}.
+
+For distinct $x,y>0$, weighted arithmetic--geometric mean and Jensen give
+\[
+ \int_0^1((1-t)x+ty)^{2p}\,dt
+ >\int_0^1x^{2p(1-t)}y^{2pt}\,dt\ \ge\ (xy)^p .
+\]
+If just one argument is zero the strict inequality is immediate.
+Hence $G_{p,2}=0$ forces $B_{ij}=0$ whenever $a_i\ne a_j$, which is
+$AB=BA$. Commuting matrices give equality, proving Theorem~1.\done
+
+\topic{Proof of the corollary.}
+For integers $k\ge1$ put $H=n\alpha$, $J=m\beta$ and
+$T_k=\Tr[(e^{H/k}e^{J/k})^k]$.
+For $X=e^{H/(2k)}$, $Y=e^{J/(2k)}$, let $U$ be a unitarily
+similar upper triangular form of $XY$. The eigenvalues of $XY$
+are positive by similarity to $X^{1/2}YX^{1/2}$. Cyclicity and
+Jensen on the diagonal of $U^*U$ give
+\[
+ T_k=\Tr[(U^*U)^k]\ge\sum_i((U^*U)_{ii})^k
+        \ge\sum_i |U_{ii}|^{2k}=T_{2k}.
+\]
+Equality forces all strictly upper triangular entries of $U$ to
+vanish. Then $XY$ is Hermitian, so $X,Y$ commute, as do their
+logarithms. By \eqref{eq:E} and the Lie--Trotter product formula,
+\[
+ \Av_{n,m}(e^\alpha,e^\beta)\ge T_m\ge T_{2m}
+       \ge\lim_{j\to\infty}T_{2^jm}=\Tr e^{H+J}.
+\]
+Indeed, $k\log(e^{H/k}e^{J/k})=H+J+O(k^{-1})$ by expansion at the
+identity. Commuting $\alpha,\beta$ give equality throughout.\done
+
+\newpage
+\heading{6}{Sharp commutator bounds}
+We estimate $\Av_{n,m}(e^\alpha,e^\beta)-T_m$ and
+$T_m-\Tr e^{H+J}$ separately. We may exchange the letters and their
+multiplicities in \eqref{eq:Q}, so take $n\ge m$ and $p=n/m\ge1$.
+Write $A=e^\alpha$, $B=e^\beta$, so $a_\pm=e^{\alpha_\pm}$ and
+$b_\pm=e^{\beta_\pm}$.
+
+\topic{Passing through exponentials.}
+For Hermitian $P,Q$ we have
+\begin{equation}
+ e^{P_-+Q_-}\Frob{[P,Q]}
+ \le\Frob{[e^P,e^Q]}
+ \le e^{P_++Q_+}\Frob{[P,Q]} .
+ \label{eq:exp}
+\end{equation}
+Indeed, in an eigenbasis of $P$, the entries of $[e^P,Z]$ are
+$(e^{p_i}-e^{p_j})Z_{ij}$. The mean value theorem bounds their
+moduli between $e^{P_-}$ and $e^{P_+}$ times those of $[P,Z]$.
+Apply this first with $Z=e^Q$ and then in an eigenbasis of $Q$.
+
+\topic{From the word average to the evenly spread product.}
+For $m\ge2$ the first gap is $G_{p,m}$. Since
+$C\succeq b_- A^p\succeq a_-^p b_- I$, the support bound in
+Section~3 confines $\delta_p$ to $[a_-^pb_-,a_+^pb_+]$. Write
+$r^{m-1}=r\,r^{m-2}$ in \eqref{eq:gap} and compare with $q=2$ to obtain
+\begin{equation}
+ \frac{m^2(m-1)}4(a_-^pb_-)^{m-2}G_{p,2}
+ \le G_{p,m}\le
+ \frac{m^2(m-1)}4(a_+^pb_+)^{m-2}G_{p,2}.
+ \label{eq:support}
+\end{equation}
+
+For $x,y\in[a_-,a_+]$, put $s=(x+y)/2$ and $u=|x-y|/2$. Split
+the kernel in \eqref{eq:quadratic} into
+\[
+ K_p(x,y)=
+ \left[\frac12\int_{-1}^1(s+vu)^{2p}\,dv-s^{2p}\right]
+ +\left[(s^2)^p-(s^2-u^2)^p\right].
+\]
+Call the brackets $I_1$ and $I_2$. Expand at $s$ in the first.
+The linear term averages to zero and the mean of $v^2$ is $1/3$.
+Since $p\ge1$, the second derivative of $x^{2p}$ is nondecreasing.
+Bounding it by its endpoint values in Taylor's remainder gives
+\[
+ \frac{p(2p-1)}{3}a_-^{2p-2}u^2\le I_1\le
+ \frac{p(2p-1)}{3}a_+^{2p-2}u^2 .
+\]
+The mean value theorem for $w^p$ on $[xy,s^2]\subseteq[a_-^2,a_+^2]$
+gives $pa_-^{2p-2}u^2\le I_2\le pa_+^{2p-2}u^2$.
+Adding these bounds and using $4u^2=(x-y)^2$ gives the coefficient
+$p(p+1)/6$ of $(x-y)^2$ on both sides. Since
+\[
+ \Frob{[A,B]}^2=\sum_{i,j}(a_i-a_j)^2|B_{ij}|^2,
+\]
+equation~\eqref{eq:quadratic} yields
+\[
+ \frac{p(p+1)}6 a_-^{2p-2}\Frob{[A,B]}^2
+ \le G_{p,2}\le
+ \frac{p(p+1)}6 a_+^{2p-2}\Frob{[A,B]}^2 .
+\]
+
+Combine this with \eqref{eq:exp} and \eqref{eq:support}. The powers
+and coefficients simplify by
+\[
+ (a_\pm^pb_\pm)^{m-2}a_\pm^{2p-2}(a_\pm b_\pm)^2=e^{\ell_\pm},
+ \qquad m^2p(p+1)=n(n+m).
+\]
+We conclude that
+\begin{equation}
+ \frac{n(n+m)(m-1)}{24}e^{\ell_-}W
+ \le \Av_{n,m}(A,B)-T_m\le
+ \frac{n(n+m)(m-1)}{24}e^{\ell_+}W .
+ \label{eq:firstgap}
+\end{equation}
+For $m=1$ all three expressions are zero.
+
+\newpage
+\subheading{dyadic}{From the evenly spread product to the exponential}
+Keep $H,J,T_k,X,Y$ as in Section~5. For each integer $k\ge1$ let
+$u_i$ be the logarithms of the singular values of $XY$, and $v_i$
+the logarithms of its eigenvalues, each list in decreasing order.
+Bounds on the norms of $X,Y$ and their inverses put both lists in
+\[
+             [l,h]=[\ell_-/(2k),\ell_+/(2k)].
+\]
+The spectral radius of the $j$th exterior power of $XY$ is at most
+its operator norm. These are the products of the first $j$ eigenvalues
+and singular values, respectively, as seen by taking exterior powers
+of a diagonalization and a singular value decomposition. Taking logarithms gives
+\[
+ \sum_{i=1}^j v_i\le\sum_{i=1}^j u_i \quad(1\le j\le d),
+ \qquad \sum_i v_i=\sum_i u_i
+\]
+by the determinant at $j=d$. Consequently
+$\mathcal D(f):=\sum_i(f(u_i)-f(v_i))\ge0$ for every convex $C^2$
+function on $[l,h]$. Indeed, for a decreasing list $w$,
+\[
+ \sum_i(w_i-t)_+=\max_{0\le j\le d}
+       \left(\sum_{i=1}^j w_i-jt\right).
+\]
+This gives the comparison for positive parts. Integrate it against
+$f''(t)\,dt$ and use equality for affine functions.
+
+\topic{One doubling step.}
+Set $f_j(t)=e^{2jt}$. As $f_k''/f_1''=k^2e^{(2k-2)t}$, the functions
+$f_k-k^2e^{(2k-2)l}f_1$ and $k^2e^{(2k-2)h}f_1-f_k$ are convex.
+Cyclicity gives
+\begin{align*}
+ \mathcal D(f_k)&=T_k-T_{2k},\\
+ \mathcal D(f_1)&=\Tr(X^2Y^2)-\Tr[(XY)^2]
+                      =\tfrac12\Frob{[X,Y]}^2.
+\end{align*}
+Thus $T_k-T_{2k}$ lies between $k^2e^{(2k-2)l}\mathcal D(f_1)$
+and $k^2e^{(2k-2)h}\mathcal D(f_1)$. By \eqref{eq:exp} for
+$P=H/(2k)$ and $Q=J/(2k)$, using
+$\Frob{[P,Q]}^2=n^2m^2 W/(16k^4)$, this yields
+\[
+ \frac{n^2m^2}{32k^2}e^{\ell_-}W
+       \le T_k-T_{2k}\le\frac{n^2m^2}{32k^2}e^{\ell_+}W .
+\]
+Sum over $k=2^jm$ for $j\ge0$. The geometric sum $\sum_j4^{-j}=4/3$
+and Lie--Trotter give
+\[
+ \frac{n^2}{24}e^{\ell_-}W
+       \le T_m-\Tr e^{H+J}\le\frac{n^2}{24}e^{\ell_+}W.
+\]
+Adding \eqref{eq:firstgap} proves \eqref{eq:Q}, since
+$n(n+m)(m-1)+n^2=nm(n+m-1)$.
+
+\topic{Optimality.}
+Fix two noncommuting Hermitian $2\times2$ matrices $P,Q$ and set
+$\alpha=\varepsilon P$, $\beta=\varepsilon Q$. Then $W>0$ for
+$\varepsilon>0$. Both exponential factors in \eqref{eq:Q} tend to
+one as $\varepsilon\downarrow0$, so $\Delta/W\to c_{n,m}$.
+This proves sharpness on both sides and completes Theorem~2.\done
+
+\newpage
+\heading{A}{The planar pinching formula}
+We give a finite-dimensional proof of \eqref{eq:pinch}. We use the
+density, choice of eigenvalues and change of variables of Dinh, Le
+and Vuong~\cite[Section 3]{DLV}. A semicircular contour computes the
+marginal directly. For the related construction of a tracial joint
+spectral measure see Hein\"avaara~\cite{Hein}.
+
+For $a\notin\spec A$ put
+\begin{equation}
+ k_{A,B}(a,b)=\frac1{2\pi}\sum_{j=1}^d
+  \left|\Imag\lambda_j\big((B-bI)(A-aI)^{-1}\big)\right|,
+ \qquad d\zeta_{A,B}=k_{A,B}(a,b)\,da\,db .
+ \label{eq:density}
+\end{equation}
+Count eigenvalues with algebraic multiplicities and set the density to
+zero on the excluded lines. It is continuous off those lines by continuity
+of the multiset of roots. If either $A-aI$ or $B-bI$ is definite, the
+product is similar to a Hermitian matrix. This proves the support bound.
+
+\topic{The marginal identity.}
+Writing $Z_+$ for the positive part of a Hermitian matrix, we claim
+\begin{equation}
+ \int_{\mathbb R} k_{A,B}(a,b)\,da
+             =\Tr\big[(B-bI)_+\big]-\Tr\big[(D-bI)_+\big].
+ \label{eq:marginal}
+\end{equation}
+Fix $b$ and set $S=B-bI$. For $\Imag z>0$, let $M(z)$ be the sum of the
+eigenvalues of $S(zI-A)^{-1}$ in the open lower half-plane.
+
+To see that $M$ is holomorphic, split the space as
+$\operatorname{ran} S\oplus\ker S$. Let $S_0$ be the invertible block
+of $S$ and $R_{11}$ the compression of $(zI-A)^{-1}$ to $\operatorname{ran}S$.
+In this splitting
+\[
+ S(zI-A)^{-1}=
+ \begin{pmatrix} S_0R_{11} & S_0R_{12} \\ 0 & 0 \end{pmatrix},
+ \qquad R=(zI-A)^{-1}.
+\]
+If
+$S_0R_{11}u=\lambda u$ with $u\ne0$, then
+\[
+ u^*R_{11}u=\lambda u^*S_0^{-1}u,\qquad
+ \Imag(u^*R_{11}u)=-(\Imag z)\|(zI-A)^{-1}u\|^2<0.
+\]
+Thus the first block has no real eigenvalues. Local Riesz projections
+onto its lower half-plane spectrum make the selected sum holomorphic.
+The case $S=0$ gives $M=0$ directly.
+
+\topic{Behavior at the poles and at infinity.}
+For $\lambda\in\spec A$ we have, within the upper half-plane,
+\begin{equation}
+ \begin{aligned}
+ (z-\lambda)M(z)&\longrightarrow\Tr\big[(P_\lambda S P_\lambda)_+\big]
+                                           &&(z\to\lambda),\\
+ zM(z)&\longrightarrow\Tr(S_+)             &&(|z|\to\infty).
+ \end{aligned}
+ \label{eq:limits}
+\end{equation}
+Indeed, $(z-\lambda)S(zI-A)^{-1}\to SP_\lambda$, whose nonzero spectrum
+is that of the compression of $S$ to $\operatorname{ran}P_\lambda$.
+At $z=\lambda+i\eta$ for small $\eta>0$, dividing by $i\eta$ sends
+clusters approaching positive eigenvalues into the lower half-plane
+and those approaching negative eigenvalues into the upper half-plane.
+This selection persists throughout a small upper half-disk by separation
+of the clusters and the absence of real crossings. The clusters approaching
+zero contribute $o(1)$ to $(z-\lambda)M(z)$. The same argument near
+infinity uses $zS(zI-A)^{-1}\to S$ and starts on the positive imaginary
+axis.
+
+\newpage
+\subheading{boundary}{Boundary values and the change of variables}
+For real $a\notin\spec A$ the eigenvalues of $S(aI-A)^{-1}$ occur in
+conjugate pairs or are real. Indeed, $\det(S-u(aI-A))$ is real for
+real $u$. By continuity of the eigenvalue multiset,
+\[
+ -\lim_{\eta\downarrow0}\Imag M(a+i\eta)
+   =\frac12\sum_j\left|\Imag\lambda_j\big(S(aI-A)^{-1}\big)\right|
+   =\pi k_{A,B}(a,b).
+\]
+Eigenvalues tending to the real axis have vanishing imaginary parts,
+regardless of the side from which they approach.
+
+Integrate $M$ counterclockwise around a large upper half-disk,
+detouring clockwise along small upper semicircles at each eigenvalue
+of $A$. First translate the contour up by $i\eta$ and let
+$\eta\downarrow0$ with all radii fixed. The resolvent is uniformly
+bounded on these contours. In the imaginary part of the integral the
+straight segments give the integral of $-\pi k_{A,B}$. By
+\eqref{eq:limits} the large arc contributes $\pi\Tr(S_+)$ in the limit,
+and the small arcs together give
+$-\pi\sum_\lambda\Tr[(P_\lambda S P_\lambda)_+]=-\pi\Tr[(D-bI)_+]$.
+Monotone convergence on the straight segments proves \eqref{eq:marginal}.
+
+The marginal is bounded and compactly supported, so $\zeta_{A,B}$ is
+finite. On the spectral interval of $B$, Taylor's integral formula gives
+\[
+ h(v)=h(b_-)+(v-b_-)h'(b_-)+
+             \int_{b_-}^{b_+}(v-b)_+h''(b)\,db.
+\]
+Apply it to $B$ and $D$. The affine parts cancel under the trace.
+Equation~\eqref{eq:marginal} gives
+$\Tr h(B)-\Tr h(D)=\int h''(b)\,d\zeta_{A,B}$.
+Finally, $k_{A,B+uA}(a,b+ua)=k_{A,B}(a,b)$ since the matrix in
+\eqref{eq:density} gains $uI$. For $t\ne0$ apply the last trace
+identity to $B+(s/t)A$ and $v\mapsto h(tv)$. Its pinching is
+$D+(s/t)A$. Changing variables gives \eqref{eq:pinch}. For $t=0$
+that formula follows by diagonalizing $A$.\done
+
+\begingroup
+\small
+\pdfbookmark[1]{References}{references}
+\renewcommand{\refname}{\large\color{ink}References}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\setlength{\parskip}{0pt}
+\bibitem{BMV}
+D. Bessis, P. Moussa and M. Villani.
+Monotonic converging variational approximations to the functional
+integrals in quantum statistical mechanics.
+\doi{10.1063/1.522463}{\emph{J. Math. Phys.} \textbf{16} (1975), 2318--2325}.
+\bibitem{LS}
+E. H. Lieb and R. Seiringer.
+Equivalent forms of the Bessis--Moussa--Villani conjecture.
+\doi{10.1023/B:JOSS.0000019811.15510.27}{\emph{J. Stat. Phys.} \textbf{115} (2004), 185--190}.
+\bibitem{Stahl}
+H. R. Stahl. Proof of the BMV conjecture.
+\doi{10.1007/s11511-013-0104-z}{\emph{Acta Math.} \textbf{211} (2013), 255--290}.
+\bibitem{CL}
+H. Cha and J. Lee. One-parameter counterexamples to the refined
+Bessis--Moussa--Villani conjecture. \arx{2603.19927v6}.
+\bibitem{H}
+D. H\"agele. On the lower bound of the refined Bessis--Moussa--Villani
+conjecture: proof of the cases $S_{6,3}$ and $S_{7,3}$ for $3\times3$
+matrices. \arx{2611.00129v1}, introduction and Section~2.
+\bibitem{DLV}
+T. H. Dinh, C. T. Le and T. D. Vuong. Positive planar measures for
+spectral pinching and the corrected BMV conjecture.
+\arx{2610.31851v1}, Sections~3--4.
+\bibitem{MPZ}
+W. M{\l}otkowski, K. A. Penson and K. \.{Z}yczkowski.
+Densities of the Raney distributions. \arx{1211.7259v1}, Theorem~2.3.
+\bibitem{Hein}
+O. Hein\"avaara. Tracial joint spectral measures.
+\arx{2310.03227v1}, Theorem~1.4.
+\end{thebibliography}
+\endgroup
+\end{document}

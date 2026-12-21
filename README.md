@@ -1,5 +1,15 @@
 # Quantum research notes
 
+## The lower bound in the refined Bessis–Moussa–Villani conjecture
+
+For all positive integers $n,m$ and positive semidefinite matrices $A,B$ of any size, the average trace of words with $n$ copies of $A$ and $m$ copies of $B$ is at least $\operatorname{Tr}[(A^{n/m}B)^m]$. This proves the conjectured trace-exponential lower bound. The paper characterizes equality in both inequalities and gives sharp two-sided bounds on the trace-exponential gap in terms of the commutator.
+
+[Read the paper](M14-refined-bmv/paper.pdf) · [LaTeX source](M14-refined-bmv/paper.tex) · [Open Quantum Problems M14](https://openquantumproblems.com/p/M14)
+
+**Contributions.** A human contributor selected the problem and corrected the AI's initial approach. The AI developed the proofs and wrote the paper.
+
+The human contributor also asked the AI to explore several unrelated questions that caught their interest. Those results will be written up and released separately.
+
 ## Computational-basis optimality of nonlocal stabilizer entropy at Schmidt rank at most eight
 
 For any bipartite pure qubit state of Schmidt rank at most eight, the sorted computational-basis representative minimizes the second stabilizer Rényi entropy over all local unitaries. The analytic proof allows arbitrarily large and unequal registers.
