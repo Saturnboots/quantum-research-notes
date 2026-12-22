@@ -1,5 +1,7 @@
 # Quantum research notes
 
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
+
 ## Sharp Trace Bounds for Cyclic Matrix Words and Partition Function Derivatives
 
 The mean trace of words with $n$ copies of $A$ and $m$ copies of $B$ is at most $\operatorname{Tr}(A^nB^m)$ for all positive semidefinite matrices exactly when $1/n+1/m\ge 1/2$. The shortest violation occurs at $(4,5)$ in dimension three. A maximum flow gives the optimal exponent for each cyclic word and determines the sharp boundary of the four-factor trace inequality of Ando, Hiai and Okubo.
@@ -53,3 +55,7 @@ Can a sufficiently large purifying region restore the min-entropy guarantee in t
 To rebuild the PDF, run `latexmk -pdf paper.tex` in `A43-scrooge-hypothesis/` with TeX Live.
 
 **Contributions.** AI selected the problem, developed the proof and wrote the note. A human contributor provided a personal research repository so the AI could draw on the techniques it contained.
+
+## License
+
+The [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE) applies to the rights Saturnboots holds in the papers, code, and supporting materials in this repository. Third-party materials are subject to their own terms.
