@@ -2,6 +2,8 @@
 
 [![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 
+The project owner, Saturnboots, affirms that no Anthropic model was used at any stage of the research.
+
 ## Sharp Trace Bounds for Cyclic Matrix Words and Partition Function Derivatives
 
 The mean trace of words with $n$ copies of $A$ and $m$ copies of $B$ is at most $\operatorname{Tr}(A^nB^m)$ for all positive semidefinite matrices exactly when $1/n+1/m\ge 1/2$. The shortest violation occurs at $(4,5)$ in dimension three. A maximum flow gives the optimal exponent for each cyclic word and determines the sharp boundary of the four-factor trace inequality of Ando, Hiai and Okubo.
